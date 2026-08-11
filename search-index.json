@@ -1,0 +1,800 @@
+[
+  {
+    "id": "blog-first-post",
+    "title": "The Future of Slashdot: 2026 and Beyond",
+    "type": "blog",
+    "slug": "first-post",
+    "tags": [
+      "Vision",
+      "NextJS",
+      "Web3"
+    ],
+    "description": "A deep dive into how we are rebuilding our digital presence at IISER Kolkata.",
+    "category": "",
+    "date": "2026-04-09",
+    "image": "",
+    "url": "",
+    "author": "Slashdot Core",
+    "projectType": "",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "blog-qiskit-fall-fest",
+    "title": "From Qubits to Careers: The Qiskit Fall Fest 2025 Finale",
+    "type": "blog",
+    "slug": "qiskit-fall-fest",
+    "tags": [
+      "Quantum Computing",
+      "Qiskit",
+      "IBM Quantum",
+      "Career",
+      "Error Mitigation",
+      "Seminar"
+    ],
+    "description": "Recapping a high-octane week at IISER Kolkata, concluding with insights from IBM Quantum research and a cross-disciplinary panel.",
+    "category": "Seminar",
+    "date": "2025-10-31",
+    "image": "/images/qiskit-fall-fest.jpg",
+    "url": "",
+    "author": "SlashDot Core",
+    "projectType": "Seminar",
+    "time": "17:00 - 19:30 IST",
+    "schedule": []
+  },
+  {
+    "id": "blog-second-post",
+    "title": "Embracing the Dark Mode: Slashdot's UI Philosophy",
+    "type": "blog",
+    "slug": "second-post",
+    "tags": [
+      "UI/UX",
+      "Design",
+      "Tailwind"
+    ],
+    "description": "Why we chose an unapologetically stark aesthetic for our new platform. It reduces eye strain and looks incredible.",
+    "category": "",
+    "date": "2026-04-06",
+    "image": "/slashdot-website-2026/logos/Logo_Black_BG.png",
+    "url": "",
+    "author": "Design Team",
+    "projectType": "",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "blog-third-post",
+    "title": "The Genesis of Slashdot",
+    "type": "blog",
+    "slug": "third-post",
+    "tags": [
+      "History",
+      "Community",
+      "Origins"
+    ],
+    "description": "A retrospective look back at how IISER Kolkata's coding club started, and what the future holds for developers.",
+    "category": "",
+    "date": "2026-03-15",
+    "image": "/slashdot-website-2026/logos/Logo_White_BG.png",
+    "url": "",
+    "author": "Founders",
+    "projectType": "",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "event-current-event",
+    "title": "Future Workshop",
+    "type": "event",
+    "slug": "current-event",
+    "tags": [
+      "Workshop"
+    ],
+    "description": "This workshop covers the basics of Web3, blockchain fundamentals, and how to build your first dApp....",
+    "category": "Workshop",
+    "date": "2026-04-22",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Workshop",
+    "time": "17:00 - 19:00 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-intro-to-web3",
+    "title": "Introduction to Web3 Technologies",
+    "type": "event",
+    "slug": "intro-to-web3",
+    "tags": [
+      "Workshop"
+    ],
+    "description": "This workshop covers the basics of Web3, blockchain fundamentals, and how to build your first dApp....",
+    "category": "Workshop",
+    "date": "2026-04-15",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Workshop",
+    "time": "18:00 - 20:00 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-live-hackathon",
+    "title": "Website Designing Competition 2026",
+    "type": "event",
+    "slug": "live-hackathon",
+    "tags": [
+      "Competition"
+    ],
+    "description": "Interbatch Website Designing Competition. Register now to represent your batch....",
+    "category": "Competition",
+    "date": "2026-03-22 - 2026-04-25",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Competition",
+    "time": "00:01 - 23:59 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-option-a-test",
+    "title": "Option A Event: Weekend Hackathon",
+    "type": "event",
+    "slug": "option-a-test",
+    "tags": [
+      "Hackathon"
+    ],
+    "description": "This event spans multiple days as a single block....",
+    "category": "Hackathon",
+    "date": "2026-04-13 - 2026-04-15",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Hackathon",
+    "time": "10:00 - 18:00 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-option-b-test",
+    "title": "Option B Event: Workshop Series",
+    "type": "event",
+    "slug": "option-b-test",
+    "tags": [
+      "Workshop"
+    ],
+    "description": "This event has a custom daily schedule, meaning it will return to upcoming in the gap....",
+    "category": "Workshop",
+    "date": "2026-04-12 - 2026-04-14",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Workshop",
+    "time": "10:00 - 18:00 IST",
+    "schedule": [
+      {
+        "date": "2026-04-12",
+        "time": "10:00 - 12:00 IST"
+      },
+      {
+        "date": "2026-04-14",
+        "time": "18:00 - 20:00 IST"
+      }
+    ]
+  },
+  {
+    "id": "event-past-seminar",
+    "title": "Design Systems in React",
+    "type": "event",
+    "slug": "past-seminar",
+    "tags": [
+      "Seminar"
+    ],
+    "description": "An overview of building robust and accessible design systems using React....",
+    "category": "Seminar",
+    "date": "2026-04-05",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Seminar",
+    "time": "17:00 - 18:30 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-qiskit-fall-fest",
+    "title": "Qiskit Fall Fest 2025",
+    "type": "event",
+    "slug": "qiskit-fall-fest",
+    "tags": [
+      "Workshop & Hackathon"
+    ],
+    "description": "The second edition of the IBM Qiskit Fall Fest at IISER Kolkata, celebrating 100 years of quantum mechanics. This multi-day event brings together students and experts to explore quantum technologies...",
+    "category": "Workshop & Hackathon",
+    "date": "2025-10-30",
+    "image": "/images/qiskit-fall-fest.jpg",
+    "url": "",
+    "author": "",
+    "projectType": "Workshop & Hackathon",
+    "time": "Multiple Sessions (See Description)",
+    "schedule": []
+  },
+  {
+    "id": "project-example-project",
+    "title": "Slashdot Website 2026",
+    "type": "project",
+    "slug": "example-project",
+    "tags": [
+      "Next.js",
+      "Tailwind CSS",
+      "TypeScript",
+      "View Transitions",
+      "Internal_Tools"
+    ],
+    "description": "The flagship digital presence for Slashdot, the coding club of IISER Kolkata. This project features a high-fidelity design system, responsive card grids, and a state-of-the-art theme engine utilizing...",
+    "category": "Internal_Tools",
+    "date": "2026-04-10",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Internal_Tools",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "project-iiserk-app",
+    "title": "IISER K App",
+    "type": "project",
+    "slug": "iiserk-app",
+    "tags": [
+      "Mobile Development",
+      "Flutter",
+      "Dart",
+      "Internal_Tools"
+    ],
+    "description": "The official mobile application project for the IISER Kolkata campus community, currently archived....",
+    "category": "Internal_Tools",
+    "date": "2026-04-10",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Internal_Tools",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "project-legacy-webpage",
+    "title": "Legacy Webpage",
+    "type": "project",
+    "slug": "legacy-webpage",
+    "tags": [
+      "HTML",
+      "CSS",
+      "Jekyll",
+      "Internal_Tools"
+    ],
+    "description": "The previous iteration of the Slashdot IISER Kolkata official website, now archived for historical reference....",
+    "category": "Internal_Tools",
+    "date": "2026-04-10",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Internal_Tools",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "project-qiskit-fall-fest",
+    "title": "Qiskit Fall Fest 2025 Resources",
+    "type": "project",
+    "slug": "qiskit-fall-fest",
+    "tags": [
+      "Qiskit",
+      "Python",
+      "Error Mitigation",
+      "Quantum Algorithms",
+      "Error Correction",
+      "Quantum Computing"
+    ],
+    "description": "Project Overview This repository serves as the central hub for the IBM Qiskit Fall Fest 2025 at IISER Kolkata. Repository Contents: Educational Notebooks: Interactive Jupyter sessions for qubits, gat...",
+    "category": "Quantum Computing",
+    "date": "2025-10-24",
+    "image": "/images/qiskit-fall-fest.jpg",
+    "url": "",
+    "author": "",
+    "projectType": "Quantum Computing",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "project-satvik-saha",
+    "title": "Satvik Saha",
+    "type": "project",
+    "slug": "satvik-saha",
+    "tags": [
+      "Mathematics",
+      "Physics",
+      "Open Source",
+      "Member_Spotlight"
+    ],
+    "description": "Spotlight on IISER Kolkata alumni Satvik Saha, highlighting his contributions to the community and his various open-source academic and technical projects....",
+    "category": "Member_Spotlight",
+    "date": "2026-04-10",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Member_Spotlight",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "project-sbs",
+    "title": "Shuvam Banerji Seal",
+    "type": "project",
+    "slug": "sbs",
+    "tags": [
+      "Development",
+      "Leadership",
+      "Member_Spotlight"
+    ],
+    "description": "Spotlight on current Office Bearer (OB) Shuvam Banerji Seal, featuring his work and leadership within the Slashdot coding club....",
+    "category": "Member_Spotlight",
+    "date": "2026-04-10",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Member_Spotlight",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "project-welearn-bot",
+    "title": "Welearn Bot",
+    "type": "project",
+    "slug": "welearn-bot",
+    "tags": [
+      "Python",
+      "Automation",
+      "API",
+      "Internal_Tools"
+    ],
+    "description": "An internal tool designed to automate and streamline interactions with the WeLearn platform for students....",
+    "category": "Internal_Tools",
+    "date": "2026-04-10",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Internal_Tools",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "funzone-99-bugs-in-the-code",
+    "title": "99 Little Bugs in the Code",
+    "type": "funzone",
+    "slug": "99-bugs-in-the-code",
+    "tags": [
+      "Memes",
+      "DebuggingLife",
+      "meme"
+    ],
+    "description": "Based on the \"99 Bottles of Beer\" song, this meme describes the never-ending cycle of debugging where fixing one bug inevitably leads to discovering many more.",
+    "category": "meme",
+    "date": "",
+    "image": "/images/memes/99-bugs-in-the-code.jpg",
+    "url": "",
+    "author": "",
+    "projectType": "meme",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "funzone-css-overflow-struggle",
+    "title": "CSS Overflow: The Struggle is Real",
+    "type": "funzone",
+    "slug": "css-overflow-struggle",
+    "tags": [
+      "Memes",
+      "CSS",
+      "meme"
+    ],
+    "description": "A simple but effective visual of a container where the word \"OVERFLOW\" spills out of its borders. It’s a meta-commentary on the difficulty of mastering the CSS box model and layout properties.",
+    "category": "meme",
+    "date": "",
+    "image": "/images/memes/css-overflow-struggle.webp",
+    "url": "",
+    "author": "",
+    "projectType": "meme",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "funzone-frontend-vs-backend-horse",
+    "title": "Frontend vs. Backend (The Horse)",
+    "type": "funzone",
+    "slug": "frontend-vs-backend-horse",
+    "tags": [
+      "Memes",
+      "WebDev",
+      "meme"
+    ],
+    "description": "This meme shows a drawing of a horse where the front is a majestic, detailed masterpiece (Frontend) and the back is a crude stick-figure sketch (Backend), or vice versa, representing the disparity in polish between different parts of a project.",
+    "category": "meme",
+    "date": "",
+    "image": "/images/memes/frontend-vs-backend-horse.webp",
+    "url": "",
+    "author": "",
+    "projectType": "meme",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "funzone-game-2048",
+    "title": "2048",
+    "type": "funzone",
+    "slug": "game-2048",
+    "tags": [
+      "Games",
+      "Puzzles",
+      "Strategy",
+      "game"
+    ],
+    "description": "Join the numbers and get to the 2048 tile! A deceptively simple puzzle game.",
+    "category": "game",
+    "date": "",
+    "image": "/images/games/2048.jpg",
+    "url": "https://play2048.co/",
+    "author": "",
+    "projectType": "game",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "funzone-game-clumsy-bird",
+    "title": "Clumsy Bird",
+    "type": "funzone",
+    "slug": "game-clumsy-bird",
+    "tags": [
+      "Games",
+      "Retro",
+      "Arcade",
+      "game"
+    ],
+    "description": "A retro-style arcade challenge. Don't hit the pipes! Test your reflexes in this flappy adventure.",
+    "category": "game",
+    "date": "",
+    "image": "/images/games/clumsy-bird.png",
+    "url": "https://ellisonleao.github.io/clumsy-bird/",
+    "author": "",
+    "projectType": "game",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "funzone-game-tetris",
+    "title": "Tetris",
+    "type": "funzone",
+    "slug": "game-tetris",
+    "tags": [
+      "Games",
+      "Classic",
+      "Retro",
+      "game"
+    ],
+    "description": "The world favorite puzzle game. Clear lines, score high! A timeless classic of geometric precision.",
+    "category": "game",
+    "date": "",
+    "image": "/images/games/tetris.webp",
+    "url": "https://play.tetris.com/",
+    "author": "",
+    "projectType": "game",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "funzone-graphic-design-passion",
+    "title": "Graphic Design is My Passion",
+    "type": "funzone",
+    "slug": "graphic-design-passion",
+    "tags": [
+      "Memes",
+      "GraphicDesign",
+      "meme"
+    ],
+    "description": "A sarcastic meme featuring a poorly edited rainbow background and a frog. It is used by designers to mock low-quality design work or \"client-ready\" requests that ignore all design principles.",
+    "category": "meme",
+    "date": "",
+    "image": "/images/memes/graphic-design-passion.jpg",
+    "url": "",
+    "author": "",
+    "projectType": "meme",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "funzone-hero-engine-1",
+    "title": "Hero Engine V1",
+    "type": "funzone",
+    "slug": "hero-engine-1",
+    "tags": [
+      "Design",
+      "Generative",
+      "SVG",
+      "Performance",
+      "art"
+    ],
+    "description": "The flagship homepage background engine. Optimized for cinematic scale and sub-pixel clarity across all viewport widths.",
+    "category": "art",
+    "date": "",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "art",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "funzone-hero-engine-2",
+    "title": "Hero Engine V2",
+    "type": "funzone",
+    "slug": "hero-engine-2",
+    "tags": [
+      "Design",
+      "Generative",
+      "SVG",
+      "Performance",
+      "art"
+    ],
+    "description": "The flagship homepage background engine. Optimized for cinematic scale and sub-pixel clarity across all viewport widths.",
+    "category": "art",
+    "date": "",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "art",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "funzone-primary-slant",
+    "title": "The Primary Slant",
+    "type": "funzone",
+    "slug": "primary-slant",
+    "tags": [
+      "Art",
+      "Generative",
+      "SVG",
+      "Matrix",
+      "art"
+    ],
+    "description": "The fundamental Slashdot brand matrix. Constructed on a strict Tan=3 slope, representing the 71.5° intersection of precision and momentum.",
+    "category": "art",
+    "date": "",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "art",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "funzone-temporal-matrix",
+    "title": "Temporal Matrix",
+    "type": "funzone",
+    "slug": "temporal-matrix",
+    "tags": [
+      "Art",
+      "Generative",
+      "SVG",
+      "Background",
+      "art"
+    ],
+    "description": "A deep-space background system utilizing multi-layered SVG patterns to create a sense of infinite, moving code architecture.",
+    "category": "art",
+    "date": "",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "art",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "funzone-ui-vs-ux-desire-path",
+    "title": "UI vs. UX: The Desire Path",
+    "type": "funzone",
+    "slug": "ui-vs-ux-desire-path",
+    "tags": [
+      "Memes",
+      "UXDesign",
+      "meme"
+    ],
+    "description": "This meme perfectly illustrates the difference between User Interface (the paved path) and User Experience (the shortcut people actually take). It reminds designers that users will always find the most efficient route, regardless of the design.",
+    "category": "meme",
+    "date": "",
+    "image": "/images/memes/ui-vs-ux-desire-path.jpg",
+    "url": "",
+    "author": "",
+    "projectType": "meme",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "funzone-works-on-my-machine",
+    "title": "The Developer's Classic: \"It Works on My Machine\"",
+    "type": "funzone",
+    "slug": "works-on-my-machine",
+    "tags": [
+      "Memes",
+      "ProgrammerHumor",
+      "meme"
+    ],
+    "description": "A humorous take on the environment-specific bugs that plague developers. When a bug is reported, the first reaction is often to check if it works locally, leading to the infamous phrase.",
+    "category": "meme",
+    "date": "",
+    "image": "/images/memes/works-on-my-machine.webp",
+    "url": "",
+    "author": "",
+    "projectType": "meme",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "team-alumni-debayan",
+    "title": "Debayan",
+    "type": "team",
+    "slug": "alumni-debayan",
+    "tags": [
+      "Coding",
+      "Core Committee"
+    ],
+    "description": "Past member...",
+    "category": "Core Committee",
+    "date": "",
+    "image": "/images/profile/debayan-lol.jpeg",
+    "url": "/team#alumni-debayan",
+    "author": "Debayan",
+    "projectType": "",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "team-alumni-gautam",
+    "title": "Gautam",
+    "type": "team",
+    "slug": "alumni-gautam",
+    "tags": [
+      "Coding",
+      "Core Committee"
+    ],
+    "description": "Past member...",
+    "category": "Core Committee",
+    "date": "",
+    "image": "/images/profile/gautam-lol.png",
+    "url": "/team#alumni-gautam",
+    "author": "Gautam",
+    "projectType": "",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "team-alumni-ronit",
+    "title": "Ronit",
+    "type": "team",
+    "slug": "alumni-ronit",
+    "tags": [
+      "Coding",
+      "Core Committee"
+    ],
+    "description": "Past member...",
+    "category": "Core Committee",
+    "date": "",
+    "image": "/images/profile/ronit-lol.jpeg",
+    "url": "/team#alumni-ronit",
+    "author": "Ronit",
+    "projectType": "",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "team-alumni-sabarno",
+    "title": "Sabarno",
+    "type": "team",
+    "slug": "alumni-sabarno",
+    "tags": [
+      "Coding",
+      "Core Committee"
+    ],
+    "description": "Past member...",
+    "category": "Core Committee",
+    "date": "",
+    "image": "/images/profile/sabarno-lol.jpeg",
+    "url": "/team#alumni-sabarno",
+    "author": "Sabarno",
+    "projectType": "",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "team-mentor-manish",
+    "title": "Manish Behera",
+    "type": "team",
+    "slug": "mentor-manish",
+    "tags": [
+      "Python",
+      "Coding",
+      "Anime",
+      "Office Bearer"
+    ],
+    "description": "I focus on mentoring the team and building the core pipelines that drive the club's development features....",
+    "category": "Office Bearer",
+    "date": "",
+    "image": "/images/profile/manish_behera.jpg",
+    "url": "/team#mentor-manish",
+    "author": "Manish Behera",
+    "projectType": "",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "team-ob-abhinav",
+    "title": "Abhinav Dhingra",
+    "type": "team",
+    "slug": "ob-abhinav",
+    "tags": [
+      "Python",
+      "Designing",
+      "Blender",
+      "Office Bearer"
+    ],
+    "description": "I focus on organizing the team and building the core AI pipelines that drive the club's development features....",
+    "category": "Office Bearer",
+    "date": "",
+    "image": "/images/profile/abhinav.jpg",
+    "url": "/team#ob-abhinav",
+    "author": "Abhinav Dhingra",
+    "projectType": "",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "team-ob-anu",
+    "title": "Anuprovo Debnath",
+    "type": "team",
+    "slug": "ob-anu",
+    "tags": [
+      "Python",
+      "C",
+      "Blender",
+      "Office Bearer"
+    ],
+    "description": "I focus on organizing the team and building the core pipelines that drive the club's development features....",
+    "category": "Office Bearer",
+    "date": "",
+    "image": "/images/profile/anuprovo_debnath.jpg",
+    "url": "/team#ob-anu",
+    "author": "Anuprovo Debnath",
+    "projectType": "",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "team-ob-sbs",
+    "title": "Shuvam Banerjee Seal",
+    "type": "team",
+    "slug": "ob-sbs",
+    "tags": [
+      "Python",
+      "Coding",
+      "Anime",
+      "Office Bearer"
+    ],
+    "description": "I focus on organizing the team and building the core AI pipelines that drive the club's development features....",
+    "category": "Office Bearer",
+    "date": "",
+    "image": "/images/profile/shuvam_banerji_seal.jpg",
+    "url": "/team#ob-sbs",
+    "author": "Shuvam Banerjee Seal",
+    "projectType": "",
+    "time": "",
+    "schedule": []
+  }
+]
