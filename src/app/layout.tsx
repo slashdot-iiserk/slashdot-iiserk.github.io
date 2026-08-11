@@ -36,7 +36,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <base href="/slashdot-website-2026/" />
+        <base href="/" />
       </head>
       <body className="min-h-full flex flex-col overflow-x-clip">
         <LoadingScreen />

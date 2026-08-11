@@ -96,7 +96,7 @@ export function TouchNavDelay() {
           } else {
             // Next.js router.push() expects the path WITHOUT the basePath.
             // If the hrefAttr already includes it (rendered by <Link>), we must strip it.
-            const basePath = "/slashdot-website-2026";
+            const basePath = "";
             let navPath = hrefAttr;
             if (navPath.startsWith(basePath)) {
               navPath = navPath.substring(basePath.length) || "/";

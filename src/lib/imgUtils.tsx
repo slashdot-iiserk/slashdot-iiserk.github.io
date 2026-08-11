@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const REPO_NAME = '/slashdot-website-2026';
+export const REPO_NAME = '';
 
 export function getImgPath(src: string | undefined) {
   if (!src) return '';

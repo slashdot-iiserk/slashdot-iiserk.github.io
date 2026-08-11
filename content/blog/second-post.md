@@ -5,7 +5,7 @@ excerpt: "Why we chose an unapologetically stark aesthetic for our new platform.
 author: "Design Team"
 authorEmail: "mailto:design@slashdot.com"
 tags: ["UI/UX", "Design", "Tailwind"]
-coverImage: "/slashdot-website-2026/logos/Logo_Black_BG.png"
+coverImage: "/logos/Logo_Black_BG.png"
 ---
 # Aesthetic Philosophy
 Our goal is beautiful visual weight balancing with neon contrasting palettes.
