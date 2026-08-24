@@ -1,9 +1,244 @@
 1:"$Sreact.fragment"
-2:I[77938,["/_next/static/chunks/0c7eiwsdzgfnp.js","/_next/static/chunks/0~nwt0.a1k85o.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0k-.tdvr9.~.9.js"],"PageHero"]
-3:I[82635,["/_next/static/chunks/0c7eiwsdzgfnp.js","/_next/static/chunks/0~nwt0.a1k85o.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0k-.tdvr9.~.9.js"],"EventsSystem"]
-6:I[97367,["/_next/static/chunks/0c7eiwsdzgfnp.js","/_next/static/chunks/0~nwt0.a1k85o.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]
-7:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"min-h-screen pb-16","children":[["$","script",null,{"id":"live-status-data","type":"application/json","dangerouslySetInnerHTML":{"__html":"[{\"date\":\"2026-04-22\",\"time\":\"17:00 - 19:00 IST\"},{\"date\":\"2026-04-15\",\"time\":\"18:00 - 20:00 IST\"},{\"date\":\"2026-04-13 - 2026-04-15\",\"time\":\"10:00 - 18:00 IST\"},{\"date\":\"2026-04-12 - 2026-04-14\",\"time\":\"10:00 - 18:00 IST\",\"schedule\":[{\"date\":\"2026-04-12\",\"time\":\"10:00 - 12:00 IST\"},{\"date\":\"2026-04-14\",\"time\":\"18:00 - 20:00 IST\"}]},{\"date\":\"2026-04-05\",\"time\":\"17:00 - 18:30 IST\"},{\"date\":\"2026-03-22 - 2026-04-25\",\"time\":\"00:01 - 23:59 IST\"},{\"date\":\"2025-10-30\",\"time\":\"Multiple Sessions (See Description)\"}]"}}],["$","$L2",null,{"className":"pt-44 pb-24 px-4 sm:px-6 lg:px-12","children":["$","div",null,{"className":"max-w-5xl mx-auto text-center relative z-10","children":[["$","h1",null,{"className":"text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 text-[var(--foreground)] font-heading","children":"Our Events Hub"}],["$","p",null,{"className":"text-xl text-[var(--foreground)] opacity-80 max-w-2xl mx-auto","children":"Workshops, seminars, hackathons, and tech talks organized by Slashdot. Filter by date or search topics below."}]]}]}],["$","div",null,{"className":"max-w-5xl mx-auto px-4 sm:px-6 lg:px-12 pt-12","children":["$","$L3",null,{"initialEvents":[{"slug":"current-event","frontmatter":{"title":"Future Workshop","date":"2026-04-22","time":"17:00 - 19:00 IST","category":"Workshop","status":"Upcoming","resources":{"youtube":"https://youtube.com/","github":"https://github.com/"}},"content":"\nThis workshop covers the basics of Web3, blockchain fundamentals, and how to build your first dApp."},{"slug":"intro-to-web3","frontmatter":{"title":"Introduction to Web3 Technologies","date":"2026-04-15","time":"18:00 - 20:00 IST","category":"Workshop","status":"Upcoming","resources":{"youtube":"https://youtube.com/","github":"https://github.com/"}},"content":"\nThis workshop covers the basics of Web3, blockchain fundamentals, and how to build your first dApp.\n"},{"slug":"option-a-test","frontmatter":{"title":"Option A Event: Weekend Hackathon","date":"2026-04-13 - 2026-04-15","time":"10:00 - 18:00 IST","category":"Hackathon","status":"Past"},"content":"\nThis event spans multiple days as a single block.\n"},{"slug":"option-b-test","frontmatter":{"title":"Option B Event: Workshop Series","date":"2026-04-12 - 2026-04-14","time":"10:00 - 18:00 IST","schedule":[{"date":"2026-04-12","time":"10:00 - 12:00 IST"},{"date":"2026-04-14","time":"18:00 - 20:00 IST"}],"category":"Workshop","status":"Past"},"content":"\nThis event has a custom daily schedule, meaning it will return to upcoming in the gap.\n"},{"slug":"past-seminar","frontmatter":{"title":"Design Systems in React","date":"2026-04-05","time":"17:00 - 18:30 IST","category":"Seminar","status":"Past","resources":{"slides":"https://slides.com/...","youtube":"https://youtube.com/..."}},"content":"\nAn overview of building robust and accessible design systems using React.\n"},{"slug":"live-hackathon","frontmatter":{"title":"Website Designing Competition 2026","date":"2026-03-22 - 2026-04-25","time":"00:01 - 23:59 IST","category":"Competition","status":"Live","resources":{"github":"https://github.com/Shuvam-Banerji-Seal/Inter-Batch-Website-Design-2026-","website":"https://shuvam-banerji-seal.github.io/Inter-Batch-Website-Design-2026-/"}},"content":"\nInterbatch Website Designing Competition. Register now to represent your batch.\n"},{"slug":"qiskit-fall-fest","frontmatter":{"title":"Qiskit Fall Fest 2025","date":"2025-10-30","time":"Multiple Sessions (See Description)","category":"Workshop & Hackathon","coverImage":"/images/qiskit-fall-fest.jpg","status":"Past","resources":{"github":"https://github.com/slashdot-iiserk/qiskit_fallfest","website":"https://slashdot-iiserk.github.io/qiskit_fallfest/"}},"content":"\nThe second edition of the IBM Qiskit Fall Fest at IISER Kolkata, celebrating 100 years of quantum mechanics. This multi-day event brings together students and experts to explore quantum technologies through hands-on workshops and specialized lectures.\n\n**Event Schedule Highlights:**\n* **Main Fest (Oct 24-26):** Workshops on qubits, gates, entanglement, and error correction.\n* **Grand Finale (Oct 30):** Expert talk and Panel Discussion from 17:30 - 19:30 IST.\n* **Finale Venue:** Ashima Chatterjee Lecture Hall Theatre, TRC 2nd Floor.\n\n**Quick Links:**\n* **Official Website:** [slashdot-iiserk.github.io/qiskit_fallfest/](https://slashdot-iiserk.github.io/qiskit_fallfest/)\n* **Registration & Info:** [About the Event](https://slashdot-iiserk.github.io/qiskit_fallfest/#about)\n* **Installation Guide:** [Prepare your Toolkit](https://slashdot-iiserk.github.io/qiskit_fallfest/#installation)"}]}]}]]}],["$L4"],"$L5"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"Te4dMauwoAq0ZZqoDt3z2"}
-4:["$","script","script-0",{"src":"/_next/static/chunks/0k-.tdvr9.~.9.js","async":true}]
-5:["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]
-8:null
+3:I[77938,["/_next/static/chunks/0c7eiwsdzgfnp.js","/_next/static/chunks/0~nwt0.a1k85o.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0k-.tdvr9.~.9.js"],"PageHero"]
+4:I[82635,["/_next/static/chunks/0c7eiwsdzgfnp.js","/_next/static/chunks/0~nwt0.a1k85o.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0k-.tdvr9.~.9.js"],"EventsSystem"]
+11:I[97367,["/_next/static/chunks/0c7eiwsdzgfnp.js","/_next/static/chunks/0~nwt0.a1k85o.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]
+12:"$Sreact.suspense"
+2:T7a8,[{"date":"2026-04-22","time":"17:00 - 19:00 IST"},{"date":"2026-04-15","time":"18:00 - 20:00 IST"},{"date":"2026-04-13 - 2026-04-15","time":"10:00 - 18:00 IST"},{"date":"2026-04-12 - 2026-04-14","time":"10:00 - 18:00 IST","schedule":[{"date":"2026-04-12","time":"10:00 - 12:00 IST"},{"date":"2026-04-14","time":"18:00 - 20:00 IST"}]},{"date":"2026-04-09","time":"21:00 IST"},{"date":"2026-04-08","time":"21:00 IST"},{"date":"2026-04-07","time":"21:00 IST"},{"date":"2026-04-06","time":"21:00 IST"},{"date":"2026-04-05","time":"17:00 - 18:30 IST"},{"date":"2026-03-28","time":"14:00 - 17:00 IST"},{"date":"2026-03-22 - 2026-04-25","time":"00:01 - 23:59 IST"},{"date":"2026-03-13","time":"22:49 IST"},{"date":"2026-02-27","time":"21:00 - 23:00 IST"},{"date":"2026-02-01","time":"23:59 IST"},{"date":"2026-01-17 - 2026-01-18","time":"14:00 - 17:00 IST","schedule":[{"date":"2026-01-17","time":"14:00 - 17:00 IST"},{"date":"2026-01-18","time":"14:00 - 17:00 IST"}]},{"date":"2026-01-10 - 2026-01-11","time":"14:00 - 17:00 IST","schedule":[{"date":"2026-01-10","time":"14:00 - 17:00 IST"},{"date":"2026-01-11","time":"14:00 - 17:00 IST"}]},{"date":"2025-11-21","time":"21:20 - 22:50 IST"},{"date":"2025-11-19 - 2025-11-20","time":"18:00 - 19:00 IST","schedule":[{"date":"2025-11-19","time":"18:00 - 19:00 IST"},{"date":"2025-11-20","time":"18:00 - 19:00 IST"}]},{"date":"2025-11-08","time":"14:00 - 15:00 IST"},{"date":"2025-10-30","time":"Multiple Sessions (See Description)"},{"date":"2025-10-30","time":"17:30 - 19:30 IST"},{"date":"2025-10-24 - 2025-10-26","time":"Multiple Sessions (See Schedule)","schedule":[{"date":"2025-10-24","time":"21:30 - 23:45 IST"},{"date":"2025-10-25","time":"14:00 - 17:30 IST"},{"date":"2025-10-26","time":"14:00 - 17:30 IST"}]},{"date":"2025-09-20 - 2025-09-21","time":"14:00 - 17:00 IST"},{"date":"2025-08-31","time":"13:30 - 15:00 IST"},{"date":"2025-08-31","time":"15:00 - 17:00 IST"},{"date":"2025-08-07","time":"21:00 IST"}]5:T476,
+We are presenting a workshop on LaTeX, the premier typesetting software used worldwide for mathematical, physics, and general research papers. 
+
+LaTeX is an essential tool for creating professional manuscripts, reports, and presentations that require precise mathematical formatting and automated bibliography management. Whether you are currently drafting a research paper or preparing for your end-of-semester reports, this workshop will provide the practical skills needed to streamline your writing process.
+
+### What You'll Learn
+* Installation of necessary packages and basic syntax.
+* Fundamentals of document structure.
+* Preparation of complex equations and the integration of figures and tables.
+* Moving beyond standard word processors to produce high-quality, academic-standard documents.
+
+### Event Details
+* **Speaker:** Eklavya Raman (24MS - A Math Nerd)
+* **Venue:** CC1, Academic Building
+* **Time:** 2:00 PM – 5:00 PM
+
+### Prerequisites
+Please **make an Overleaf account** before arriving, as the workshop will cover using LaTeX in Overleaf. 
+
+*Note: Everyone is welcome to join, even if you don't own a personal laptop!*6:T78c,
+Slashdot: The Coding and Designing Club is thrilled to invite you to participate in the 29th International Obfuscated C Code Contest (IOCCC29)—the world's most creative and puzzling C programming competition running since 1984! 
+
+This is your chance to represent IISER Kolkata on a global stage and prove that you can write C code that's both brilliant and baffling.
+
+### The Challenge
+Write a C program that does something useful or interesting—but make it as obfuscated as possible while still compiling and running correctly. The most creative, surprising, and clever entries win.
+
+**Contest Rules:**
+* **Rule #1: It Must Compile.** Your code must compile and run without errors using a standard C compiler (gcc, clang, etc.).
+* **Rule #2: Size Limit.** Source code must be ≤ 4096 bytes. Comments and whitespace count toward the limit.
+* **Rule #3: No External Dependencies.** Programs must be self-contained. No linking against unusual libraries or requiring special hardware.
+* **Rule #4: It Must Do Something.** No empty or trivial programs. It should have a non-obvious purpose that's revealed when run.
+
+### Critical Deadline
+* **Final Deadline:** March 13, 2026 @ 17:19:23 UTC (22:49 IST)
+* *Late submissions will not be accepted.*
+
+### How to Register
+Registration is free and required before you can submit.
+1. Visit the IOCCC29 registration page and subscribe with your email.
+2. Open the subscription consent email and click the confirmation URL.
+3. Confirm your email and agree to the mailing list policies.
+4. Read the welcome email to complete your registration and receive your submit server credentials.
+
+> *"The IOCCC proves that C code can be both functional and incomprehensible — and that's a beautiful thing."* — The IOCCC Judges
+
+### Classic Obfuscation Example
+```c
+main(_){_^448&&main(-~_);putchar(--_%64?32|-~7[__TIME__-_/8%8][">'txiZ^(~z?"-48]>>";;;====~$::199"[_*2&8|_/64]/(_&2?1:8)%8&1:10);}7:T40f,
+The Slashdot Programming Club has joined forces with Inquicon—the premier Anime event of Inquivesta—to manifest a challenge that blurs the line between digital security and anime culture. 
+
+### Mission: Anime CAPTCHA
+Conventional security is boring. We're challenging you to design the ultimate Anime-Themed CAPTCHA—a gateway that welcomes fans but leaves bots in the dust!
+
+**The Guidelines:**
+* **The Objective:** Create a creative, functional CAPTCHA implementation using anime characters, tropes, or lore.
+* **The Speed:** It must be solvable in 30 seconds or less by a true fan.
+* **The Tech:** Use any frontend framework and host it on GitHub Pages/Vercel.
+* **The Focus:** Creativity over complexity!
+
+### Reward Pool
+**₹1,500 Total** (₹500 for each of the Top 3 Elite Developers)
+
+### Timeline
+* **Submission Deadline:** February 1, 2026
+* **Winners Announced:** February 7, 2026
+
+> *"If you don't like your destiny, don't accept it. Instead, have the courage to change it the way you want it to be." — Naruto Uzumaki*8:T701,
+**The Beginner's Guide to Machine General Intelligence.** 
+
+While the accessibility of modern AI tools has grown rapidly, understanding their underlying architecture remains paramount. We invite you to a comprehensive study of the Mathematical Foundations of Machine Intelligence. This workshop is designed to transition participants from passive users to informed architects of AI systems.
+
+### Event Details
+* **Venue:** Asima Chatterjee Hall
+* **Hosted by:** Shuvam Banerji Seal
+
+---
+
+### Schedule Breakdown
+
+**Day 1: Origins**
+* **Date & Time:** 17th Jan '26 | 2:00 PM — 5:00 PM
+* **Topics:** Counting numbers to LLM Inference. Classifiers, Resource Mapping, and Image Generation from scratch.
+
+**Day 2: The Future**
+* **Date & Time:** 18th Jan '26 | 2:00 PM — 5:00 PM 
+* **Details:** This session involves hands-on programming (carrying your laptop is necessary, but you can do everything on your phone as well).
+* **Topics:** Mastering Boosting Algorithms and building autonomous Agents that act on your behalf. 
+* **Paper Discussion:** We discussed the new hashing algorithm published in "Optimal Bounds for Open Addressing Without Reordering" (2501.02305). The paper mathematically showed improvements on earlier greedy hashing algorithms from $O(1/\delta)$ to $O(\log^2(1/\delta))$.
+
+---
+
+### The Prerequisites
+Before we hit the GPU, verify your foundation. These tracks cover the path from Assembly & Compilers to the logic needed for Neural Networks:
+* **[Learn Python](https://github.com/Shuvam-Banerji-Seal/Python-Course-for-Beginners.git)**
+* **[Master C](https://github.com/Shuvam-Banerji-Seal/C-Programming-for-Beginners.git)**
+
+> *"Artificial Intelligence is like a telescope for the mind. But like a telescope, if you don't know where to point it, you just see static."*9:T697,
+It’s time to blend some creativity, mesh with new skills, and render your imagination in 3D! If Blender has ever looked like a jungle of buttons or you’ve wondered how cubes magically turn into cool art, this workshop will help you smooth out the rough edges. 
+
+No experience is needed. We start from square one and extrude our way up!
+
+### What’s on the Menu
+* Getting familiar with Blender’s interface (we know it looks scary!).
+* Basic 3D modeling—we promise your cubes won’t stay cubes forever.
+* Texturing and simple renders that actually look render-worthy.
+* Tips to avoid getting lost in the viewport abyss.
+
+### Event Details
+* **Speakers:** Manish Behera & Anuprovo Debnath
+* **Venue:** M.N. Saha Lecture Hall Theatre, TRC Ground Floor *(Updated Venue)*
+* **Timing:** 2:00 PM – 5:00 PM IST
+
+### Prerequisites & FAQ
+Please make sure to **install Blender beforehand** unless you enjoy watching progress bars more than polygons. You can download the Free and Open Source 3D Creation Software at [blender.org](https://www.blender.org/).
+
+* **Do you need a laptop?** Yes! Please bring your laptop, **a mouse**, and your charger.
+* **Do you need an extension cable?** Highly recommended.
+* **Can I install it when I get there?** It is highly recommended to install it prior, rather than trusting the `iiserk_wireless` network for a large download on the spot.
+* **Will I need the internet for the workshop?** Probably not!
+
+Whether you’re into design, animation, game assets, or just want to say “I made this in Blender” with confidence, this workshop is where things start to shape up. Let’s rotate ideas, scale up creativity, and face a few normals together.a:T8de,
+The 2025 Nobel Prizes have been announced, and the four clubs—Valence, Biome, Gluon, and Slashdot—are excited to jointly host a two-day series of talks on this year’s Nobel Prizes. Each day features accessible, engaging explanations of the prize-winning work across Physiology or Medicine, Chemistry, Physics, and Economic Sciences. 
+
+Whether you’re curious, confused, or just want to sound smart at dinner, these talks cover the scientific breakthroughs and their profound impacts on our world.
+
+### Event Details
+* **Venue:** Meghnad Saha Auditorium (MN Saha Lecture Theatre)
+* **Time:** 6:00 PM – 7:00 PM 
+
+---
+
+### Day 1: Biology & Chemistry
+**Date:** Wednesday, 19th November 2025
+
+* **6:00 PM – Physiology or Medicine (Hosted by Biome):** Dr. Sumit Sen Santara will shed light on the discovery of CD4+CD25+FOXP3+ regulatory T cells (Treg cells) and their role in peripheral immune tolerance, explaining how our immune system balances robust defense while avoiding destructive self-reactive responses.
+* **6:30 PM – Chemistry (Hosted by Valence):** Prof. Rahul Banerjee will delve into the remarkable world of Metal-Organic Frameworks (MOFs). Discover how these "designed voids" and molecular Lego blocks are being used for climate solutions, clean water, and green fuels. 
+
+### Day 2: Physics & Economic Sciences
+**Date:** Thursday, 20th November 2025
+
+* **6:00 PM – Physics (Hosted by Gluon):** Prof. Sourin Das will present *From Quantum Tunnelling to Quantum Computing: The Rise of Superconducting Circuits*, outlining how macroscopic electrical circuits and Josephson junctions became the building blocks of modern quantum technologies.
+* **6:30 PM – Economic Sciences (Hosted by Slashdot):** Our very own Slashdot Team will present *Creative Destruction and the Engines of Growth: Explaining Two Centuries of Economic Prosperity*. We will explore the historical prerequisites for the Industrial Revolution and the theoretical framework of "creative destruction," demonstrating how entrepreneurial innovation drives long-run aggregate growth.
+
+---
+
+*Note: Refreshments will be served outside the auditorium after the talks, courtesy of the DoIRO and the IRO section.*
+
+![Nobel Talks 2025 Official Poster](/images/nobel-talks-2025-poster.jpg)b:T5d9,
+The Slashdot Programming and Design Club is excited to present a special session on Markov Chain Monte Carlo (MCMC) Simulations — a cornerstone technique in statistical physics, Bayesian inference, and computational research.
+
+This talk will be delivered by **Shibashis Mukhopadhyay**, a 5th-year BS-MS student from the Department of Physical Sciences, IISER Kolkata. He will walk us through the theory behind MCMC methods, explain how to perform such simulations using Python, and share how he applied these techniques in his own research work. 
+
+Expect a blend of mathematical depth, coding insights, and a hands-on demonstration!
+
+### What You’ll Learn
+* Foundations of Markov Chains and Monte Carlo methods
+* Understanding the Metropolis-Hastings algorithm
+* Python implementation of simple MCMC routines
+* Applications of MCMC in real research problems
+* Interactive code walk-through and discussion
+
+### Event Details
+* **Venue:** Asima Chatterjee Auditorium, TRC 2nd Floor
+* **Time:** 2:00 PM – 3:00 PM
+* **Audience:** Everyone from first-year students learning the basics to fifth-year BS-MS students looking to implement MCMC in their thesis and research.
+
+Whether you’re into computational physics, machine learning, or data-driven research, this talk will give you a solid understanding of one of the most versatile simulation tools in modern science.
+
+*Note: Bring your curiosity — and optionally, your laptop if you’d like to follow along with the interactive code demo.*c:T6e7,
+The grand finale of the IBM Qiskit Fall Fest 2025 featured an expert talk and panel discussion, bridging the gap between quantum research and real-world applications[cite: 4]. The event was held at the Ashima Chatterjee Lecture Hall Theatre, TRC 2nd Floor[cite: 4].
+
+### Keynote: Error Mitigation & Careers in Quantum
+The featured talk was delivered by Dr. Ritajit Majumdar, a Research Scientist at IBM Quantum[cite: 4]. He provided deep technical insights into tackling noise in modern quantum computers and navigating real-world careers in the field. 
+
+During the livestream, Dr. Majumdar explained that mitigating errors is crucial for calculating expectation values in algorithms, although it isn't applicable to exact state preparation like quantum communication [00:01:06]. He detailed how physical imperfections—such as faulty qubit preparation, gate errors, and relaxation during idle times—introduce bias into quantum circuits [00:01:59]. To combat this, he introduced Zero Noise Extrapolation (ZNE) as a method to estimate ideal zero-noise expectation values by artificially scaling the noise through gate folding [00:11:17]. He also broke down practical challenges with ZNE and explained how "partial folding" is utilized to maintain signal integrity for deeper circuits [00:20:25].
+
+### Panel Discussion: Industry & Academia
+Following the technical talk, Dr. Majumdar was joined by esteemed faculty members from DPS and CDS for a live panel discussion. The panel addressed:
+*   The roadmap to practical quantum advantage.
+*   Critical skills needed for the emerging quantum workforce.
+*   How industry and academia can collaborate to accelerate innovation.
+
+*(A full recording of the technical talk is available via the YouTube resource link above).*d:T936,
+The second edition of the IBM Qiskit Fall Fest at IISER Kolkata brought together students and enthusiasts to celebrate 100 years of quantum mechanics through hands-on learning. The main fest spanned three days of intensive workshops, lowering the barrier to quantum computing by building fundamental knowledge from the ground up.
+
+### Daily Breakdown & Sessions
+
+**Day 0: Setup & Fundamentals (Oct 24)**
+*   **Venue:** M.N. Saha LHT, Research Complex (RC)
+*   **Activities:** The fest kicked off with a late-evening installation workshop. Participants prepared their local environments using `uv`, Python, and Jupyter notebooks. The night concluded with an introductory session on the core fundamentals of quantum computing, covering qubits, quantum gates, and circuits.
+
+**Day 1: Quantum Entanglement & QEC Intro (Oct 25)**
+*   **Venue:** LHC 107
+*   **Activities:** The second day started with a quick recap for new attendees, jumping straight into guided problem-solving.
+    *   **Session 1:** Explored the mysteries of quantum entanglement and practically implemented the quantum teleportation algorithm in Qiskit.
+    *   **Session 2:** Introduced the vital concept of Quantum Error Correction (QEC) and simulated basic error correction codes.
+
+**Day 2: Hands-on Labs & QEC Simulation (Oct 26)**
+*   **Venue:** MN Saha Auditorium
+*   **Activities:** Building on the momentum, Day 2 deepened the practical knowledge with extensive lab sessions.
+    *   **2:00 PM – 2:30 PM:** A comprehensive Teleportation Notebook Lab featuring step-by-step exercises.
+    *   **2:30 PM – 4:30 PM:** A theoretical deep-dive into the principles and advanced techniques of QEC.
+    *   **4:30 PM – 5:15 PM:** "QEC in Action," a practical simulation of QEC protocols using the Qiskit framework.
+
+Participants who completed and submitted all three Jupyter notebook exercises via the official Google Form earned an official IBM Qiskit certification.
+
+![Main Fest Event Snapshot](/images/qiskit-fall-fest-25.jpg)
+
+**Quick Links:**
+* **Official Website:** [slashdot-iiserk.github.io/qiskit_fallfest/](https://slashdot-iiserk.github.io/qiskit_fallfest/)
+* **Registration & Info:** [About the Event](https://slashdot-iiserk.github.io/qiskit_fallfest/#about)
+* **Installation Guide:** [Prepare your Toolkit](https://slashdot-iiserk.github.io/qiskit_fallfest/#installation)e:T4f8,
+Whether you are a novice or a professional programmer, this workshop will help you get up to speed with programming in Julia. Expect a fun, interactive experience packed with hands-on programming exercises designed to teach you something new.
+
+### Event Details
+* **Host:** Piyush Singh (22MS)
+* **Venue:** CC-1
+* **Timing:** 2:00 PM to 5:00 PM
+
+---
+
+### Post-Event Update: A Phenomenal Success!
+Thank you to everyone who made our Julia Workshop 2025 such an incredible success. We were blown away by the overwhelming response on Day 1—every single computer in CC-1 was occupied! Your enthusiasm, curiosity, and patience during our "unintentional stress test" on the CC-1 network made every moment worthwhile. We are thrilled to have been part of your learning journey. 
+
+All workshop materials, code examples, and resources are available in our official GitHub repository (linked above). Keep experimenting and keep the Julia spirit alive!
+
+---
+
+### Installation Guide
+For those who want to set up Julia on their personal machines or revisit the exercises, follow the steps below.
+
+**For Linux**
+Open your terminal and run the following command, then proceed with the installation:
+```bash
+curl -fsSL [https://install.julialang.org](https://install.julialang.org) | sh0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"min-h-screen pb-16","children":[["$","script",null,{"id":"live-status-data","type":"application/json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L3",null,{"className":"pt-44 pb-24 px-4 sm:px-6 lg:px-12","children":["$","div",null,{"className":"max-w-5xl mx-auto text-center relative z-10","children":[["$","h1",null,{"className":"text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 text-[var(--foreground)] font-heading","children":"Our Events Hub"}],["$","p",null,{"className":"text-xl text-[var(--foreground)] opacity-80 max-w-2xl mx-auto","children":"Workshops, seminars, hackathons, and tech talks organized by Slashdot. Filter by date or search topics below."}]]}]}],["$","div",null,{"className":"max-w-5xl mx-auto px-4 sm:px-6 lg:px-12 pt-12","children":["$","$L4",null,{"initialEvents":[{"slug":"current-event","frontmatter":{"title":"Future Workshop","date":"2026-04-22","time":"17:00 - 19:00 IST","category":"Workshop","status":"Upcoming","resources":{"youtube":"https://youtube.com/","github":"https://github.com/"}},"content":"\nThis workshop covers the basics of Web3, blockchain fundamentals, and how to build your first dApp."},{"slug":"intro-to-web3","frontmatter":{"title":"Introduction to Web3 Technologies","date":"2026-04-15","time":"18:00 - 20:00 IST","category":"Workshop","status":"Upcoming","resources":{"youtube":"https://youtube.com/","github":"https://github.com/"}},"content":"\nThis workshop covers the basics of Web3, blockchain fundamentals, and how to build your first dApp.\n"},{"slug":"option-a-test","frontmatter":{"title":"Option A Event: Weekend Hackathon","date":"2026-04-13 - 2026-04-15","time":"10:00 - 18:00 IST","category":"Hackathon","status":"Past"},"content":"\nThis event spans multiple days as a single block.\n"},{"slug":"option-b-test","frontmatter":{"title":"Option B Event: Workshop Series","date":"2026-04-12 - 2026-04-14","time":"10:00 - 18:00 IST","schedule":[{"date":"2026-04-12","time":"10:00 - 12:00 IST"},{"date":"2026-04-14","time":"18:00 - 20:00 IST"}],"category":"Workshop","status":"Past"},"content":"\nThis event has a custom daily schedule, meaning it will return to upcoming in the gap.\n"},{"slug":"student-talks-git-2026","frontmatter":{"title":"Student Talks: Git Workshop","date":"2026-04-09","time":"21:00 IST","category":"Student Talks","coverImage":"/images/poster/student-talks-git-2026.jpg","status":"Past"},"content":"\nAs the SlashDot tenure for 2025-26 comes to a close, we are hosting a series of Discussion Sessions led by our nominated Office Bearer candidates. \n\nJoin us for the final session of the series, a hands-on **Git Workshop** focusing on version control. \n\n### Event Details\n* **Speaker:** Md Shayan Bari (25MS)\n* **Venue:** LHC G05\n* **Time:** 9:00 PM\n\n### Prerequisites\n* Please bring your fully charged laptops for this session. \n* If you are on Windows, kindly run the following command on an elevated (Admin) Command Prompt to install Git before arriving: \n  `winget install --id Git.Git -e --source winget`\n\nWe encourage everyone to attend and help us choose the best candidates for the next tenure!"},{"slug":"student-talks-python-2026","frontmatter":{"title":"Student Talks: What Python Hides from You","date":"2026-04-08","time":"21:00 IST","category":"Student Talks","coverImage":"/images/poster/student-talks-python-2026.png","status":"Past"},"content":"\nAs the SlashDot tenure for 2025-26 comes to a close, we are hosting a series of Discussion Sessions led by our nominated Office Bearer candidates. \n\nJoin us for the third session of the series, **What Python Hides from You**, where we will explore the underlying mechanics and secrets of the Python programming language.\n\n### Event Details\n* **Speaker:** Afreen Chowdhury (25MS)\n* **Venue:** LHC G05\n* **Time:** 9:00 PM\n\nWe encourage everyone to attend and help us choose the best candidates for the next tenure!"},{"slug":"student-talks-lean-2026","frontmatter":{"title":"Student Talks: Lean: Bridge to Uncertainty","date":"2026-04-07","time":"21:00 IST","category":"Student Talks","coverImage":"/images/poster/student-talks-lean-2026.png","status":"Past"},"content":"\nAs the SlashDot tenure for 2025-26 comes to a close, we are hosting a series of Discussion Sessions led by our nominated Office Bearer candidates. \n\nJoin us for the second session of the series, **Lean: Bridge to Uncertainty**, featuring a foundational introduction to the Lean Theorem Prover.\n\n### Event Details\n* **Speaker:** Alok Jha (25MS)\n* **Venue:** LHC G05\n* **Time:** 9:00 PM\n\nWe encourage everyone to attend and help us choose the best candidates for the next tenure!"},{"slug":"student-talks-game-dev-2026","frontmatter":{"title":"Student Talks: Introduction to Game Development","date":"2026-04-06","time":"21:00 IST","category":"Student Talks","coverImage":"/images/poster/student-talks-game-dev-2026.png","status":"Past"},"content":"\nAs the SlashDot tenure for 2025-26 comes to a close, we are hosting a series of Discussion Sessions led by our nominated Office Bearer candidates. \n\nJoin us for the first session of the series, **Introduction to Game Development**, where we dive into the fundamentals of building games.\n\n### Event Details\n* **Speaker:** Sankhadeep Bera (25MS)\n* **Venue:** LHC G05\n* **Time:** 9:00 PM\n\nWe encourage everyone to attend and help us choose the best candidates for the next tenure!"},{"slug":"past-seminar","frontmatter":{"title":"Design Systems in React","date":"2026-04-05","time":"17:00 - 18:30 IST","category":"Seminar","status":"Past","resources":{"slides":"https://slides.com/...","youtube":"https://youtube.com/..."}},"content":"\nAn overview of building robust and accessible design systems using React.\n"},{"slug":"latex-2026","frontmatter":{"title":"LaTeX Workshop 2026","date":"2026-03-28","time":"14:00 - 17:00 IST","category":"Workshop","coverImage":"/images/poster/latex-2026.png","status":"Past","resources":{"website":"https://www.overleaf.com/"}},"content":"$5"},{"slug":"live-hackathon","frontmatter":{"title":"Website Designing Competition 2026","date":"2026-03-22 - 2026-04-25","time":"00:01 - 23:59 IST","category":"Competition","status":"Live","resources":{"github":"https://github.com/Shuvam-Banerji-Seal/Inter-Batch-Website-Design-2026-","website":"https://shuvam-banerji-seal.github.io/Inter-Batch-Website-Design-2026-/"}},"content":"\nInterbatch Website Designing Competition. Register now to represent your batch.\n"},{"slug":"ioccc-2026","frontmatter":{"title":"IOCCC 2026: The International Obfuscated C Code Contest","date":"2026-03-13","time":"22:49 IST","category":"Competition","coverImage":"/images/poster/ioccc.png","status":"Past","resources":{"website":"https://www.ioccc.org/"}},"content":"$6"},{"slug":"social-network-screening","frontmatter":{"title":"Movie Night: The Social Network","date":"2026-02-27","time":"21:00 - 23:00 IST","category":"Event","coverImage":"/images/poster/social-network-screening-2026.jpg","status":"Past","resources":{"youtube":"https://youtu.be/lB95KLmpLR4?si=6wihPvEv6QVEhe5n"}},"content":"\nRespected Movies Club, \n\"No Screening this weekend.\" ? We can't agree!\nSlashdot presents this week's Movie Night featuring **The Social Network (2010)**. \n\n### Event Details\n* **Venue:** Ashima Chatterjee LHT, 2nd floor TRC\n* **Time:** 9:00 PM\n* **Language:** English\n* **Genre:** Documentary / Drama / Biography\n* **Rating:** PG-13\n* **Directed by:** David Fincher\n* **Duration:** 2 Hours\n\nJoin us for the screening!"},{"slug":"mission-captcha-2026","frontmatter":{"title":"MISSION: CAPTCHA (Slashdot x Inquicon)","date":"2026-02-01","time":"23:59 IST","category":"Competition","coverImage":"/images/mission-captcha-poster.png","status":"Past"},"content":"$7"},{"slug":"ai-ml-workshop-2026","frontmatter":{"title":"/.AI_Talks 2026","date":"2026-01-17 - 2026-01-18","time":"14:00 - 17:00 IST","schedule":[{"date":"2026-01-17","time":"14:00 - 17:00 IST"},{"date":"2026-01-18","time":"14:00 - 17:00 IST"}],"category":"Workshop","status":"Past","resources":{"github":"https://github.com/Shuvam-Banerji-Seal/slashdot_ml_workshop"}},"content":"$8"},{"slug":"blender-workshop-2026","frontmatter":{"title":"3D with Blender","date":"2026-01-10 - 2026-01-11","time":"14:00 - 17:00 IST","schedule":[{"date":"2026-01-10","time":"14:00 - 17:00 IST"},{"date":"2026-01-11","time":"14:00 - 17:00 IST"}],"category":"Workshop","coverImage":"/images/poster/blender-workshop-2026.png","status":"Past","resources":{"website":"https://www.blender.org/"}},"content":"$9"},{"slug":"alphago-screening","frontmatter":{"title":"AlphaGo Screening","date":"2025-11-21","time":"21:20 - 22:50 IST","category":"Event","coverImage":"/images/poster/alphago-screening.jpg","status":"Past","resources":{"youtube":"https://www.youtube.com/watch?v=8tq1C8spV_g"}},"content":"\nSlashDot, in collaboration with the Movie Club of IISER Kolkata, invites you to Day 1 of Weekend Screening as we wrap up the semester with something truly special: **AlphaGo (2017)**. \n\nThe movie club has covered a wide variety of films this semester but hasn't featured a documentary yet, so we’re bringing you AlphaGo. The gripping documentary captures the historic moment when AI challenged Lee Sedol, the world champion in the game of Go, sparking a global conversation about creativity, intuition, and the future of intelligence.\n\n### Event Details\n* **Venue:** M.N. Saha\n* **Time:** 9:20 PM\n* **Duration:** 1 hr 30 mins\n* **Language:** English\n* **Genre:** Documentary / Technology / Drama\n* **CBFC Rating:** U\n\nLet’s take a short break from assignments and revision, enjoy this thought-provoking film together, and recharge before exams!"},{"slug":"nobel-talks-2025","frontmatter":{"title":"The Nobel Talks 2025","date":"2025-11-19 - 2025-11-20","time":"18:00 - 19:00 IST","schedule":[{"date":"2025-11-19","time":"18:00 - 19:00 IST"},{"date":"2025-11-20","time":"18:00 - 19:00 IST"}],"category":"Seminar","coverImage":"/images/poster/nobel-talks-2025.png","status":"Past"},"content":"$a"},{"slug":"mcmc-simulations","frontmatter":{"title":"Special Talk: Exploring MCMC Simulations","date":"2025-11-08","time":"14:00 - 15:00 IST","category":"Student Talk","status":"Past"},"content":"$b"},{"slug":"qiskit-fall-fest","frontmatter":{"title":"Qiskit Fall Fest 2025","date":"2025-10-30","time":"Multiple Sessions (See Description)","category":"Workshop & Hackathon","coverImage":"/images/qiskit-fall-fest.jpg","status":"Past","resources":{"github":"https://github.com/slashdot-iiserk/qiskit_fallfest","website":"https://slashdot-iiserk.github.io/qiskit_fallfest/"}},"content":"\nThe second edition of the IBM Qiskit Fall Fest at IISER Kolkata, celebrating 100 years of quantum mechanics. This multi-day event brings together students and experts to explore quantum technologies through hands-on workshops and specialized lectures.\n\n**Event Schedule Highlights:**\n* **Main Fest (Oct 24-26):** Workshops on qubits, gates, entanglement, and error correction.\n* **Grand Finale (Oct 30):** Expert talk and Panel Discussion from 17:30 - 19:30 IST.\n* **Finale Venue:** Ashima Chatterjee Lecture Hall Theatre, TRC 2nd Floor.\n\n**Quick Links:**\n* **Official Website:** [slashdot-iiserk.github.io/qiskit_fallfest/](https://slashdot-iiserk.github.io/qiskit_fallfest/)\n* **Registration & Info:** [About the Event](https://slashdot-iiserk.github.io/qiskit_fallfest/#about)\n* **Installation Guide:** [Prepare your Toolkit](https://slashdot-iiserk.github.io/qiskit_fallfest/#installation)"},{"slug":"qiskit-finale-2025","frontmatter":{"title":"Qiskit Fall Fest Day 3: Error Mitigation & Careers in Quantum Tech","date":"2025-10-30","time":"17:30 - 19:30 IST","category":"Seminar","coverImage":"/images/poster/qiskit-fall-fest-2025.png","status":"Past","resources":{"youtube":"https://www.youtube.com/watch?v=93S4hP-XPh4"}},"content":"$c"},{"slug":"qiskit-fall-fest-2025","frontmatter":{"title":"IBM Qiskit Fall Fest 2025","date":"2025-10-24 - 2025-10-26","time":"Multiple Sessions (See Schedule)","schedule":[{"date":"2025-10-24","time":"21:30 - 23:45 IST"},{"date":"2025-10-25","time":"14:00 - 17:30 IST"},{"date":"2025-10-26","time":"14:00 - 17:30 IST"}],"category":"Workshop","coverImage":"/images/poster/qiskit-fall-fest-2025.png","status":"Past","resources":{"github":"https://github.com/slashdot-iiserk/qiskit_fallfest","website":"https://slashdot-iiserk.github.io/qiskit_fallfest/","youtube":"https://youtu.be/oEaFOAkAqGc"}},"content":"$d"},{"slug":"julia-workshop-2025","frontmatter":{"title":"2-Day Workshop on Julia","date":"2025-09-20 - 2025-09-21","time":"14:00 - 17:00 IST","category":"Workshop","coverImage":"/images/poster/julia-workshop-2025.png","status":"Past","resources":{"github":"https://github.com/IamPiyushKrSingh/Julia_workshop_2k25"}},"content":"$e"},{"slug":"meet-&-greet-2025","frontmatter":{"title":"Slashdot Meet and Greet (Batch of '25)","date":"2025-08-31","time":"13:30 - 15:00 IST","category":"Event","coverImage":"/images/poster/meet-&-greet-2025.png","status":"Past"},"content":"\nWe're thrilled to welcome you to the Slashdot Meet and Greet! This is your chance to connect with fellow tech enthusiasts, share ideas, and foster collaboration within an ever-welcoming tech community. \n\nWe will introduce you to our present Office Bearers (OBs), some of our previous OBs, and other members of the Club. Expect engaging conversations, fun activities, and a sneak peek into our upcoming projects and initiatives.\n\n**Event Details:**\n* **Venue:** Ashima Chatterjee Seminar Hall, TRC 2nd Floor\n* **Time:** 1:30 PM - 3:00 PM\n\n**F.A.Q:**\n* **Do you need to bring your laptop?** No, you don't need a laptop for the Meet and Greet.\n* **I don't know much about technology or coding, can I join?** Absolutely! Slashdot is for everyone, whether you're a seasoned techie or just starting your journey.\n\n***Note:** Stick around! This event is immediately followed by the **V-Roid Workshop** at 3:00 PM in the same venue.*"},{"slug":"vroid-workshop","frontmatter":{"title":"V-Roid Workshop: 3D Anime Modeling","date":"2025-08-31","time":"15:00 - 17:00 IST","category":"Workshop","coverImage":"/images/poster/vroid-workshop-2025.png","status":"Past"},"content":"\nGreetings fellow Anime enthusiasts! Slashdot is collaborating with the Inquivesta Team (Inquicon) for a hands-on workshop on V-Roid, exploring the 3D modeling software **Vroid Studio**. \n\nWhether you're a beginner or a seasoned designer, this session is going to be a fun and interactive experience diving into 3D anime-style modeling using the Unity-based engine.\n\n**Event Details:**\n* **Venue:** Ashima Chatterjee Lecture Hall Theatre, TRC 2nd Floor\n* **Time:** 3:00 PM - 5:00 PM\n\n**Prerequisites for the Workshop:**\nTo make the most of the session, please ensure the following before you arrive:\n* **Install Software:** Download and install Vroid Studio (based on the Unity engine) prior to the event.\n* **Bring your Laptops:** Ensure they are fully charged, with Vroid Studio installed and ready to launch.\n* **Optional Gear:** If you have a stylus or drawing tablet, feel free to bring it along for finer control.\n\n***Note:** This workshop takes place immediately following the **Slashdot Meet and Greet**.*"},{"slug":"running-llms-locally","frontmatter":{"title":"Running LLMs Locally (Ollama and More!)","date":"2025-08-07","time":"21:00 IST","category":"Discussion Session","coverImage":"/images/poster/running-llms-locally-2025.png","status":"Past","resources":{"youtube":"https://www.youtube.com/live/54t_wub5BIY","github":"https://github.com/Shuvam-Banerji-Seal/Python-Course-for-Beginners/tree/main/discussion_sessions/how_to_run_llms_locally"}},"content":"\nExplore how to run Large Language Models (LLMs) locally using Ollama, discuss GUI interfaces for interacting with Ollama, and dive into integrating these models with Python programs. \n\n**Session Details:**\n* **Conducted By:** Shuvam Banerji Seal\n* **Location:** G05, LHC\n* **Timing:** 9:00 PM onwards\n\nWhether you're a beginner or an experienced coder, this session offers insights into leveraging LLMs for your projects. \n\nFor those who missed it — or wish to revisit — you can watch the livestream recording and access the materials using the resource links above. The GitHub repository includes practice notes, extra guides, and supplementary materials to help you master running LLMs locally."}]}]}]]}],["$Lf"],"$L10"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"rhhCXN-w8hJftbSHKYh5g"}
+f:["$","script","script-0",{"src":"/_next/static/chunks/0k-.tdvr9.~.9.js","async":true}]
+10:["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]
+13:null

@@ -83,6 +83,78 @@
     "schedule": []
   },
   {
+    "id": "event-ai-ml-workshop-2026",
+    "title": "/.AI_Talks 2026",
+    "type": "event",
+    "slug": "ai-ml-workshop-2026",
+    "tags": [
+      "Workshop"
+    ],
+    "description": "The Beginner's Guide to Machine General Intelligence. While the accessibility of modern AI tools has grown rapidly, understanding their underlying architecture remains paramount. We invite you to a c...",
+    "category": "Workshop",
+    "date": "2026-01-17 - 2026-01-18",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Workshop",
+    "time": "14:00 - 17:00 IST",
+    "schedule": [
+      {
+        "date": "2026-01-17",
+        "time": "14:00 - 17:00 IST"
+      },
+      {
+        "date": "2026-01-18",
+        "time": "14:00 - 17:00 IST"
+      }
+    ]
+  },
+  {
+    "id": "event-alphago-screening",
+    "title": "AlphaGo Screening",
+    "type": "event",
+    "slug": "alphago-screening",
+    "tags": [
+      "Event"
+    ],
+    "description": "SlashDot, in collaboration with the Movie Club of IISER Kolkata, invites you to Day 1 of Weekend Screening as we wrap up the semester with something truly special: AlphaGo (2017) . The movie club has...",
+    "category": "Event",
+    "date": "2025-11-21",
+    "image": "/images/poster/alphago-screening.jpg",
+    "url": "",
+    "author": "",
+    "projectType": "Event",
+    "time": "21:20 - 22:50 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-blender-workshop-2026",
+    "title": "3D with Blender",
+    "type": "event",
+    "slug": "blender-workshop-2026",
+    "tags": [
+      "Workshop"
+    ],
+    "description": "It’s time to blend some creativity, mesh with new skills, and render your imagination in 3D! If Blender has ever looked like a jungle of buttons or you’ve wondered how cubes magically turn into cool...",
+    "category": "Workshop",
+    "date": "2026-01-10 - 2026-01-11",
+    "image": "/images/poster/blender-workshop-2026.png",
+    "url": "",
+    "author": "",
+    "projectType": "Workshop",
+    "time": "14:00 - 17:00 IST",
+    "schedule": [
+      {
+        "date": "2026-01-10",
+        "time": "14:00 - 17:00 IST"
+      },
+      {
+        "date": "2026-01-11",
+        "time": "14:00 - 17:00 IST"
+      }
+    ]
+  },
+  {
     "id": "event-current-event",
     "title": "Future Workshop",
     "type": "event",
@@ -119,6 +191,60 @@
     "schedule": []
   },
   {
+    "id": "event-ioccc-2026",
+    "title": "IOCCC 2026: The International Obfuscated C Code Contest",
+    "type": "event",
+    "slug": "ioccc-2026",
+    "tags": [
+      "Competition"
+    ],
+    "description": "Slashdot: The Coding and Designing Club is thrilled to invite you to participate in the 29th International Obfuscated C Code Contest (IOCCC29)—the world's most creative and puzzling C programming com...",
+    "category": "Competition",
+    "date": "2026-03-13",
+    "image": "/images/poster/ioccc.png",
+    "url": "",
+    "author": "",
+    "projectType": "Competition",
+    "time": "22:49 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-julia-workshop-2025",
+    "title": "2-Day Workshop on Julia",
+    "type": "event",
+    "slug": "julia-workshop-2025",
+    "tags": [
+      "Workshop"
+    ],
+    "description": "Whether you are a novice or a professional programmer, this workshop will help you get up to speed with programming in Julia. Expect a fun, interactive experience packed with hands-on programming exe...",
+    "category": "Workshop",
+    "date": "2025-09-20 - 2025-09-21",
+    "image": "/images/poster/julia-workshop-2025.png",
+    "url": "",
+    "author": "",
+    "projectType": "Workshop",
+    "time": "14:00 - 17:00 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-latex-2026",
+    "title": "LaTeX Workshop 2026",
+    "type": "event",
+    "slug": "latex-2026",
+    "tags": [
+      "Workshop"
+    ],
+    "description": "We are presenting a workshop on LaTeX, the premier typesetting software used worldwide for mathematical, physics, and general research papers. LaTeX is an essential tool for creating professional man...",
+    "category": "Workshop",
+    "date": "2026-03-28",
+    "image": "/images/poster/latex-2026.png",
+    "url": "",
+    "author": "",
+    "projectType": "Workshop",
+    "time": "14:00 - 17:00 IST",
+    "schedule": []
+  },
+  {
     "id": "event-live-hackathon",
     "title": "Website Designing Competition 2026",
     "type": "event",
@@ -135,6 +261,87 @@
     "projectType": "Competition",
     "time": "00:01 - 23:59 IST",
     "schedule": []
+  },
+  {
+    "id": "event-mcmc-simulations",
+    "title": "Special Talk: Exploring MCMC Simulations",
+    "type": "event",
+    "slug": "mcmc-simulations",
+    "tags": [
+      "Student Talk"
+    ],
+    "description": "The Slashdot Programming and Design Club is excited to present a special session on Markov Chain Monte Carlo (MCMC) Simulations — a cornerstone technique in statistical physics, Bayesian inference, a...",
+    "category": "Student Talk",
+    "date": "2025-11-08",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Student Talk",
+    "time": "14:00 - 15:00 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-meet-&-greet-2025",
+    "title": "Slashdot Meet and Greet (Batch of '25)",
+    "type": "event",
+    "slug": "meet-&-greet-2025",
+    "tags": [
+      "Event"
+    ],
+    "description": "We're thrilled to welcome you to the Slashdot Meet and Greet! This is your chance to connect with fellow tech enthusiasts, share ideas, and foster collaboration within an ever-welcoming tech communit...",
+    "category": "Event",
+    "date": "2025-08-31",
+    "image": "/images/poster/meet-&-greet-2025.png",
+    "url": "",
+    "author": "",
+    "projectType": "Event",
+    "time": "13:30 - 15:00 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-mission-captcha-2026",
+    "title": "MISSION: CAPTCHA (Slashdot x Inquicon)",
+    "type": "event",
+    "slug": "mission-captcha-2026",
+    "tags": [
+      "Competition"
+    ],
+    "description": "The Slashdot Programming Club has joined forces with Inquicon—the premier Anime event of Inquivesta—to manifest a challenge that blurs the line between digital security and anime culture. Mission: An...",
+    "category": "Competition",
+    "date": "2026-02-01",
+    "image": "/images/mission-captcha-poster.png",
+    "url": "",
+    "author": "",
+    "projectType": "Competition",
+    "time": "23:59 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-nobel-talks-2025",
+    "title": "The Nobel Talks 2025",
+    "type": "event",
+    "slug": "nobel-talks-2025",
+    "tags": [
+      "Seminar"
+    ],
+    "description": "The 2025 Nobel Prizes have been announced, and the four clubs—Valence, Biome, Gluon, and Slashdot—are excited to jointly host a two-day series of talks on this year’s Nobel Prizes. Each day features...",
+    "category": "Seminar",
+    "date": "2025-11-19 - 2025-11-20",
+    "image": "/images/poster/nobel-talks-2025.png",
+    "url": "",
+    "author": "",
+    "projectType": "Seminar",
+    "time": "18:00 - 19:00 IST",
+    "schedule": [
+      {
+        "date": "2025-11-19",
+        "time": "18:00 - 19:00 IST"
+      },
+      {
+        "date": "2025-11-20",
+        "time": "18:00 - 19:00 IST"
+      }
+    ]
   },
   {
     "id": "event-option-a-test",
@@ -200,6 +407,37 @@
     "schedule": []
   },
   {
+    "id": "event-qiskit-fall-fest-2025",
+    "title": "IBM Qiskit Fall Fest 2025",
+    "type": "event",
+    "slug": "qiskit-fall-fest-2025",
+    "tags": [
+      "Workshop"
+    ],
+    "description": "The second edition of the IBM Qiskit Fall Fest at IISER Kolkata brought together students and enthusiasts to celebrate 100 years of quantum mechanics through hands-on learning. The main fest spanned...",
+    "category": "Workshop",
+    "date": "2025-10-24 - 2025-10-26",
+    "image": "/images/poster/qiskit-fall-fest-2025.png",
+    "url": "",
+    "author": "",
+    "projectType": "Workshop",
+    "time": "Multiple Sessions (See Schedule)",
+    "schedule": [
+      {
+        "date": "2025-10-24",
+        "time": "21:30 - 23:45 IST"
+      },
+      {
+        "date": "2025-10-25",
+        "time": "14:00 - 17:30 IST"
+      },
+      {
+        "date": "2025-10-26",
+        "time": "14:00 - 17:30 IST"
+      }
+    ]
+  },
+  {
     "id": "event-qiskit-fall-fest",
     "title": "Qiskit Fall Fest 2025",
     "type": "event",
@@ -215,6 +453,150 @@
     "author": "",
     "projectType": "Workshop & Hackathon",
     "time": "Multiple Sessions (See Description)",
+    "schedule": []
+  },
+  {
+    "id": "event-qiskit-finale-2025",
+    "title": "Qiskit Fall Fest Day 3: Error Mitigation & Careers in Quantum Tech",
+    "type": "event",
+    "slug": "qiskit-finale-2025",
+    "tags": [
+      "Seminar"
+    ],
+    "description": "The grand finale of the IBM Qiskit Fall Fest 2025 featured an expert talk and panel discussion, bridging the gap between quantum research and real-world applications[cite: 4]. The event was held at t...",
+    "category": "Seminar",
+    "date": "2025-10-30",
+    "image": "/images/poster/qiskit-fall-fest-2025.png",
+    "url": "",
+    "author": "",
+    "projectType": "Seminar",
+    "time": "17:30 - 19:30 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-running-llms-locally",
+    "title": "Running LLMs Locally (Ollama and More!)",
+    "type": "event",
+    "slug": "running-llms-locally",
+    "tags": [
+      "Discussion Session"
+    ],
+    "description": "Explore how to run Large Language Models (LLMs) locally using Ollama, discuss GUI interfaces for interacting with Ollama, and dive into integrating these models with Python programs. Session Details:...",
+    "category": "Discussion Session",
+    "date": "2025-08-07",
+    "image": "/images/poster/running-llms-locally-2025.png",
+    "url": "",
+    "author": "",
+    "projectType": "Discussion Session",
+    "time": "21:00 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-social-network-screening",
+    "title": "Movie Night: The Social Network",
+    "type": "event",
+    "slug": "social-network-screening",
+    "tags": [
+      "Event"
+    ],
+    "description": "Respected Movies Club, \"No Screening this weekend.\" ? We can't agree! Slashdot presents this week's Movie Night featuring The Social Network (2010) . Event Details Venue: Ashima Chatterjee LHT, 2nd f...",
+    "category": "Event",
+    "date": "2026-02-27",
+    "image": "/images/poster/social-network-screening-2026.jpg",
+    "url": "",
+    "author": "",
+    "projectType": "Event",
+    "time": "21:00 - 23:00 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-student-talks-game-dev-2026",
+    "title": "Student Talks: Introduction to Game Development",
+    "type": "event",
+    "slug": "student-talks-game-dev-2026",
+    "tags": [
+      "Student Talks"
+    ],
+    "description": "As the SlashDot tenure for 2025-26 comes to a close, we are hosting a series of Discussion Sessions led by our nominated Office Bearer candidates. Join us for the first session of the series, Introdu...",
+    "category": "Student Talks",
+    "date": "2026-04-06",
+    "image": "/images/poster/student-talks-game-dev-2026.png",
+    "url": "",
+    "author": "",
+    "projectType": "Student Talks",
+    "time": "21:00 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-student-talks-git-2026",
+    "title": "Student Talks: Git Workshop",
+    "type": "event",
+    "slug": "student-talks-git-2026",
+    "tags": [
+      "Student Talks"
+    ],
+    "description": "As the SlashDot tenure for 2025-26 comes to a close, we are hosting a series of Discussion Sessions led by our nominated Office Bearer candidates. Join us for the final session of the series, a hands...",
+    "category": "Student Talks",
+    "date": "2026-04-09",
+    "image": "/images/poster/student-talks-git-2026.jpg",
+    "url": "",
+    "author": "",
+    "projectType": "Student Talks",
+    "time": "21:00 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-student-talks-lean-2026",
+    "title": "Student Talks: Lean: Bridge to Uncertainty",
+    "type": "event",
+    "slug": "student-talks-lean-2026",
+    "tags": [
+      "Student Talks"
+    ],
+    "description": "As the SlashDot tenure for 2025-26 comes to a close, we are hosting a series of Discussion Sessions led by our nominated Office Bearer candidates. Join us for the second session of the series, Lean:...",
+    "category": "Student Talks",
+    "date": "2026-04-07",
+    "image": "/images/poster/student-talks-lean-2026.png",
+    "url": "",
+    "author": "",
+    "projectType": "Student Talks",
+    "time": "21:00 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-student-talks-python-2026",
+    "title": "Student Talks: What Python Hides from You",
+    "type": "event",
+    "slug": "student-talks-python-2026",
+    "tags": [
+      "Student Talks"
+    ],
+    "description": "As the SlashDot tenure for 2025-26 comes to a close, we are hosting a series of Discussion Sessions led by our nominated Office Bearer candidates. Join us for the third session of the series, What Py...",
+    "category": "Student Talks",
+    "date": "2026-04-08",
+    "image": "/images/poster/student-talks-python-2026.png",
+    "url": "",
+    "author": "",
+    "projectType": "Student Talks",
+    "time": "21:00 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-vroid-workshop",
+    "title": "V-Roid Workshop: 3D Anime Modeling",
+    "type": "event",
+    "slug": "vroid-workshop",
+    "tags": [
+      "Workshop"
+    ],
+    "description": "Greetings fellow Anime enthusiasts! Slashdot is collaborating with the Inquivesta Team (Inquicon) for a hands-on workshop on V-Roid, exploring the 3D modeling software Vroid Studio . Whether you're a...",
+    "category": "Workshop",
+    "date": "2025-08-31",
+    "image": "/images/poster/vroid-workshop-2025.png",
+    "url": "",
+    "author": "",
+    "projectType": "Workshop",
+    "time": "15:00 - 17:00 IST",
     "schedule": []
   },
   {
