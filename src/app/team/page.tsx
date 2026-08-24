@@ -14,7 +14,9 @@ export default function TeamPage() {
   const membersData = getMarkdownFiles('content/team');
   const members = membersData as unknown as TeamMember[];
 
-  const committeeOrder = ['Lead', 'Dev', 'Design', 'PR'];
+  // Real content uses "Office Bearer" / "Core Committee"; the Lead/Dev/Design/PR
+  // values are kept for backwards compatibility with the documented schema.
+  const committeeOrder = ['Office Bearer', 'Mentor', 'Core Committee', 'Lead', 'Dev', 'Design', 'PR'];
   const sortedMembers = [...members].sort((a, b) => {
     const commA = a.frontmatter.committee || 'zzz';
     const commB = b.frontmatter.committee || 'zzz';

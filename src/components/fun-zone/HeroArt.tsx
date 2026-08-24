@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useMemo } from 'react';
-import { createNoise3D } from 'simplex-noise';
+import { createNoise3D, type NoiseFunction3D } from 'simplex-noise';
 
 // Assuming SYMBOL_POOL is an array of strings like ['A', 'B', 'C']
 // If lib/symbols isn't available, we fallback to a default set.
@@ -81,7 +81,7 @@ class BackgroundSymbol {
     this.y = this.cy + Math.sin(this.angle * 0.8) * this.radius;
   }
 
-  draw(ctx: CanvasRenderingContext2D, mouseX: number, mouseY: number, noise3D: any, time: number) {
+  draw(ctx: CanvasRenderingContext2D, mouseX: number, mouseY: number, noise3D: NoiseFunction3D, time: number) {
     const dx = this.x - mouseX;
     const dy = this.y - mouseY;
     const r = Math.sqrt(dx * dx + dy * dy);

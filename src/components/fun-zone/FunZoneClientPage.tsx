@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from "react";
 import { HeroCanvas } from "@/components/home/HeroCanvas";
 import { MemeCard, GameCard, ArtCard } from "@/components/fun-zone/FunZoneCards";
+import type { MarkdownData } from "@/lib/markdown";
+import { useHydrated } from "@/lib/useHydrated";
 
 // --- CONSTANTS ---
 const STRIP_CONFIG = {
@@ -94,13 +96,13 @@ const SidelongStrip = ({ title, scrollRef, onScroll, children }: SidelongStripPr
 };
 
 interface FunZoneClientPageProps {
-  memes: any[];
-  games: any[];
-  art: any[];
+  memes: MarkdownData[];
+  games: MarkdownData[];
+  art: MarkdownData[];
 }
-
+// Props arrive typed from the server component via getMarkdownFiles().
 export default function FunZoneClientPage({ memes, games, art }: FunZoneClientPageProps) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
   const [visitedSlugs, setVisitedSlugs] = useState<string[]>([]);
 
   const memeScrollRef = useRef<HTMLDivElement>(null);
@@ -108,11 +110,17 @@ export default function FunZoneClientPage({ memes, games, art }: FunZoneClientPa
   const artScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setMounted(true);
-    try {
-      const stored = localStorage.getItem('slashdot_visited_funzone');
-      if (stored) setVisitedSlugs(JSON.parse(stored));
-    } catch (e) { }
+    // Initial read deferred to a microtask: keeps the effect free of
+    // synchronous setState while still populating before first paint.
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        const stored = localStorage.getItem('slashdot_visited_funzone');
+        if (stored) setVisitedSlugs(JSON.parse(stored));
+      } catch { }
+    });
+    return () => { cancelled = true; };
   }, []);
 
   const handleCardClick = (slug: string) => {
@@ -121,7 +129,7 @@ export default function FunZoneClientPage({ memes, games, art }: FunZoneClientPa
       setVisitedSlugs(updated);
       try {
         localStorage.setItem('slashdot_visited_funzone', JSON.stringify(updated));
-      } catch (e) { }
+      } catch { }
     }
   };
 
@@ -180,10 +188,10 @@ export default function FunZoneClientPage({ memes, games, art }: FunZoneClientPa
                 {memes.map((meme) => (
                   <MemeCard
                     key={meme.slug}
-                    title={meme.frontmatter.title}
+                    title={meme.frontmatter.title || meme.slug}
                     category={meme.frontmatter.category_label || "#" + (meme.frontmatter.tags?.[0] || "Meme")}
-                    img={meme.frontmatter.image || meme.frontmatter.coverImage}
-                    description={meme.frontmatter.description}
+                    img={meme.frontmatter.image || meme.frontmatter.coverImage || ''}
+                    description={meme.frontmatter.description || ''}
                     slug={meme.slug}
                     onClick={() => handleCardClick(meme.slug)}
                     className="snap-start"
@@ -202,10 +210,10 @@ export default function FunZoneClientPage({ memes, games, art }: FunZoneClientPa
                 {games.map((game) => (
                   <GameCard
                     key={game.slug}
-                    title={game.frontmatter.title}
-                    description={game.frontmatter.description}
-                    url={game.frontmatter.url}
-                    imgUrl={game.frontmatter.image || game.frontmatter.coverImage}
+                    title={game.frontmatter.title || game.slug}
+                    description={game.frontmatter.description || ''}
+                    url={game.frontmatter.url || '#'}
+                    imgUrl={game.frontmatter.image || game.frontmatter.coverImage || ''}
                     tags={game.frontmatter.tags || []}
                     slug={game.slug}
                     onClick={() => handleCardClick(game.slug)}
@@ -225,7 +233,7 @@ export default function FunZoneClientPage({ memes, games, art }: FunZoneClientPa
                 {art.map((item) => (
                   <ArtCard
                     key={item.slug}
-                    title={item.frontmatter.title}
+                    title={item.frontmatter.title || item.slug}
                     blurColor={item.frontmatter.blurColor || "var(--color-primary)"}
                     slug={item.slug}
                     onClick={() => handleCardClick(item.slug)}

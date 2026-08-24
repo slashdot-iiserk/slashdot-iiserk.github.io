@@ -2,9 +2,58 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 
+/**
+ * Loose, typed view of the frontmatter fields used across the site.
+ * The index signature keeps unknown fields accessible while giving
+ * every consumer a real type instead of `any`.
+ */
+export interface MarkdownFrontmatter {
+  title?: string;
+  name?: string;
+  date?: string;
+  excerpt?: string;
+  description?: string;
+  author?: string;
+  authorEmail?: string;
+  tags?: string[];
+  coverImage?: string;
+  image?: string;
+  category?: string;
+  category_label?: string;
+  url?: string;
+  artType?: string;
+  artComponent?: string;
+  blurColor?: string;
+  status?: string;
+  time?: string;
+  schedule?: { date: string; time: string }[];
+  resources?: Record<string, string>;
+  gallery?: string[];
+  committee?: string;
+  tenure?: string;
+  position?: string;
+  bio?: string;
+  isAlumni?: boolean;
+  tech_stack?: string[];
+  socials?: {
+    github?: string;
+    linkedin?: string;
+    twitter?: string;
+    portfolio?: string;
+  };
+  links?: {
+    github?: string;
+    demo?: string;
+    youtube?: string;
+    website?: string;
+    contact?: string;
+  };
+  [key: string]: unknown;
+}
+
 export interface MarkdownData {
   slug: string;
-  frontmatter: any;
+  frontmatter: MarkdownFrontmatter;
   content: string;
 }
 
@@ -26,7 +75,7 @@ export function getMarkdownFiles(folderName: string): MarkdownData[] {
 
       return {
         slug,
-        frontmatter: matterResult.data,
+        frontmatter: matterResult.data as MarkdownFrontmatter,
         content: matterResult.content,
       };
     });
@@ -54,7 +103,7 @@ export function getMarkdownFileBySlug(folderName: string, slug: string): Markdow
     } else {
       return null;
     }
-  } catch (error) {
+  } catch {
     return null;
   }
 
@@ -62,7 +111,7 @@ export function getMarkdownFileBySlug(folderName: string, slug: string): Markdow
 
   return {
     slug,
-    frontmatter: matterResult.data,
+    frontmatter: matterResult.data as MarkdownFrontmatter,
     content: matterResult.content,
   };
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import Link from 'next/link';
 import { format, parseISO } from 'date-fns';
 import { ProjectData } from '@/lib/projects';
@@ -8,6 +8,7 @@ import SlashdotFallbackCover from './ui/SlashdotFallbackCover';
 import { TagSystem } from './ui/TagSystem';
 import { TypePill } from './ui/TypePill';
 import { getImgPath } from '@/lib/imgUtils';
+import { useHydrated } from '@/lib/useHydrated';
 
 // ─── Inline SVGs (version-stable) ────────────────────────────────────────────
 const GithubIcon = () => (
@@ -42,10 +43,8 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
   const cardRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => { setMounted(true); }, []);
 
   const { frontmatter, slug, content } = project;
   const hasImage = !!frontmatter.coverImage;

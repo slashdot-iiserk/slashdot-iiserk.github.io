@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { flushSync } from 'react-dom';
+import { runViewTransition } from '@/lib/viewTransitions';
 
 interface AuthorPillProps {
   author: string;
@@ -25,7 +26,7 @@ export function AuthorPill({ author, className = "" }: AuthorPillProps) {
       dispatch();
       return;
     }
-    document.startViewTransition(() => {
+    runViewTransition(() => {
       flushSync(dispatch);
     });
   };

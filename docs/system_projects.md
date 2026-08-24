@@ -51,8 +51,8 @@ tech_stack:
   - "Tailwind CSS v4"
   - "Fuse.js"
 links:
-  github: "https://github.com/anuprovo-debnath/slashdot-website-2026"
-  demo: "https://anuprovo-debnath.github.io/slashdot-website-2026/"
+  github: "https://github.com/slashdot-iiserk/slashdot-iiserk.github.io"
+  demo: "https://slashdot-iiserk.github.io/"
   youtube: "https://youtube.com/..."   # Optional
 coverImage: "/images/projects/slashdot-2026.jpg"  # Optional
 date: "2026-04-01"
@@ -201,4 +201,4 @@ Triggered by the `TypePill` or by manually typing `projects/ type:Internal_Tools
 - **No Hardcoded Colors**: Use `var(--color-primary)`, `var(--color-live)`, etc. Never use raw hex values inside component JSX.
 - **Hydration Guards**: Any `localStorage` usage (e.g., for tracking viewed projects) must be behind a `mounted` state check.
 - **Type Categories**: Only `Internal_Tools | Member_Spotlight | Other` are official `category` values. Custom values will not match `TypePill` searches from the index.
-- **GitHub Pages Subpath**: Asset paths in frontmatter must start with `/images/` (not full repo path). The `next.config.ts` `basePath` prepends `/slashdot-website-2026` automatically for all internal `<Image>` and `<Link>` components.
+- **GitHub Pages Root**: Asset paths in frontmatter must start with `/images/` (relative to `public/`). The site is an org Pages repo served at the root domain — no subpath prefix is needed.

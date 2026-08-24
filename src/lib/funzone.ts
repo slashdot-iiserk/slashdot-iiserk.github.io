@@ -1,5 +1,5 @@
-import { getImgPath } from './imgUtils';
-
+// NOTE: types only — the legacy data arrays below are kept in sync with
+// content/funzone/*.md by hand; the listing pages read the markdown directly.
 export interface MemeData {
   title: string;
   category: string;

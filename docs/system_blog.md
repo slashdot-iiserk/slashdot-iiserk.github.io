@@ -237,9 +237,8 @@ Your article content here...
 ```
 
 ### Images in the Body
-- Store images in `public/images/blog/`.
-- Reference them in MDX: `![Alt text](/images/blog/filename.jpg)`
-- Next.js `basePath` (`/slashdot-website-2026`) is prepended automatically by `<Image>` components.
+- Images are stored in `public/images/blog/` and referenced as `/images/blog/filename.jpg`.
+- The site is an org Pages repo served at the root domain (`basePath: ''`), so root-relative paths resolve as written; the `getImgPath()` utility additionally normalizes any `/public`-prefixed paths.
 
 ---
 

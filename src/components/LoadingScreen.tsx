@@ -38,7 +38,11 @@ export function LoadingScreen() {
     const lastVisit = localStorage.getItem(SKIP_STORAGE_KEY);
 
     if (lastVisit && (now - parseInt(lastVisit)) < TIME_SKIP) {
-      // Immediate reveal for returning users
+      // Immediate reveal for returning users.
+      // Intentional setState-in-effect: the skip decision depends on
+      // localStorage, which is only available after mount — reading it during
+      // render would break SSR/hydration. This is a one-shot animation gate,
+      // not derived state.
       document.body.classList.add('stage-active-site');
       document.body.classList.remove('overflow-hidden');
       document.body.style.overflow = '';
@@ -259,6 +263,9 @@ export function LoadingScreen() {
 
     const timeoutId = setTimeout(init, 100);
     return () => clearTimeout(timeoutId);
+    // pathname is intentionally read once per full page load — the loader is a
+    // mount-time cinematic that must not restart on client-side navigations.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isVisible]);
 
   if (!isVisible) return null;

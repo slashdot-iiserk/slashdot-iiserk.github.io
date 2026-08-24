@@ -29,9 +29,9 @@ export default async function FunZoneDetailPage({ params }: { params: Promise<{ 
   // For Art and Design, we still use the specialized interactive viewer
   if (!isMeme && (frontmatter.category === 'art' || frontmatter.category === 'design')) {
     const meta = {
-      title: frontmatter.title,
+      title: frontmatter.title || slug,
       description: frontmatter.description || '',
-      type: frontmatter.category as any
+      type: frontmatter.category as 'art' | 'design'
     };
     return <ArtViewerClient slug={slug} meta={meta} />;
   }

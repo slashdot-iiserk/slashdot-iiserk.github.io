@@ -9,30 +9,41 @@ export function TeamDashboard({ initialMembers }: { initialMembers: TeamMember[]
   // Auto-scroll logic for #Hash anchor links (Relational Search)
   useEffect(() => {
     const hash = window.location.hash;
-    if (hash) {
-      // Remove the # character for querySelector if it's safe, but css ID selectors can be tricky if they have spaces. 
-      // The name should not have special characters.
-      try {
-        // Small delay to ensure components are mounted and layout shift is complete
-        setTimeout(() => {
-          // Decode URL component because hash might be encoded (e.g., #Josh)
-          const targetId = decodeURIComponent(hash.substring(1));
-          const target = document.getElementById(targetId);
-          if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            
-            // Highlight effect using Tailwind's rich ring utilities
-            target.classList.add('ring-4', 'ring-[var(--color-primary)]', 'ring-offset-4', 'ring-offset-[var(--background)]', 'rounded-xl');
-            setTimeout(() => {
-              target.classList.remove('ring-4', 'ring-[var(--color-primary)]', 'ring-offset-4', 'ring-offset-[var(--background)]', 'rounded-xl');
-            }, 2500);
-          }
-        }, 500);
-      } catch (e) {
-        console.warn("Invalid hash selector:", hash);
-      }
+    if (!hash) return;
+
+    const focusMember = (targetId: string): boolean => {
+      const target = document.getElementById(targetId);
+      if (!target) return false;
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // Highlight effect using Tailwind's rich ring utilities
+      target.classList.add('ring-4', 'ring-[var(--color-primary)]', 'ring-offset-4', 'ring-offset-[var(--background)]', 'rounded-xl');
+      setTimeout(() => {
+        target.classList.remove('ring-4', 'ring-[var(--color-primary)]', 'ring-offset-4', 'ring-offset-[var(--background)]', 'rounded-xl');
+      }, 2500);
+      return true;
+    };
+
+    try {
+      // Small delay to ensure components are mounted and layout shift is complete
+      setTimeout(() => {
+        // Decode URL component because hash might be encoded (e.g., #Josh)
+        const targetId = decodeURIComponent(hash.substring(1));
+        if (focusMember(targetId)) return;
+
+        // Not in the currently-rendered grid — the anchor may point at an
+        // alumni member, which only exists in the Legacy view. Switch views,
+        // then focus once the Legacy grid has rendered.
+        const member = initialMembers.find(m => m.slug === targetId);
+        if (member?.frontmatter.isAlumni) {
+          setIsLegacy(true);
+          setTimeout(() => focusMember(targetId), 400);
+        }
+      }, 500);
+    } catch {
+      console.warn("Invalid hash selector:", hash);
     }
-  }, []);
+  }, [initialMembers]);
 
   const activeMembers = initialMembers.filter(m => !m.frontmatter.isAlumni);
   const legacyMembers = initialMembers.filter(m => m.frontmatter.isAlumni === true);

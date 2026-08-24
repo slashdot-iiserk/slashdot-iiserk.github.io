@@ -1,7 +1,8 @@
 'use client';
 
-import { memo, useState, useEffect, useRef } from 'react';
+import { memo, useState } from 'react';
 import { isDayInEvent } from '@/lib/eventUtils';
+import { useHydrated } from '@/lib/useHydrated';
 
 type CalendarEvent = {
   date: string;
@@ -30,32 +31,27 @@ export const InteractiveCalendar = memo(function InteractiveCalendar({
 }: InteractiveCalendarProps) {
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [viewMode, setViewMode] = useState<'month' | 'year' | 'week'>(initialViewMode);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
 
   // Track today
   const d = new Date();
   const todayFormat = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-  const lastActiveDate = useRef<string | null>(null);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // 4. Sync calendar month ONLY when activeDate changes via scrolling.
-  //    This fixes manual scrolling by preventing `currentMonth` dependency loop.
-  useEffect(() => {
-    if (activeDate && activeDate !== lastActiveDate.current) {
-      lastActiveDate.current = activeDate;
-      const parts = activeDate.split('-');
-      if (parts.length >= 3) {
-        const year = parseInt(parts[0], 10);
-        const month = parseInt(parts[1], 10) - 1;
-        const day = parseInt(parts[2], 10);
-        setCurrentMonth(new Date(year, month, day));
-      }
+  // Sync calendar month when activeDate changes (e.g. via scrolling).
+  // Done at render time with a prev-value tracker — the React-sanctioned
+  // pattern for adjusting state in response to prop changes — instead of a
+  // setState-inside-effect (which the react-hooks rules correctly flag).
+  const [lastSyncedActiveDate, setLastSyncedActiveDate] = useState<string | null>(null);
+  if (activeDate && activeDate !== lastSyncedActiveDate) {
+    setLastSyncedActiveDate(activeDate);
+    const parts = activeDate.split('-');
+    if (parts.length >= 3) {
+      const year = parseInt(parts[0], 10);
+      const month = parseInt(parts[1], 10) - 1;
+      const day = parseInt(parts[2], 10);
+      setCurrentMonth(new Date(year, month, day));
     }
-  }, [activeDate]);
+  }
 
   if (!mounted) return <div className="h-64 border border-foreground/10 rounded-xl animate-pulse" />;
 

@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Slashdot Competition - Themed App",
-  description: "A responsive themed website for the Slashdot competition.",
+  title: 'Slashdot | The Coding & Designing Club of IISER Kolkata',
+  description: 'The official website of the Slashdot club of IISER Kolkata — our blog, events, projects, team, and fun zone.',
 };
 
 import { Footer } from "@/components/Footer";

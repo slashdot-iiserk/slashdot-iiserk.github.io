@@ -61,7 +61,7 @@ export const MemeCard = ({ title, category, img, description, slug, onClick, cla
   );
 };
 
-export const GameCard = ({ title, description, url, imgUrl, tags, slug, onClick, className = "" }: GameData & { onClick?: () => void; className?: string }) => {
+export const GameCard = ({ title, description, url, imgUrl, tags, onClick, className = "" }: GameData & { onClick?: () => void; className?: string }) => {
   const [isPressed, setIsPressed] = useState(false);
 
   return (

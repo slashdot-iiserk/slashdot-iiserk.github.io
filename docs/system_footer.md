@@ -105,7 +105,7 @@ Links to all primary site routes:
 
 ### Resources Column (Right)
 External and utility links:
-- **Design Systems** → [GitHub Repository](https://github.com/anuprovo-debnath/slashdot-website-2026) (external, `target="_blank"`)
+- **Design Systems** → [GitHub Repository](https://github.com/slashdot-iiserk/slashdot-iiserk.github.io) (external, `target="_blank"`)
 - **Fun Zone** (`/fun-zone`)
 - **Open Source** → [Slashdot GitHub Org](https://github.com/slashdot-iiserk) (external)
 - **Help Center** → `mailto:slashdot@iiserkol.ac.in`
@@ -204,5 +204,5 @@ const SOCIAL_PLATFORMS = [
 
 - **`#join-us` Anchor**: Do not remove `id="join-us"` from the `<footer>` element. It is the target of the Navbar's "JOIN" button and the mobile drawer's "JOIN THE CLUB" button.
 - **Adding a Social Platform**: Import the icon from `react-icons/fa6` and add a new entry to `SOCIAL_PLATFORMS`. The touch-parity CSS in `globals.css` will need a matching `:active` rule for the new `hover:bg-[color]` class.
-- **Logo Assets**: The logo images are stored at `public/logos/Logo_White_BG.png` and `public/logos/Logo_Black_BG.png`. They include the GitHub Pages base path (`/slashdot-website-2026/`) because they use standard `<img>` src strings.
+- **Logo Assets**: The logo images are stored at `public/logos/Logo_White_BG.png` and `public/logos/Logo_Black_BG.png`. They are referenced with root-relative paths (`/logos/...`) via `next/image` — no base-path prefix needed on the org Pages deployment.
 - **Link Updates**: Internal links use `<Link>` from `next/link`. External links use plain `<a target="_blank">`.

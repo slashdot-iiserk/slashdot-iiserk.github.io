@@ -14,9 +14,8 @@ export function EventStatusBadge({ event }: EventStatusBadgeProps) {
   );
 
   useEffect(() => {
-    // Immediate update to catch shifts
-    setStatus(getEventStatus(event));
-
+    // The initial state already reflects the current time; the heartbeat
+    // handles all subsequent transitions (e.g. Upcoming → Live while on page).
     const interval = setInterval(() => {
       setStatus(getEventStatus(event));
     }, 30000);

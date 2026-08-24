@@ -12,6 +12,15 @@ interface EventCardProps {
 export function EventCard({ event }: EventCardProps) {
   const { title, date, time, category, resources, schedule } = event.frontmatter;
 
+  // Card previews must show plain text — event bodies are markdown, and
+  // rendering them raw leaked symbols like ** and [links](url) onto the card.
+  const plainPreview = event.content
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')   // images → drop
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // [text](url) → text
+    .replace(/[#*`_>|]/g, '')                 // emphasis/heading/table tokens
+    .replace(/\s+/g, ' ')
+    .trim();
+
   const formatRange = (rangeStr: string) => {
     const parts = rangeStr.split(' - ');
     if (parts.length === 1) {
@@ -61,7 +70,7 @@ export function EventCard({ event }: EventCardProps) {
             {title}
           </h3>
           <p className="text-md text-foreground/70 mt-3 line-clamp-3 leading-relaxed opacity-90">
-            {event.content}
+            {plainPreview}
           </p>
         </div>
         

@@ -18,11 +18,13 @@ export function getImgPath(src: string | undefined) {
   return `${REPO_NAME}${normalized}`;
 }
 
+type MdxImgProps = React.ImgHTMLAttributes<HTMLImageElement> & { src?: string };
+
 /**
  * Standard MDX components to handle Repo-prefixed images in Markdown content.
  */
 export const MDX_COMPONENTS = {
-  img: (props: any) => (
+  img: (props: MdxImgProps) => (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       {...props}
