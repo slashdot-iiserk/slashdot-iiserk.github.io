@@ -1,9 +1,9 @@
 # Slashdot Website 2026
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![GitHub Pages](https://img.shields.io/badge/Deployed-GitHub_Pages-222?style=flat-square&logo=github)](https://anuprovo-debnath.github.io/slashdot-website-2026/)
+[![GitHub Pages](https://img.shields.io/badge/Deployed-GitHub_Pages-222?style=flat-square&logo=github)](https://slashdot-iiserk.github.io/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
 > **Slashdot IISER Kolkata** — The premier coding, designing, and technology club of IISER Kolkata. This is the official high-fidelity website for the 2026 season.
@@ -92,7 +92,7 @@ The **Slashdot Website 2026** is a premium, cinematic web experience built for t
 
 | Layer | Technology | Purpose |
 | :--- | :--- | :--- |
-| **Framework** | [Next.js 15 (App Router)](https://nextjs.org/) | SSG, routing, Server Components |
+| **Framework** | [Next.js 16 (App Router)](https://nextjs.org/) | SSG, routing, Server Components |
 | **Language** | [TypeScript 5](https://www.typescriptlang.org/) | Type safety throughout |
 | **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) | Utility-first with CSS variable design tokens |
 | **Content** | [MDX / gray-matter](https://github.com/jonschlinkert/gray-matter) | Markdown-driven blog, events, projects, funzone |
@@ -149,8 +149,8 @@ The full project architecture is documented in the `/docs` directory. Click any 
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/anuprovo-debnath/slashdot-website-2026.git
-cd slashdot-website-2026
+git clone https://github.com/slashdot-iiserk/slashdot-iiserk.github.io.git
+cd slashdot-iiserk.github.io
 
 # 2. Install dependencies
 npm install
@@ -243,9 +243,9 @@ slashdot-website-2026/
 
 The site is configured for **Static Export** (`output: 'export'`) and hosted on **GitHub Pages**.
 
-- **Live URL**: [https://anuprovo-debnath.github.io/slashdot-website-2026/](https://anuprovo-debnath.github.io/slashdot-website-2026/)
-- **Workflow**: Automated via GitHub Actions (`.github/workflows/deploy.yml`) on push to `main`.
-- **Base Path**: All assets and routes are prefixed with `/slashdot-website-2026/`.
+- **Live URL**: [https://slashdot-iiserk.github.io/](https://slashdot-iiserk.github.io/)
+- **Workflow**: Automated via GitHub Actions (`.github/workflows/deploy.yml`) on push to `main`. The build output (`out/`) is published to the `gh-pages` branch.
+- **Base Path**: This is an organization Pages repo (`slashdot-iiserk.github.io`), so the site is served at the **root** — `basePath` is empty in `next.config.ts`, and `REPO_NAME` is empty in `src/lib/imgUtils.tsx`. No subpath prefixes are needed anywhere.
 
 ---
 

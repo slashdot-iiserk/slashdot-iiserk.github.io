@@ -6,6 +6,7 @@ import { flushSync } from 'react-dom';
 import { X, Clock, ChevronRight, BookOpen, Calendar, Rocket, Search, Users } from 'lucide-react';
 import type Fuse from 'fuse.js';
 import { REPO_NAME } from '@/lib/imgUtils';
+import { runViewTransition, supportsViewTransitions } from '@/lib/viewTransitions';
 
 interface SearchIndexItem {
   id: string;
@@ -83,11 +84,11 @@ export function SearchOverlay() {
     const handleOpenWithQuery = (e: any) => {
       const { query: q } = e.detail || {};
       if (q) {
-        if (!document.startViewTransition) {
+        if (!supportsViewTransitions()) {
           setisOpenState(true);
           setQuery(q);
         } else {
-          document.startViewTransition(() => {
+          runViewTransition(() => {
             flushSync(() => {
               setIsOpen(true);
               setQuery(q);
@@ -113,11 +114,7 @@ export function SearchOverlay() {
   };
 
   const toggleOverlay = () => {
-    if (!document.startViewTransition) {
-      setIsOpen(prev => !prev);
-      return;
-    }
-    document.startViewTransition(() => {
+    runViewTransition(() => {
       flushSync(() => {
         setIsOpen(prev => !prev);
       });
@@ -161,8 +158,8 @@ export function SearchOverlay() {
     
     const isScopeTrigger = (valid.includes(oldScope) || valid.includes(newScope)) && oldScope !== newScope;
 
-    if (isScopeTrigger && document.startViewTransition) {
-      document.startViewTransition(() => {
+    if (isScopeTrigger && supportsViewTransitions()) {
+      runViewTransition(() => {
         flushSync(() => {
           setQuery(newVal);
         });

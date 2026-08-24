@@ -218,8 +218,8 @@ export function HeroCanvas({ opacity = 100 }: { opacity?: number } = {}) {
   return (
     <canvas
       ref={canvasRef}
-      className={`absolute inset-0 w-full h-full pointer-events-none opacity-${opacity}`}
-      style={{ zIndex: -10 }}
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      style={{ zIndex: -10, opacity: opacity / 100 }}
       aria-hidden="true"
     />
   );

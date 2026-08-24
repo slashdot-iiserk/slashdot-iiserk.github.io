@@ -36,7 +36,10 @@ export function MemberFlipCard({ member }: { member: TeamMember }) {
     <div 
       className={`relative w-full h-[450px] group cursor-pointer perspective-[1000px] ${isAlumni ? 'grayscale focus:grayscale-0 hover:grayscale-0 transition-all duration-500' : ''}`}
       onClick={() => setIsFlipped(!isFlipped)}
-      id={name}
+      // Anchor id MUST be the slug (filename) — the search index links to
+      // /team#<slug>, and TeamDashboard scrolls via getElementById(hash).
+      // Using the display name here broke every deep-link from search results.
+      id={member.slug}
       ref={cardRef}
     >
       <div 

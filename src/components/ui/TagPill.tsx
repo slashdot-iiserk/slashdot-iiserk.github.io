@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { flushSync } from 'react-dom';
+import { runViewTransition } from '@/lib/viewTransitions';
 
 interface TagPillProps {
   tag: string;
@@ -27,7 +28,7 @@ export function TagPill({ tag, className = "", active = false }: TagPillProps) {
       return;
     }
 
-    document.startViewTransition(() => {
+    runViewTransition(() => {
       flushSync(() => {
         dispatchSearch();
       });

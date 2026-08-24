@@ -3,8 +3,6 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Monitor, Smartphone, Tablet } from 'lucide-react';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
 import SlashdotFallbackCover from '@/components/ui/SlashdotFallbackCover';
 import SlashdotBackground from '@/components/ui/SlashdotBackground';
 import HeroMatrixArt from '@/components/fun-zone/HeroMatrixArt';
@@ -58,8 +56,11 @@ export default function ArtViewerClient({ slug, meta }: ArtViewerClientProps) {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <Navbar />
-
+      {/*
+        NOTE: No <Navbar /> / <Footer /> here — the root layout (src/app/layout.tsx)
+        already renders them around every page. Rendering them again caused
+        duplicated navigation and footer on art-viewer pages.
+      */}
       <main className="flex-1 pt-32 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           {/* Header */}
@@ -156,8 +157,6 @@ export default function ArtViewerClient({ slug, meta }: ArtViewerClientProps) {
           </div>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { flushSync } from 'react-dom';
+import { runViewTransition } from '@/lib/viewTransitions';
 
 interface TypePillProps {
   category: string;
@@ -34,7 +35,7 @@ export function TypePill({ category, className = "" }: TypePillProps) {
       dispatch();
       return;
     }
-    document.startViewTransition(() => {
+    runViewTransition(() => {
       flushSync(dispatch);
     });
   };
