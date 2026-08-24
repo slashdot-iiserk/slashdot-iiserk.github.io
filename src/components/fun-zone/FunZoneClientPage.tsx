@@ -100,7 +100,7 @@ interface FunZoneClientPageProps {
   games: MarkdownData[];
   art: MarkdownData[];
 }
-
+// Props arrive typed from the server component via getMarkdownFiles().
 export default function FunZoneClientPage({ memes, games, art }: FunZoneClientPageProps) {
   const mounted = useHydrated();
   const [visitedSlugs, setVisitedSlugs] = useState<string[]>([]);

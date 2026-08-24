@@ -37,6 +37,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   if (!project) notFound();
 
   const { frontmatter, content } = project;
+  // Hoisted non-optional views of optional frontmatter fields (typed contract).
   const techStack = frontmatter.tech_stack ?? [];
   const status = frontmatter.status ?? 'Maintained';
   const formattedDate = frontmatter.date
