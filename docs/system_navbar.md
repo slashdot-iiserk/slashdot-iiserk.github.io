@@ -100,10 +100,15 @@ This event is also dispatched by `TagPill`, `AuthorPill`, `TypePill` with a quer
 The Navbar runs a 30-second interval to check if any event is currently "Live":
 
 ```tsx
+// Scrapes the rendered /events/ page for its embedded status hub so the
+// heartbeat always reflects fresh markdown data (no stale search index).
 const checkLiveStatus = async () => {
-  const res = await fetch('/slashdot-website-2026/search-index.json', { cache: 'no-store' });
-  const data = await res.json();
-  const events = data.filter(item => item.type === 'event');
+  const res = await fetch(`${REPO_NAME}/events/`, { cache: 'no-store' });
+  const html = await res.text();
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const events = JSON.parse(
+    doc.getElementById('live-status-data')?.textContent || '[]'
+  );
   const isLive = events.some(event => getEventStatus(event) === 'Live');
   setHasLiveEvent(isLive);
 };
@@ -207,5 +212,5 @@ The Navbar both listens for and dispatches the following custom window events:
 
 - **Adding a Route**: Update the `NAV_LINKS` array only. No component re-wiring required.
 - **Live Dot Threshold**: To add a live indicator to another section, give its `NAV_LINKS` entry `hasLiveDot: true`. Supply the condition via the `hasLiveEvent` state (or extend the heartbeat logic).
-- **Base Path Changes**: If `basePath` in `next.config.ts` changes, update the fetch URL in `checkLiveStatus` manually.
+- **Base Path Changes**: The site is an org Pages repo served at the root (`basePath: ''`, `REPO_NAME = ''`). If either constant ever changes, update the fetch URL in `checkLiveStatus` and the `live-status-data` scrape accordingly.
 - **Logo Animation Timing**: Adjust `--rev-base-delay`, `--rev-char-stagger`, and `--rev-dot-duration` CSS custom properties defined inside the `<style jsx>` block in the component.

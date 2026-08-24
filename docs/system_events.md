@@ -62,7 +62,7 @@ The system uses a linear interpolation (LERP) handler to calculate the calendar'
 Static status fields (`Live`, `Upcoming`) in markdown have been replaced by a **Dynamic Status Hub** to eliminate manual maintenance.
 
 ### 🛰️ Automatic Lifecycle Management
-The system utilizes a client-safe utility, [`eventUtils.ts`](file:///d:/Github/slashdot-website-2026/src/lib/eventUtils.ts), to calculate event status in real-time:
+The system utilizes a client-safe utility, `src/lib/eventUtils.ts`, to calculate event status in real-time:
 - **Timezone Sensitivity**: Explicitly handles **IST (UTC+5:30)** parsing for the club's events.
 - **Heartbeat Sync**: Every `EventCard` maintains a 30-second heartbeat. If an event starts while a user is on-page, the **"LIVE"** pulse badge triggers instantly.
 - **Hydration Stability**: Status is synced post-mount to ensure the server-rendered HTML perfectly matches the client's local clock without flickering.

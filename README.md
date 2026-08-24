@@ -176,7 +176,7 @@ This runs `prebuild` (search index generation) then `next build` with `output: '
 ## 📁 Project Structure
 
 ```
-slashdot-website-2026/
+slashdot-iiserk.github.io/
 ├── content/                  # Markdown-driven content
 │   ├── blog/                 # Blog post .md files
 │   ├── events/               # Event .md files

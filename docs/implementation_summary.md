@@ -34,9 +34,9 @@ This document is the architectural "Source of Truth" for the Slashdot Website 20
 
 | Concern | Decision |
 | :--- | :--- |
-| **Framework** | Next.js 15 (App Router, Server Components first) |
+| **Framework** | Next.js 16 (App Router, Server Components first) |
 | **Styling** | Tailwind CSS v4 — no `tailwind.config.js`; tokens in `globals.css` `@theme` block |
-| **Deployment** | Static Export (`output: 'export'`) to GitHub Pages at `/slashdot-website-2026/` |
+| **Deployment** | Static Export (`output: 'export'`) to GitHub Pages at the site root (`https://slashdot-iiserk.github.io/`) — org Pages repo, `basePath` empty |
 | **Theming** | `next-themes` (class strategy: `.dark`) + View Transitions API |
 | **Search** | Fuse.js, pre-indexed at build time, no API calls at runtime |
 | **Content** | MDX + gray-matter for all site sections (blog, events, projects, funzone, team) |
@@ -136,7 +136,7 @@ The Navbar's scroll progress `useEffect` checks `isTransitioningRef.current` bef
 ```css
 @font-face {
   font-family: 'Arista Pro';
-  src: url('/slashdot-website-2026/fonts/AristaProBold.ttf') format('truetype');
+  src: url('/fonts/AristaProBold.ttf') format('truetype');
   font-weight: bold;
   font-display: swap;
   unicode-range: U+0000-002F, U+003A-003F, U+0041-10FFFF;
@@ -170,12 +170,13 @@ Use `font-heading` (mapped to `var(--font-brand)`) for any Arista Pro text. Stan
 ```ts
 const nextConfig = {
   output: 'export',
-  basePath: '/slashdot-website-2026',
-  assetPrefix: '/slashdot-website-2026',
+  basePath: '',            // org Pages repo — served at the root domain
   images: { unoptimized: true },
   trailingSlash: true,
 };
 ```
+
+The matching client-side constant is `REPO_NAME = ''` in `src/lib/imgUtils.tsx`. If the site ever moves back under a subpath, both must be updated together.
 
 ### Workflow
 `.github/workflows/deploy.yml` triggers on push to `main`:
@@ -188,7 +189,7 @@ const nextConfig = {
 - `search-index.json` — Generated at build time. Do not edit manually.
 
 ### Path Resolution Rule
-Because of the `basePath`, all `<Link href="/blog">` and `<Image src="/image.jpg">` components work correctly — Next.js prepends the base path automatically. However, **non-Next.js assets** (fonts, direct `<img>` tags, CSS `url()`) need the full path: `/slashdot-website-2026/fonts/...`.
+Because there is **no basePath** (org Pages repo, served at root), all paths work as written: `<Link href="/blog">`, `<Image src="/image.jpg">`, CSS `url('/fonts/...')`, raw `<img src="/images/...">`, and `fetch('/search-index.json')` all resolve correctly. Use the `getImgPath()` utility (`src/lib/imgUtils.tsx`) for dynamic image path construction and to stay forward-compatible if a base path is ever reintroduced.
 
 ---
 
@@ -421,16 +422,21 @@ style.letterSpacing = '0.1em';
 
 ### The 30s Heartbeat
 ```ts
+// The Navbar scrapes the rendered /events/ page for its embedded status hub.
 const checkLiveStatus = async () => {
-  const res = await fetch('/slashdot-website-2026/search-index.json', { cache: 'no-store' });
-  const data: SearchIndexItem[] = await res.json();
-  const isLive = data
-    .filter(item => item.type === 'event')
-    .some(event => getEventStatus(event) === 'Live');
+  const res = await fetch(`${REPO_NAME}/events/`, { cache: 'no-store' });
+  const html = await res.text();
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const events = JSON.parse(
+    doc.getElementById('live-status-data')?.textContent || '[]'
+  );
+  const isLive = events.some(event => getEventStatus(event) === 'Live');
   setHasLiveEvent(isLive);
 };
 setInterval(checkLiveStatus, 30_000);
 ```
+
+> The Events page embeds this data via `<script id="live-status-data" type="application/json">` (see `src/app/events/page.tsx`). Any change to that page's markup or script id will silently break the heartbeat — keep them in sync.
 
 ### Visual Output
 - **Desktop Navbar**: `animate-ping` red dot over the "Events" link when `hasLiveEvent === true`.
@@ -489,18 +495,20 @@ Covered in detail in [`docs/system_search.md`](./system_search.md). Key points:
 
 ---
 
-## 20. Asset Pathing — GitHub Pages Subpath
+## 20. Asset Pathing — GitHub Pages Root
+
+The site is an **organization Pages repo** and is served at the root domain, with `basePath: ''` in `next.config.ts` and `REPO_NAME = ''` in `src/lib/imgUtils.tsx`. All paths work exactly as written:
 
 | Context | Correct Approach |
 | :--- | :--- |
-| `<Link href="/blog">` | ✅ Next.js prepends `basePath` automatically |
-| `<Image src="/images/foo.jpg">` | ✅ `next/image` prepends `basePath` automatically |
-| `url('/fonts/AristaProBold.ttf')` in CSS | ❌ Must manually write `/slashdot-website-2026/fonts/...` |
-| `<img src="/images/foo.jpg">` (raw HTML) | ❌ Must manually write `/slashdot-website-2026/images/...` |
-| `fetch('/search-index.json')` | ❌ Must manually write `/slashdot-website-2026/search-index.json` |
+| `<Link href="/blog">` | ✅ Works as written (no basePath to prepend) |
+| `<Image src="/images/foo.jpg">` | ✅ Works as written |
+| `url('/fonts/AristaProBold.ttf')` in CSS | ✅ Works as written |
+| `<img src="/images/foo.jpg">` (raw HTML) | ✅ Works as written |
+| `fetch('/search-index.json')` | ✅ Works as written |
 
-Use the `getImgPath(path)` utility (`src/lib/utils.ts`) for dynamic image path construction in components that cannot use `next/image`.
+Use the `getImgPath(path)` utility (`src/lib/imgUtils.tsx`) for dynamic image path construction — it normalizes `/public`-prefixed paths and stays forward-compatible if a base path is ever reintroduced.
 
 ---
 
-*Last Updated: April 17, 2026 (Full documentation audit & expansion)*
+*Last Updated: August 2026 (documentation audit — root-basePath deployment, live-status scraping architecture)*
