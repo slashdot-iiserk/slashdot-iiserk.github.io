@@ -3,21 +3,22 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { MemeCard, GameCard, ArtCard } from '../fun-zone/FunZoneCards';
+import type { MarkdownData } from '@/lib/markdown';
 
 interface HomeFunPreviewProps {
-  memes: any[];
-  games: any[];
-  art: any[];
+  memes: MarkdownData[];
+  games: MarkdownData[];
+  art: MarkdownData[];
 }
 
 export const HomeFunPreview = ({ memes, games, art }: HomeFunPreviewProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const scrollRef = React.useRef<HTMLDivElement>(null);
-  
+
   const [selection, setSelection] = useState<{
-    meme: any | null;
-    game: any | null;
-    art: any | null;
+    meme: MarkdownData | null;
+    game: MarkdownData | null;
+    art: MarkdownData | null;
   }>({
     meme: null,
     game: null,
@@ -26,22 +27,20 @@ export const HomeFunPreview = ({ memes, games, art }: HomeFunPreviewProps) => {
 
   useEffect(() => {
     if (memes.length > 0 && games.length > 0 && art.length > 0) {
-      const randomMeme = memes[Math.floor(Math.random() * memes.length)];
-      const randomGame = games[Math.floor(Math.random() * games.length)];
-      const randomArt = art[Math.floor(Math.random() * art.length)];
-
+      // Intentional setState-in-effect: Math.random() must never run during
+      // render (server/client mismatch). The preview is picked once, right
+      // after mount, so the SSR HTML stays deterministic.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSelection({
-        meme: randomMeme,
-        game: randomGame,
-        art: randomArt
+        meme: memes[Math.floor(Math.random() * memes.length)],
+        game: games[Math.floor(Math.random() * games.length)],
+        art: art[Math.floor(Math.random() * art.length)]
       });
     }
   }, [memes, games, art]);
 
   // Auto-scroll logic (Mobile Only)
   useEffect(() => {
-    let intervalId: NodeJS.Timeout;
-
     const handleAutoScroll = () => {
       if (scrollRef.current && !isHovered) {
         const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
@@ -59,11 +58,11 @@ export const HomeFunPreview = ({ memes, games, art }: HomeFunPreviewProps) => {
       }
     };
 
-    intervalId = setInterval(handleAutoScroll, 5000);
+    const intervalId = setInterval(handleAutoScroll, 5000);
     return () => clearInterval(intervalId);
   }, [isHovered]);
 
-  if (!selection.meme) return null;
+  if (!selection.meme || !selection.game || !selection.art) return null;
 
   return (
     <section 
@@ -96,26 +95,26 @@ export const HomeFunPreview = ({ memes, games, art }: HomeFunPreviewProps) => {
         >
           <div className="snap-start w-full">
             <MemeCard
-              title={selection.meme.frontmatter.title}
+              title={selection.meme.frontmatter.title || selection.meme.slug}
               category={selection.meme.frontmatter.category_label || "#" + (selection.meme.frontmatter.tags?.[0] || "Meme")}
-              img={selection.meme.frontmatter.image || selection.meme.frontmatter.coverImage}
-              description={selection.meme.frontmatter.description}
+              img={selection.meme.frontmatter.image || selection.meme.frontmatter.coverImage || ''}
+              description={selection.meme.frontmatter.description || ''}
               slug={selection.meme.slug}
             />
           </div>
           <div className="snap-start w-full">
             <GameCard
-              title={selection.game.frontmatter.title}
-              description={selection.game.frontmatter.description}
-              url={selection.game.frontmatter.url}
-              imgUrl={selection.game.frontmatter.image || selection.game.frontmatter.coverImage}
+              title={selection.game.frontmatter.title || selection.game.slug}
+              description={selection.game.frontmatter.description || ''}
+              url={selection.game.frontmatter.url || '#'}
+              imgUrl={selection.game.frontmatter.image || selection.game.frontmatter.coverImage || ''}
               tags={selection.game.frontmatter.tags || []}
               slug={selection.game.slug}
             />
           </div>
           <div className="snap-start w-full">
             <ArtCard
-              title={selection.art.frontmatter.title}
+              title={selection.art.frontmatter.title || selection.art.slug}
               blurColor={selection.art.frontmatter.blurColor || "var(--color-primary)"}
               slug={selection.art.slug}
             />

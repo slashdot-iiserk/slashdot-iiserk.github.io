@@ -12,10 +12,9 @@ interface TagDialogueProps {
 }
 
 function TagDialogue({ tags, onClose, cardRect, title = "Tags" }: TagDialogueProps) {
-  const [mounted, setMounted] = useState(false);
-
+  // Rendered only from a user click (never during SSR/hydration), so no
+  // mounted gate is needed here.
   useEffect(() => {
-    setMounted(true);
     window.addEventListener('scroll', onClose, { passive: true });
     window.addEventListener('resize', onClose);
     return () => {
@@ -23,8 +22,6 @@ function TagDialogue({ tags, onClose, cardRect, title = "Tags" }: TagDialoguePro
       window.removeEventListener('resize', onClose);
     };
   }, [onClose]);
-
-  if (!mounted) return null;
 
   const popupWidth = cardRect.width * 0.9;
   const gap = cardRect.width * 0.05;
@@ -78,12 +75,14 @@ interface TagSystemProps {
 export function TagSystem({ tags, cardRef, title }: TagSystemProps) {
   const [hasOverflow, setHasOverflow] = useState(false);
   const [isDialogueOpen, setIsDialogueOpen] = useState(false);
+  const [dialogueRect, setDialogueRect] = useState<DOMRect | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const el = containerRef.current;
     const checkOverflow = () => {
-      if (containerRef.current) {
-        setHasOverflow(containerRef.current.scrollHeight > 30);
+      if (el) {
+        setHasOverflow(el.scrollHeight > 30);
       }
     };
     checkOverflow();
@@ -91,9 +90,12 @@ export function TagSystem({ tags, cardRef, title }: TagSystemProps) {
     return () => window.removeEventListener('resize', checkOverflow);
   }, [tags]);
 
+  // Capture the card's rect at click time — reading refs inside event
+  // handlers is safe; reading them during render is not.
   const openDialogue = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    setDialogueRect(cardRef.current?.getBoundingClientRect() ?? null);
     setIsDialogueOpen(true);
   };
 
@@ -119,12 +121,12 @@ export function TagSystem({ tags, cardRef, title }: TagSystemProps) {
         </button>
       )}
 
-      {isDialogueOpen && cardRef.current && (
+      {isDialogueOpen && dialogueRect && (
         <TagDialogue
           tags={tags}
           title={title}
           onClose={() => setIsDialogueOpen(false)}
-          cardRect={cardRef.current.getBoundingClientRect()}
+          cardRect={dialogueRect}
         />
       )}
     </div>

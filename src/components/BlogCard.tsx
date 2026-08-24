@@ -9,6 +9,7 @@ import { TagSystem } from './ui/TagSystem';
 import { AuthorPill } from './ui/AuthorPill';
 
 import { getImgPath } from '@/lib/imgUtils';
+import { useHydrated } from '@/lib/useHydrated';
 
 interface BlogCardProps {
   post: MarkdownData;
@@ -18,14 +19,20 @@ interface BlogCardProps {
 export function BlogCard({ post, index }: BlogCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [visitedSlugs, setVisitedSlugs] = useState<string[]>([]);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
 
   useEffect(() => {
-    setMounted(true);
-    try {
-      const stored = localStorage.getItem('slashdot_visited_blogs');
-      if (stored) setVisitedSlugs(JSON.parse(stored));
-    } catch (e) { }
+    // Initial read deferred to a microtask: keeps the effect free of
+    // synchronous setState while still populating before first paint.
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        const stored = localStorage.getItem('slashdot_visited_blogs');
+        if (stored) setVisitedSlugs(JSON.parse(stored));
+      } catch { }
+    });
+    return () => { cancelled = true; };
   }, []);
 
   const handlePostClick = (slug: string) => {
@@ -34,7 +41,7 @@ export function BlogCard({ post, index }: BlogCardProps) {
       setVisitedSlugs(updated);
       try {
         localStorage.setItem('slashdot_visited_blogs', JSON.stringify(updated));
-      } catch (e) { }
+      } catch { }
     }
   };
 
@@ -80,7 +87,7 @@ export function BlogCard({ post, index }: BlogCardProps) {
       <div className="flex flex-col h-[376px] overflow-hidden">
         <div className="relative w-full h-[180px] shrink-0 overflow-hidden border-b border-black/10 dark:border-white/10">
           {hasImage ? (
-            <img src={getImgPath(post.frontmatter.coverImage)} alt={post.frontmatter.title} className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+            <img src={getImgPath(post.frontmatter.coverImage)} alt={post.frontmatter.title || ''} className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
           ) : (
             <SlashdotFallbackCover className="h-full" />
           )}
@@ -89,7 +96,7 @@ export function BlogCard({ post, index }: BlogCardProps) {
         <div className="px-5 pt-4 pb-1 flex flex-col flex-1 overflow-hidden">
           <div className="relative flex items-center justify-between w-full mb-1 text-[14px] sm:text-[15px] font-bold tracking-tight">
             <div className="z-[20] relative text-xl sm:text-[15px]">
-              <AuthorPill author={post.frontmatter.author} />
+              <AuthorPill author={post.frontmatter.author || ''} />
             </div>
             <div className="text-black/50 dark:text-white/50 uppercase tracking-widest text-[11px] sm:text-[12px]">{formattedDate}</div>
           </div>
@@ -103,7 +110,7 @@ export function BlogCard({ post, index }: BlogCardProps) {
         </div>
       </div>
 
-      <TagSystem tags={post.frontmatter.tags} cardRef={cardRef} />
+      <TagSystem tags={post.frontmatter.tags ?? []} cardRef={cardRef} />
     </div>
   );
 }

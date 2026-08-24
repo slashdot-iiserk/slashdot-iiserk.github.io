@@ -81,8 +81,8 @@ export function SearchOverlay() {
 
     window.addEventListener('keydown', handleKeyDown);
     // Custom trigger from navbar and tag pills
-    const handleOpenWithQuery = (e: any) => {
-      const { query: q } = e.detail || {};
+    const handleOpenWithQuery = (e: Event) => {
+      const { query: q } = ((e as CustomEvent).detail ?? {}) as { query?: string };
       if (q) {
         if (!supportsViewTransitions()) {
           setisOpenState(true);
@@ -100,11 +100,11 @@ export function SearchOverlay() {
       }
     };
 
-    window.addEventListener('slashdot:open-search' as any, handleOpenWithQuery);
-    
+    window.addEventListener('slashdot:open-search', handleOpenWithQuery);
+
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('slashdot:open-search' as any, handleOpenWithQuery);
+      window.removeEventListener('slashdot:open-search', handleOpenWithQuery);
     };
   }, [isOpen]);
 
@@ -225,8 +225,6 @@ export function SearchOverlay() {
       };
       initFuse();
     }
-  // isTagMode/isAuthorMode/isTypeMode — only rebuild when mode flips, not every keystroke
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, fullIndex, activeScope, isTagMode, isAuthorMode, isTypeMode]);
 
   // 6. Perform Search — strip prefix characters before querying Fuse

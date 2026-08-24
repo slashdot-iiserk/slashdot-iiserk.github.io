@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, Search } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
@@ -20,12 +19,10 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false);
-  const [scrolled, setScrolled] = React.useState(false);
   const [scrollProgress, setScrollProgress] = React.useState(0);
   const pathname = usePathname();
   const logoRef = React.useRef<HTMLDivElement>(null);
   const [isLoaded, setIsLoaded] = React.useState(false);
-  const [isSkipped, setIsSkipped] = React.useState(false);
   const [shouldAnimate, setShouldAnimate] = React.useState(false);
   const [hasLiveEvent, setHasLiveEvent] = React.useState(false);
   // Guard: skip scroll updates while a View Transition is in progress,
@@ -43,7 +40,6 @@ export function Navbar() {
     const handleScroll = () => {
       // Ignore scroll events fired during a View Transition snapshot
       if (isTransitioningRef.current) return;
-      setScrolled(window.scrollY > 20);
       setScrollProgress(calcProgress());
     };
 
@@ -52,14 +48,13 @@ export function Navbar() {
     const handleTransitionEnd = () => {
       isTransitioningRef.current = false;
       // Resync after transition ends with the real scroll position
-      setScrolled(window.scrollY > 20);
       setScrollProgress(calcProgress());
     };
 
-    const handleReady = (e?: any) => {
+    const handleReady = (e?: Event) => {
       setIsLoaded(true);
-      if (e?.detail?.skipped) {
-        setIsSkipped(true);
+      if ((e as CustomEvent | undefined)?.detail?.skipped) {
+        // Returning visitor within the skip window: reveal instantly.
         setShouldAnimate(true);
       } else {
         // Wait for flight animation to finish before triggering the typing reveal
@@ -93,8 +88,10 @@ export function Navbar() {
           const doc = parser.parseFromString(html, "text/html");
           const script = doc.getElementById('live-status-data');
           if (script) {
-            const events = JSON.parse(script.textContent || '[]');
-            const isAnythingLive = events.some((event: any) => {
+            const events = JSON.parse(script.textContent || '[]') as Pick<
+              EventData['frontmatter'], 'date' | 'time' | 'schedule'
+            >[];
+            const isAnythingLive = events.some((event) => {
               return getEventStatus(event) === 'Live';
             });
             setHasLiveEvent(isAnythingLive);
@@ -150,7 +147,7 @@ export function Navbar() {
                       key={i}
                       // ONLY apply the animation class if we are NOT on the home page
                       className={pathname !== '/' && shouldAnimate ? "logo-char-reveal" : "opacity-0"}
-                      style={{ "--i": i } as any}
+                      style={{ "--i": i } as React.CSSProperties}
                     >
                       {char}
                     </span>

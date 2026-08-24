@@ -10,6 +10,22 @@ interface EventsSystemProps {
   initialEvents: EventData[];
 }
 
+// ── Layout Constants (module scope: true constants — stable effect deps) ──
+const SEARCH_BAR_HEIGHT = 56; // h-14
+const SEARCH_BAR_GAP = 24; // space between search bar and content
+const PADDING_TOP = SEARCH_BAR_HEIGHT + SEARCH_BAR_GAP; // 84px
+const STICKY_TOP_PX = 112; // Navbar (88px) + 24px Gap
+const DOCKED_GAP = 24; // matches gap-6 between cards (24px)
+const SIDEBAR_WIDTH = 0.30;
+const CARDS_BTM_PAD = 24; // matches gap-6 between cards (24px)
+
+// ── Scroll Thresholds ────────────────────────────────────────────────
+const PHASE2_START = 200;
+const PHASE3_START = PHASE2_START + 50; // 250
+const PHASE3_END = PHASE3_START + 50; // 300
+const INTERPOLATION_START = PHASE2_START - 50; // 150
+const PRE_TRIGGER_OFFSET = SEARCH_BAR_HEIGHT + 70;
+
 export function EventsSystem({ initialEvents }: EventsSystemProps) {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [activeDate, setActiveDate] = useState<string | null>(() => {
@@ -29,21 +45,7 @@ export function EventsSystem({ initialEvents }: EventsSystemProps) {
     return () => window.removeEventListener('resize', checkSize);
   }, []);
 
-  // ── Layout Constants (preserved from original working code) ────────────
-  const SEARCH_BAR_HEIGHT = 56; // h-14
-  const SEARCH_BAR_GAP = 24; // space between search bar and content
-  const PADDING_TOP = SEARCH_BAR_HEIGHT + SEARCH_BAR_GAP; // 84px
-  const STICKY_TOP_PX = 112; // Navbar (88px) + 24px Gap
-  const DOCKED_GAP = 24; // matches gap-6 between cards (24px)
-  const SIDEBAR_WIDTH = 0.30;
-  const CARDS_BTM_PAD = 24; // matches gap-6 between cards (24px)
-
-  // ── Scroll Thresholds (preserved from original) ────────────────────────
-  const PHASE2_START = 200;
-  const PHASE3_START = PHASE2_START + 50; // 250
-  const PHASE3_END = PHASE3_START + 50; // 300
-  const INTERPOLATION_START = PHASE2_START - 50; // 150
-  const PRE_TRIGGER_OFFSET = SEARCH_BAR_HEIGHT + 70;
+  // ── Scroll engine uses the module-scope layout constants above ──────────
 
   const observerRef = useRef<IntersectionObserver | null>(null);
   const parentRef = useRef<HTMLDivElement>(null);

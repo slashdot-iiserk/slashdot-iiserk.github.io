@@ -28,6 +28,7 @@ export function HomeStrip({
 
   // 1. Intersection Observer for Visibility
   useEffect(() => {
+    const container = containerRef.current;
     const observer = new IntersectionObserver(
       ([entry]) => {
         setIsVisible(entry.isIntersecting);
@@ -35,13 +36,13 @@ export function HomeStrip({
       { threshold: 0.1 } // Start when 10% is visible
     );
 
-    if (containerRef.current) {
-      observer.observe(containerRef.current);
+    if (container) {
+      observer.observe(container);
     }
 
     return () => {
-      if (containerRef.current) {
-        observer.unobserve(containerRef.current);
+      if (container) {
+        observer.unobserve(container);
       }
     };
   }, []);

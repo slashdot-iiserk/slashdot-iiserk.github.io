@@ -8,6 +8,7 @@ import SlashdotBackground from '@/components/ui/SlashdotBackground';
 import HeroMatrixArt from '@/components/fun-zone/HeroMatrixArt';
 import { HeroArt } from '@/components/fun-zone/HeroArt';
 import MemeViewer from '@/components/fun-zone/MemeViewer';
+import { useHydrated } from '@/lib/useHydrated';
 
 interface ArtViewerClientProps {
   slug: string;
@@ -33,11 +34,10 @@ const COMPONENT_MAP = {
 };
 
 export default function ArtViewerClient({ slug, meta }: ArtViewerClientProps) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
   const [frameSize, setFrameSize] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
 
   useEffect(() => {
-    setMounted(true);
     window.scrollTo(0, 0);
   }, []);
 
@@ -46,13 +46,16 @@ export default function ArtViewerClient({ slug, meta }: ArtViewerClientProps) {
   const getComponent = () => {
     if (meta.type === 'meme') return COMPONENT_MAP.meme;
     if (meta.type === 'art' || meta.type === 'design') {
-      const group = COMPONENT_MAP[meta.type as keyof typeof COMPONENT_MAP] as any;
-      return group[slug as keyof typeof group] || SlashdotFallbackCover;
+      const group = COMPONENT_MAP[meta.type as keyof typeof COMPONENT_MAP] as Record<string, React.ComponentType<{ slug?: string; className?: string }>>;
+      return group[slug] || SlashdotFallbackCover;
     }
     return SlashdotFallbackCover;
   };
 
-  const FrameContent = getComponent();
+  // Create an ELEMENT (not a component binding) so the render output stays
+  // compliant with the react-hooks "no components created during render" rule.
+  const FrameComponent = getComponent();
+  const frame = React.createElement(FrameComponent, { className: "w-full h-full", slug });
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -122,7 +125,7 @@ export default function ArtViewerClient({ slug, meta }: ArtViewerClientProps) {
 
               {/* Design Content */}
               <div className="absolute inset-0 flex items-center justify-center bg-background">
-                <FrameContent className="w-full h-full" slug={slug} />
+                {frame}
 
                 {/* Frame Metadata Overlay */}
                 <div className="absolute bottom-6 right-6 px-4 py-2 bg-black/60 backdrop-blur-md rounded-full border border-white/10 text-[10px] font-mono text-white/70 uppercase tracking-widest flex items-center gap-4">

@@ -3,6 +3,13 @@
 import { useEffect, useRef } from "react";
 import { HeroCanvas } from "@/components/home/HeroCanvas";
 
+declare global {
+  interface Window {
+    /** Cached navbar logo rect for the scroll-fly morph (position:fixed — never moves). */
+    __slashdotNavRect?: DOMRect;
+  }
+}
+
 export function HomeHero() {
   // Refs for the elements we will animate
   const heroTextRef = useRef<HTMLDivElement>(null); // The transforming flying element
@@ -71,7 +78,7 @@ export function HomeHero() {
       if (navTextEl) {
         const navRect = navTextEl.getBoundingClientRect();
         // Store for use when we switch to fixed
-        (window as any).__slashdotNavRect = navRect;
+        window.__slashdotNavRect = navRect;
       }
     });
 
@@ -85,7 +92,7 @@ export function HomeHero() {
       const heroCentY = heroRect.top + heroRect.height / 2;
 
       // Compute the total static delta to the navbar — pure viewport coords, never changes
-      const navRect: DOMRect = (window as any).__slashdotNavRect
+      const navRect: DOMRect | undefined = window.__slashdotNavRect
         ?? document.getElementById('final-logo-text')?.getBoundingClientRect();
       if (!navRect) return;
 

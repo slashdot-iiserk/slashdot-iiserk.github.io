@@ -40,7 +40,7 @@ export function TeamDashboard({ initialMembers }: { initialMembers: TeamMember[]
           setTimeout(() => focusMember(targetId), 400);
         }
       }, 500);
-    } catch (e) {
+    } catch {
       console.warn("Invalid hash selector:", hash);
     }
   }, [initialMembers]);

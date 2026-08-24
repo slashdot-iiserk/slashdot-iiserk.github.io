@@ -42,7 +42,7 @@ export function getEvents(): EventData[] {
 
       const frontmatter = matterResult.data as EventData['frontmatter'];
       if (!frontmatter.status) {
-        frontmatter.status = getEventStatus(frontmatter as any);
+        frontmatter.status = getEventStatus(frontmatter);
       }
 
       return {

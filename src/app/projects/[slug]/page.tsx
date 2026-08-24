@@ -37,6 +37,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   if (!project) notFound();
 
   const { frontmatter, content } = project;
+  const techStack = frontmatter.tech_stack ?? [];
+  const status = frontmatter.status ?? 'Maintained';
   const formattedDate = frontmatter.date
     ? format(parseISO(frontmatter.date), 'MMMM do, yyyy')
     : '';
@@ -65,7 +67,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           {/* Meta row */}
           <div className="flex flex-wrap items-center justify-between gap-3 w-full border-b border-black/5 dark:border-white/10 pb-4 mb-6 text-[15px] font-bold tracking-tight">
             <div className="flex items-center gap-3">
-              <StatusBadge status={frontmatter.status} />
+              <StatusBadge status={status} />
               {frontmatter.category && (
                 <TypePill category={frontmatter.category} />
               )}
@@ -78,9 +80,9 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           </div>
 
           {/* Tech stack tags */}
-          {frontmatter.tech_stack?.length > 0 && (
+          {techStack.length > 0 && (
             <div className="flex flex-wrap gap-2.5 mb-6">
-              {frontmatter.tech_stack.map((tech: string) => (
+              {techStack.map((tech: string) => (
                 <TagPill key={tech} tag={tech} />
               ))}
             </div>

@@ -1,14 +1,10 @@
 'use client';
-import React, { useEffect, useState } from 'react';
-import { useTheme } from 'next-themes';
+import React from 'react';
+import { useHydrated } from '@/lib/useHydrated';
 
 export default function SlashdotFallbackCover({ className = "h-48" }: { className?: string }) {
-  const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // Hydration gate only — visuals are CSS-variable driven and theme-agnostic.
+  const mounted = useHydrated();
 
   if (!mounted) return <div className={`w-full bg-gray-50 dark:bg-background ${className}`} />;
 

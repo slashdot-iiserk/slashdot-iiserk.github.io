@@ -1,5 +1,6 @@
 'use client';
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { useHydrated } from '@/lib/useHydrated';
 
 /**
  * HIGH-FIDELITY INTERACTIVE BRAND MATRIX
@@ -7,13 +8,13 @@ import React, { useEffect, useState, useRef } from 'react';
  * Uses Tan=3 slanted geometry and mouse-aware parallax.
  */
 export default function HeroMatrixArt({ className = "w-full h-full" }: { className?: string }) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
   const mouseRef = useRef({ x: 0, y: 0 });
   const layersRef = useRef<SVGGElement[]>([]);
   const maskRef = useRef<HTMLDivElement>(null);
+  const hubRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setMounted(true);
     mouseRef.current = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -24,6 +25,11 @@ export default function HeroMatrixArt({ className = "w-full h-full" }: { classNa
     const tick = () => {
       if (maskRef.current) {
         maskRef.current.style.background = `radial-gradient(circle 350px at ${mouseRef.current.x}px ${mouseRef.current.y}px, transparent, var(--color-bg) 100%)`;
+      }
+      // Mouse-following hub glow is applied imperatively here (not during
+      // render) so we never read refs while rendering.
+      if (hubRef.current) {
+        hubRef.current.style.background = `radial-gradient(circle 400px at ${mouseRef.current.x}px ${mouseRef.current.y}px, rgba(var(--color-primary-rgb), 0.4), transparent 80%)`;
       }
 
       layersRef.current.forEach((layer, i) => {
@@ -50,12 +56,10 @@ export default function HeroMatrixArt({ className = "w-full h-full" }: { classNa
 
   return (
     <div className={`relative overflow-hidden pointer-events-none ${className}`}>
-      {/* Interactive Hub Layer */}
+      {/* Interactive Hub Layer — background driven imperatively via rAF */}
       <div 
+        ref={hubRef}
         className="absolute inset-0 z-10 mix-blend-soft-light opacity-30"
-        style={{
-          background: `radial-gradient(circle 400px at ${mouseRef.current.x}px ${mouseRef.current.y}px, rgba(var(--color-primary-rgb), 0.4), transparent 80%)`
-        }}
       />
 
       <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">

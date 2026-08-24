@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { SYMBOL_POOL } from "@/lib/symbols";
-import { createNoise3D } from "simplex-noise";
+import { createNoise3D, type NoiseFunction3D } from "simplex-noise";
 
 // ============================================================================
 // CONFIGURATION: Tweak these variables to easily alter the Canvas aesthetics!
@@ -95,7 +95,7 @@ class BackgroundSymbol {
     this.y = this.cy + Math.sin(this.angle * 0.8) * this.radius;
   }
 
-  draw(ctx: CanvasRenderingContext2D, mouseX: number, mouseY: number, noise3D: any, time: number) {
+  draw(ctx: CanvasRenderingContext2D, mouseX: number, mouseY: number, noise3D: NoiseFunction3D, time: number) {
     const dx = this.x - mouseX;
     const dy = this.y - mouseY;
     const r = Math.sqrt(dx * dx + dy * dy);

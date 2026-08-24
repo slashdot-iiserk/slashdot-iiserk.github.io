@@ -1,7 +1,7 @@
 import { getEvents, getEventBySlug } from '@/lib/events';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { notFound } from 'next/navigation';
-import { format, parseISO } from 'date-fns';
+import { format } from 'date-fns';
 import Link from 'next/link';
 import { TagPill } from '@/components/ui/TagPill';
 import { EventStatusBadge } from '@/components/events/EventStatusBadge';
@@ -24,7 +24,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
     notFound();
   }
 
-  const { title, date, time, category, status, resources, gallery } = event.frontmatter;
+  const { title, date, time, category, resources, gallery } = event.frontmatter;
 
   const parsedDate = new Date(date);
   const formattedDate = !isNaN(parsedDate.getTime()) 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import Link from 'next/link';
 import { format, parseISO } from 'date-fns';
 import { ProjectData } from '@/lib/projects';
@@ -8,6 +8,7 @@ import SlashdotFallbackCover from './ui/SlashdotFallbackCover';
 import { TagSystem } from './ui/TagSystem';
 import { TypePill } from './ui/TypePill';
 import { getImgPath } from '@/lib/imgUtils';
+import { useHydrated } from '@/lib/useHydrated';
 
 // ─── Inline SVGs (version-stable) ────────────────────────────────────────────
 const GithubIcon = () => (
@@ -145,8 +146,7 @@ function ProjectGridCard({ project, mounted }: ProjectGridCardProps) {
 }
 
 export default function ProjectGrid({ projects }: { projects: ProjectData[] }) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
+  const mounted = useHydrated();
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12 w-full px-2">
