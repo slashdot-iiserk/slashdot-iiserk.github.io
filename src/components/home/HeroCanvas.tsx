@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { useTheme } from "next-themes";
 import { SYMBOL_POOL } from "@/lib/symbols";
 import { createNoise3D } from "simplex-noise";
 
@@ -9,8 +10,9 @@ import { createNoise3D } from "simplex-noise";
 // ============================================================================
 export const CONFIG = {
   // 1. Performance & Density
-  MAX_SYMBOLS: 600,            // Starting symbol count
-  MIN_SYMBOLS: 200,            // Lowest it will drop to maintain performance
+  MAX_SYMBOLS: 600,            // Maximum starting symbol count (target for 1920x1080)
+  MIN_SYMBOLS: 200,            // Minimum culling floor for 1920x1080
+  DENSITY_FACTOR: 600 / (1920 * 1080), // Target density of particles per pixel
   CULL_RATE: 50,               // Number of symbols removed per lag spike
   FPS_DROP_THRESHOLD_MS: 35,   // If frame processing takes longer than this (sub-30fps)
   SLOW_FRAME_TOLERANCE: 10,    // Consecutive laggy frames before culling triggers
@@ -23,11 +25,12 @@ export const CONFIG = {
   BASE_OPACITY_MAX: 1.0,       // Maximum native opacity of a particle
 
   // 3. Movement Physics (Brownian & Oscillation)
-  BROWNIAN_JITTER: 0.01,        // Unpredictable pixel drift speed per frame
-  OSCILLATION_RADIUS_MIN: 10,  // Minimum structural swing of the Lissajous orbit
+  BROWNIAN_JITTER: 0.0,        // Disabled to prevent high-frequency subpixel shivering
+  OSCILLATION_RADIUS_MIN: 15,  // Slightly larger minimum swing for better motion
   OSCILLATION_RADIUS_MAX: 100,  // Maximum structural swing of the Lissajous orbit
-  OSCILLATION_SPEED_MIN: 0.001,
-  OSCILLATION_SPEED_MAX: 0.005,
+  OSCILLATION_SPEED_MIN: 0.003, // Increased min speed to prevent slow-motion discrete pixel snapping
+  OSCILLATION_SPEED_MAX: 0.008, // Increased max speed proportionally
+
 
   // 4. Gaussian Ring Visibility (Around Mouse)
   RING_BASE_RADIUS: 160,       // Baseline resting radius of the visible ring
@@ -55,12 +58,10 @@ class BackgroundSymbol {
   speed: number;
   baseOpacity: number;
   hue: number;         // Random hue across full 0–360 spectrum (HSV x,100,100)
-  canvas: HTMLCanvasElement;
 
-  constructor(canvas: HTMLCanvasElement) {
-    this.canvas = canvas;
-    this.cx = Math.random() * this.canvas.width;
-    this.cy = Math.random() * this.canvas.height;
+  constructor(width: number, height: number) {
+    this.cx = Math.random() * width;
+    this.cy = Math.random() * height;
     this.x = this.cx;
     this.y = this.cy;
     this.char = SYMBOL_POOL[Math.floor(Math.random() * SYMBOL_POOL.length)];
@@ -79,23 +80,23 @@ class BackgroundSymbol {
     this.hue = Math.random() * 360;
   }
 
-  update() {
+  update(width: number, height: number) {
     this.angle += this.speed;
 
     // Abstracting to CONFIG
     this.cx += (Math.random() - 0.5) * CONFIG.BROWNIAN_JITTER;
     this.cy += (Math.random() - 0.5) * CONFIG.BROWNIAN_JITTER;
 
-    if (this.cx < -50) this.cx = this.canvas.width + 50;
-    if (this.cx > this.canvas.width + 50) this.cx = -50;
-    if (this.cy < -50) this.cy = this.canvas.height + 50;
-    if (this.cy > this.canvas.height + 50) this.cy = -50;
+    if (this.cx < -50) this.cx = width + 50;
+    if (this.cx > width + 50) this.cx = -50;
+    if (this.cy < -50) this.cy = height + 50;
+    if (this.cy > height + 50) this.cy = -50;
 
     this.x = this.cx + Math.cos(this.angle) * this.radius;
     this.y = this.cy + Math.sin(this.angle * 0.8) * this.radius;
   }
 
-  draw(ctx: CanvasRenderingContext2D, mouseX: number, mouseY: number, noise3D: any, time: number) {
+  draw(ctx: CanvasRenderingContext2D, mouseX: number, mouseY: number, noise3D: any, time: number, isDark: boolean) {
     const dx = this.x - mouseX;
     const dy = this.y - mouseY;
     const r = Math.sqrt(dx * dx + dy * dy);
@@ -121,17 +122,36 @@ class BackgroundSymbol {
 
     if (finalOpacity < 0.01) return;
 
+    // Fix jagged motion by snapping rendering coordinates to physical device pixels.
+    // This prevents anti-aliasing shimmering from sub-pixel text rendering.
+    const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
+    const renderX = Math.round(this.x * dpr) / dpr;
+    const renderY = Math.round(this.y * dpr) / dpr;
+
+    ctx.save();
+    ctx.translate(renderX, renderY);
+    ctx.rotate(theta);
     ctx.font = `${this.size}px monospace`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
     ctx.globalAlpha = finalOpacity;
-    // HSV(hue, 100, 100) → HSL(hue, 100%, 50%) — fully saturated, full brightness
-    ctx.fillStyle = `hsl(${this.hue}, 100%, 50%)`;
-    ctx.fillText(this.char, this.x, this.y);
-    ctx.globalAlpha = 1.0;
+    // Dynamic styling based on the theme (saturated for dark mode, darker/readable for light mode)
+    const saturation = isDark ? 100 : 70;
+    const lightness = isDark ? 50 : 45;
+    ctx.fillStyle = `hsl(${this.hue}, ${saturation}%, ${lightness}%)`;
+    ctx.fillText(this.char, 0, 0);
+    ctx.restore();
   }
 }
 
 export function HeroCanvas({ opacity = 100 }: { opacity?: number } = {}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { resolvedTheme } = useTheme();
+  const themeRef = useRef(resolvedTheme);
+
+  useEffect(() => {
+    themeRef.current = resolvedTheme;
+  }, [resolvedTheme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -142,35 +162,68 @@ export function HeroCanvas({ opacity = 100 }: { opacity?: number } = {}) {
     let animationFrameId: number;
     let symbols: BackgroundSymbol[] = [];
 
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+
+    let maxSymbols = CONFIG.MAX_SYMBOLS;
+    let minSymbols = CONFIG.MIN_SYMBOLS;
+
+    let mouseX = width / 2;
+    let mouseY = height / 2;
 
     const noise3D = createNoise3D();
 
     const initCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      symbols = Array.from({ length: CONFIG.MAX_SYMBOLS }, () => new BackgroundSymbol(canvas));
+      const dpr = window.devicePixelRatio || 1;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.scale(dpr, dpr);
+
+      const area = width * height;
+      const baseSymbols = Math.round(area * CONFIG.DENSITY_FACTOR);
+      maxSymbols = Math.max(50, Math.min(CONFIG.MAX_SYMBOLS, baseSymbols));
+      minSymbols = Math.max(20, Math.min(CONFIG.MIN_SYMBOLS, Math.round(baseSymbols * 0.33)));
+
+      symbols = Array.from({ length: maxSymbols }, () => new BackgroundSymbol(width, height));
     };
 
     initCanvas();
 
     const resizeHandler = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const dpr = window.devicePixelRatio || 1;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.scale(dpr, dpr);
+
+      const area = width * height;
+      const baseSymbols = Math.round(area * CONFIG.DENSITY_FACTOR);
+      maxSymbols = Math.max(50, Math.min(CONFIG.MAX_SYMBOLS, baseSymbols));
+      minSymbols = Math.max(20, Math.min(CONFIG.MIN_SYMBOLS, Math.round(baseSymbols * 0.33)));
+
+      // Adjust particle count to match new screen density
+      if (symbols.length < maxSymbols) {
+        const diff = maxSymbols - symbols.length;
+        for (let i = 0; i < diff; i++) {
+          symbols.push(new BackgroundSymbol(width, height));
+        }
+      } else if (symbols.length > maxSymbols) {
+        symbols.length = maxSymbols;
+      }
+
       symbols.forEach(symbol => {
-        if (symbol.cx > canvas.width) symbol.cx = Math.random() * canvas.width;
-        if (symbol.cy > canvas.height) symbol.cy = Math.random() * canvas.height;
+        if (symbol.cx > width) symbol.cx = Math.random() * width;
+        if (symbol.cy > height) symbol.cy = Math.random() * height;
       });
     };
 
     const mouseMoveHandler = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
-      const scaleX = canvas.width / rect.width;
-      const scaleY = canvas.height / rect.height;
-
-      mouseX = (e.clientX - rect.left) * scaleX;
-      mouseY = (e.clientY - rect.top) * scaleY;
+      mouseX = e.clientX - rect.left;
+      mouseY = e.clientY - rect.top;
     };
 
     window.addEventListener("resize", resizeHandler);
@@ -186,7 +239,7 @@ export function HeroCanvas({ opacity = 100 }: { opacity?: number } = {}) {
         const delta = timestamp - lastTime;
         if (delta > CONFIG.FPS_DROP_THRESHOLD_MS) {
           slowFramesTracker++;
-          if (slowFramesTracker > CONFIG.SLOW_FRAME_TOLERANCE && symbols.length > CONFIG.MIN_SYMBOLS) {
+          if (slowFramesTracker > CONFIG.SLOW_FRAME_TOLERANCE && symbols.length > minSymbols) {
             symbols.length -= CONFIG.CULL_RATE;
             slowFramesTracker = 0;
           }
@@ -196,11 +249,12 @@ export function HeroCanvas({ opacity = 100 }: { opacity?: number } = {}) {
       }
       lastTime = timestamp;
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, width, height);
 
+      const isDark = themeRef.current !== "light";
       symbols.forEach(symbol => {
-        symbol.update();
-        symbol.draw(ctx, mouseX, mouseY, noise3D, time);
+        symbol.update(width, height);
+        symbol.draw(ctx, mouseX, mouseY, noise3D, time, isDark);
       });
 
       animationFrameId = requestAnimationFrame(render);

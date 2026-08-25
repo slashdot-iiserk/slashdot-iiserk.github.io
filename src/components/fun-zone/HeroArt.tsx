@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useMemo } from 'react';
+import { useTheme } from 'next-themes';
 import { createNoise3D } from 'simplex-noise';
 
 // Assuming SYMBOL_POOL is an array of strings like ['A', 'B', 'C']
@@ -19,17 +20,18 @@ interface HeroCanvasProps {
  */
 const CONFIG = {
   MIN_SYMBOLS: 200,
+  DENSITY_FACTOR: 600 / (1920 * 1080),
   CULL_RATE: 50,
   FPS_DROP_THRESHOLD_MS: 35,
   SLOW_FRAME_TOLERANCE: 10,
   FONT_SIZE_MIN: 10,
   FONT_SIZE_MAX: 24,
   BASE_OPACITY_MAX: 1.0,
-  BROWNIAN_JITTER: 0.01,
-  OSCILLATION_RADIUS_MIN: 10,
+  BROWNIAN_JITTER: 0.1,
+  OSCILLATION_RADIUS_MIN: 15,
   OSCILLATION_RADIUS_MAX: 100,
-  OSCILLATION_SPEED_MIN: 0.001,
-  OSCILLATION_SPEED_MAX: 0.005,
+  OSCILLATION_SPEED_MIN: 0.003,
+  OSCILLATION_SPEED_MAX: 0.008,
   RING_BASE_RADIUS: 160,
   RING_BREATHE_AMPLITUDE: 20,
   RING_BREATHE_SPEED: 1.2,
@@ -81,7 +83,7 @@ class BackgroundSymbol {
     this.y = this.cy + Math.sin(this.angle * 0.8) * this.radius;
   }
 
-  draw(ctx: CanvasRenderingContext2D, mouseX: number, mouseY: number, noise3D: any, time: number) {
+  draw(ctx: CanvasRenderingContext2D, mouseX: number, mouseY: number, noise3D: any, time: number, isDark: boolean) {
     const dx = this.x - mouseX;
     const dy = this.y - mouseY;
     const r = Math.sqrt(dx * dx + dy * dy);
@@ -102,10 +104,24 @@ class BackgroundSymbol {
 
     if (finalOpacity < 0.01) return;
 
+    // Fix jagged motion by snapping rendering coordinates to physical device pixels.
+    const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
+    const renderX = Math.round(this.x * dpr) / dpr;
+    const renderY = Math.round(this.y * dpr) / dpr;
+
+    ctx.save();
+    ctx.translate(renderX, renderY);
+    ctx.rotate(theta);
     ctx.font = `${this.size}px monospace`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
     ctx.globalAlpha = finalOpacity;
-    ctx.fillStyle = `hsl(${this.hue}, 100%, 50%)`;
-    ctx.fillText(this.char, this.x, this.y);
+    // Dynamic styling based on the theme (saturated for dark mode, darker/readable for light mode)
+    const saturation = isDark ? 100 : 70;
+    const lightness = isDark ? 50 : 35;
+    ctx.fillStyle = `hsl(${this.hue}, ${saturation}%, ${lightness}%)`;
+    ctx.fillText(this.char, 0, 0);
+    ctx.restore();
   }
 }
 
@@ -118,6 +134,12 @@ export function HeroArt({
 }: HeroCanvasProps & { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
+  const { resolvedTheme } = useTheme();
+  const themeRef = useRef(resolvedTheme);
+
+  useEffect(() => {
+    themeRef.current = resolvedTheme;
+  }, [resolvedTheme]);
 
   // UseMemo to ensure noise function is only created once
   const noise3D = useMemo(() => createNoise3D(), []);
@@ -134,6 +156,10 @@ export function HeroArt({
     let lastTime = 0;
     let slowFramesTracker = 0;
 
+    const densityFactor = maxSymbols / (1920 * 1080);
+    let currentMaxSymbols = maxSymbols;
+    let currentMinSymbols = CONFIG.MIN_SYMBOLS;
+
     const handleResize = () => {
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
@@ -141,9 +167,14 @@ export function HeroArt({
       canvas.height = rect.height * dpr;
       ctx.scale(dpr, dpr);
 
+      const area = rect.width * rect.height;
+      const baseSymbols = Math.round(area * densityFactor);
+      currentMaxSymbols = Math.max(50, Math.min(maxSymbols, baseSymbols));
+      currentMinSymbols = Math.max(20, Math.min(CONFIG.MIN_SYMBOLS, Math.round(baseSymbols * 0.33)));
+
       // Initialize or re-fill symbols
       if (symbols.length === 0) {
-        symbols = Array.from({ length: maxSymbols }, () =>
+        symbols = Array.from({ length: currentMaxSymbols }, () =>
           new BackgroundSymbol(
             rect.width,
             rect.height,
@@ -151,14 +182,36 @@ export function HeroArt({
             primaryHue === 'random' ? undefined : primaryHue
           )
         );
+      } else {
+        // Adjust particle count to match new screen density
+        if (symbols.length < currentMaxSymbols) {
+          const diff = currentMaxSymbols - symbols.length;
+          for (let i = 0; i < diff; i++) {
+            symbols.push(
+              new BackgroundSymbol(
+                rect.width,
+                rect.height,
+                symbolPool,
+                primaryHue === 'random' ? undefined : primaryHue
+              )
+            );
+          }
+        } else if (symbols.length > currentMaxSymbols) {
+          symbols.length = currentMaxSymbols;
+        }
+
+        symbols.forEach(symbol => {
+          if (symbol.cx > rect.width) symbol.cx = Math.random() * rect.width;
+          if (symbol.cy > rect.height) symbol.cy = Math.random() * rect.height;
+        });
       }
     };
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
-      mouseRef.current = { 
-        x: e.clientX - rect.left, 
-        y: e.clientY - rect.top 
+      mouseRef.current = {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
       };
     };
 
@@ -171,7 +224,7 @@ export function HeroArt({
         const delta = timestamp - lastTime;
         if (delta > CONFIG.FPS_DROP_THRESHOLD_MS) {
           slowFramesTracker++;
-          if (slowFramesTracker > CONFIG.SLOW_FRAME_TOLERANCE && symbols.length > CONFIG.MIN_SYMBOLS) {
+          if (slowFramesTracker > CONFIG.SLOW_FRAME_TOLERANCE && symbols.length > currentMinSymbols) {
             symbols.length -= CONFIG.CULL_RATE;
             slowFramesTracker = 0;
           }
@@ -183,9 +236,10 @@ export function HeroArt({
 
       ctx.clearRect(0, 0, rect.width, rect.height);
 
+      const isDark = themeRef.current !== "light";
       for (let i = 0; i < symbols.length; i++) {
         symbols[i].update(rect.width, rect.height);
-        symbols[i].draw(ctx, mouseRef.current.x, mouseRef.current.y, noise3D, time);
+        symbols[i].draw(ctx, mouseRef.current.x, mouseRef.current.y, noise3D, time, isDark);
       }
 
       animationFrameId = requestAnimationFrame(render);
