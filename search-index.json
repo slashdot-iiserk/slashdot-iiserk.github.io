@@ -155,39 +155,21 @@
     ]
   },
   {
-    "id": "event-current-event",
-    "title": "Future Workshop",
+    "id": "event-color-grading-2026",
+    "title": "Color Grading Workshop",
     "type": "event",
-    "slug": "current-event",
+    "slug": "color-grading-2026",
     "tags": [
       "Workshop"
     ],
-    "description": "This workshop covers the basics of Web3, blockchain fundamentals, and how to build your first dApp....",
+    "description": "Join us for a collaborative Color Grading Workshop brought to you by Movie Club × Pixel Club × Slashdot. This session brings together filmmaking, visual storytelling, and Slashdot's core design exper...",
     "category": "Workshop",
-    "date": "2026-04-22",
-    "image": "",
+    "date": "2026-02-01",
+    "image": "/images/poster/color-grading-2026.jpg",
     "url": "",
     "author": "",
     "projectType": "Workshop",
-    "time": "17:00 - 19:00 IST",
-    "schedule": []
-  },
-  {
-    "id": "event-intro-to-web3",
-    "title": "Introduction to Web3 Technologies",
-    "type": "event",
-    "slug": "intro-to-web3",
-    "tags": [
-      "Workshop"
-    ],
-    "description": "This workshop covers the basics of Web3, blockchain fundamentals, and how to build your first dApp....",
-    "category": "Workshop",
-    "date": "2026-04-15",
-    "image": "",
-    "url": "",
-    "author": "",
-    "projectType": "Workshop",
-    "time": "18:00 - 20:00 IST",
+    "time": "15:00 - 19:00 IST",
     "schedule": []
   },
   {
@@ -245,24 +227,6 @@
     "schedule": []
   },
   {
-    "id": "event-live-hackathon",
-    "title": "Website Designing Competition 2026",
-    "type": "event",
-    "slug": "live-hackathon",
-    "tags": [
-      "Competition"
-    ],
-    "description": "Interbatch Website Designing Competition. Register now to represent your batch....",
-    "category": "Competition",
-    "date": "2026-03-22 - 2026-04-25",
-    "image": "",
-    "url": "",
-    "author": "",
-    "projectType": "Competition",
-    "time": "00:01 - 23:59 IST",
-    "schedule": []
-  },
-  {
     "id": "event-mcmc-simulations",
     "title": "Special Talk: Exploring MCMC Simulations",
     "type": "event",
@@ -281,21 +245,57 @@
     "schedule": []
   },
   {
-    "id": "event-meet-&-greet-2025",
+    "id": "event-meet-and-greet-2025",
     "title": "Slashdot Meet and Greet (Batch of '25)",
     "type": "event",
-    "slug": "meet-&-greet-2025",
+    "slug": "meet-and-greet-2025",
     "tags": [
       "Event"
     ],
     "description": "We're thrilled to welcome you to the Slashdot Meet and Greet! This is your chance to connect with fellow tech enthusiasts, share ideas, and foster collaboration within an ever-welcoming tech communit...",
     "category": "Event",
     "date": "2025-08-31",
-    "image": "/images/poster/meet-&-greet-2025.png",
+    "image": "/images/poster/meet-and-greet-2025.png",
     "url": "",
     "author": "",
     "projectType": "Event",
     "time": "13:30 - 15:00 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-meet-and-greet-2026",
+    "title": "Slashdot Meet and Greet (Batch of '26)",
+    "type": "event",
+    "slug": "meet-and-greet-2026",
+    "tags": [
+      "Event"
+    ],
+    "description": "Err_Internet_Disconnected Try: Talking to people offline or connecting with fellow tech and design enthusiasts at the upcoming Slashdot Meet and Greet event! We're thrilled to announce our upcoming e...",
+    "category": "Event",
+    "date": "2026-08-26",
+    "image": "/images/poster/meet-and-greet-2026.png",
+    "url": "",
+    "author": "",
+    "projectType": "Event",
+    "time": "14:00 - 17:00 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-merch-design-2026",
+    "title": "Slashdot Merchandise Design Competition",
+    "type": "event",
+    "slug": "merch-design-2026",
+    "tags": [
+      "Competition"
+    ],
+    "description": "Slashdot invited all creative geniuses to participate in the official Merchandise Design Competition . Whether working solo or in a duo, participants were challenged to let their creativity run wild...",
+    "category": "Competition",
+    "date": "2026-07-20",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Competition",
+    "time": "23:59 IST",
     "schedule": []
   },
   {
@@ -309,7 +309,7 @@
     "description": "The Slashdot Programming Club has joined forces with Inquicon—the premier Anime event of Inquivesta—to manifest a challenge that blurs the line between digital security and anime culture. Mission: An...",
     "category": "Competition",
     "date": "2026-02-01",
-    "image": "/images/mission-captcha-poster.png",
+    "image": "/images/poster/mission-captcha-2026.jpg",
     "url": "",
     "author": "",
     "projectType": "Competition",
@@ -344,69 +344,6 @@
     ]
   },
   {
-    "id": "event-option-a-test",
-    "title": "Option A Event: Weekend Hackathon",
-    "type": "event",
-    "slug": "option-a-test",
-    "tags": [
-      "Hackathon"
-    ],
-    "description": "This event spans multiple days as a single block....",
-    "category": "Hackathon",
-    "date": "2026-04-13 - 2026-04-15",
-    "image": "",
-    "url": "",
-    "author": "",
-    "projectType": "Hackathon",
-    "time": "10:00 - 18:00 IST",
-    "schedule": []
-  },
-  {
-    "id": "event-option-b-test",
-    "title": "Option B Event: Workshop Series",
-    "type": "event",
-    "slug": "option-b-test",
-    "tags": [
-      "Workshop"
-    ],
-    "description": "This event has a custom daily schedule, meaning it will return to upcoming in the gap....",
-    "category": "Workshop",
-    "date": "2026-04-12 - 2026-04-14",
-    "image": "",
-    "url": "",
-    "author": "",
-    "projectType": "Workshop",
-    "time": "10:00 - 18:00 IST",
-    "schedule": [
-      {
-        "date": "2026-04-12",
-        "time": "10:00 - 12:00 IST"
-      },
-      {
-        "date": "2026-04-14",
-        "time": "18:00 - 20:00 IST"
-      }
-    ]
-  },
-  {
-    "id": "event-past-seminar",
-    "title": "Design Systems in React",
-    "type": "event",
-    "slug": "past-seminar",
-    "tags": [
-      "Seminar"
-    ],
-    "description": "An overview of building robust and accessible design systems using React....",
-    "category": "Seminar",
-    "date": "2026-04-05",
-    "image": "",
-    "url": "",
-    "author": "",
-    "projectType": "Seminar",
-    "time": "17:00 - 18:30 IST",
-    "schedule": []
-  },
-  {
     "id": "event-qiskit-fall-fest-2025",
     "title": "IBM Qiskit Fall Fest 2025",
     "type": "event",
@@ -436,24 +373,6 @@
         "time": "14:00 - 17:30 IST"
       }
     ]
-  },
-  {
-    "id": "event-qiskit-fall-fest",
-    "title": "Qiskit Fall Fest 2025",
-    "type": "event",
-    "slug": "qiskit-fall-fest",
-    "tags": [
-      "Workshop & Hackathon"
-    ],
-    "description": "The second edition of the IBM Qiskit Fall Fest at IISER Kolkata, celebrating 100 years of quantum mechanics. This multi-day event brings together students and experts to explore quantum technologies...",
-    "category": "Workshop & Hackathon",
-    "date": "2025-10-30",
-    "image": "/images/qiskit-fall-fest.jpg",
-    "url": "",
-    "author": "",
-    "projectType": "Workshop & Hackathon",
-    "time": "Multiple Sessions (See Description)",
-    "schedule": []
   },
   {
     "id": "event-qiskit-finale-2025",
@@ -502,7 +421,7 @@
     "description": "Respected Movies Club, \"No Screening this weekend.\" ? We can't agree! Slashdot presents this week's Movie Night featuring The Social Network (2010) . Event Details Venue: Ashima Chatterjee LHT, 2nd f...",
     "category": "Event",
     "date": "2026-02-27",
-    "image": "/images/poster/social-network-screening-2026.jpg",
+    "image": "/images/poster/social-network-screening.jpg",
     "url": "",
     "author": "",
     "projectType": "Event",
@@ -538,7 +457,7 @@
     "description": "As the SlashDot tenure for 2025-26 comes to a close, we are hosting a series of Discussion Sessions led by our nominated Office Bearer candidates. Join us for the final session of the series, a hands...",
     "category": "Student Talks",
     "date": "2026-04-09",
-    "image": "/images/poster/student-talks-git-2026.jpg",
+    "image": "/images/poster/student-talks-git-2026.png",
     "url": "",
     "author": "",
     "projectType": "Student Talks",
@@ -597,6 +516,24 @@
     "author": "",
     "projectType": "Workshop",
     "time": "15:00 - 17:00 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-web-design-2026",
+    "title": "Inter-Batch Website Development Competition 2026",
+    "type": "event",
+    "slug": "web-design-2026",
+    "tags": [
+      "Competition"
+    ],
+    "description": "SlashDot invited students across all batches of IISER Kolkata to participate in the Inter-Batch Website Development Competition 2026 . The initiative served as a blueprint for the future of SlashDot,...",
+    "category": "Competition",
+    "date": "2026-04-15",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Competition",
+    "time": "00:00 - 23:59 IST",
     "schedule": []
   },
   {
