@@ -167,12 +167,31 @@ export function Footer() {
           </div>
 
           {/* Bottom Section */}
-          <div className="mt-4 md:mt-12 pt-8 border-t border-black/10 dark:border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 opacity-60 text-xs">
-            <p>&copy; 2026 Slashdot Website Competition. All rights reserved.</p>
-            <div className="flex space-x-6">
-              <a href="#" className="hover:text-[var(--color-primary)] transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-[var(--color-primary)] transition-colors">Terms of Service</a>
-              <a href="#" className="hover:text-[var(--color-primary)] transition-colors">Cookies</a>
+          <div className="mt-4 md:mt-12 pt-8 border-t border-black/10 dark:border-white/10 grid grid-cols-1 md:grid-cols-24 items-center gap-6 text-xs">
+            <div className="md:col-span-7 flex justify-center">
+              <p className="opacity-60">&copy; 2026 Slashdot. All rights reserved.</p>
+            </div>
+            <div className="md:col-span-10 flex justify-center">
+              <p className="font-medium flex items-center gap-1.5">
+                <span className="opacity-60">Crafted with</span>
+                <span className="font-mono font-bold text-[1.2em] text-[var(--color-live)] inline-block hover:scale-130 transition-transform duration-200 cursor-default select-none" title="Love">&lt;3</span>
+                <span className="opacity-60">by</span>
+                <a
+                  href="https://anuprovo-debnath.github.io/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="opacity-70 hover:opacity-100 hover:text-[var(--color-primary)] transition-all underline decoration-dotted underline-offset-4"
+                >
+                  Anuprovo Debnath
+                </a>
+              </p>
+            </div>
+            <div className="md:col-span-7 flex justify-center">
+              <div className="flex space-x-6">
+                <a href="#" className="opacity-60 hover:opacity-100 hover:text-[var(--color-primary)] transition-all">Privacy Policy</a>
+                <a href="#" className="opacity-60 hover:opacity-100 hover:text-[var(--color-primary)] transition-all">Terms of Service</a>
+                <a href="#" className="opacity-60 hover:opacity-100 hover:text-[var(--color-primary)] transition-all">Cookies</a>
+              </div>
             </div>
           </div>
         </div>
