@@ -3,7 +3,7 @@ title: "Slashdot Meet and Greet (Batch of '25)"
 date: "2025-08-31"
 time: "13:30 - 15:00 IST"
 category: "Event"
-coverImage: "/images/poster/meet-&-greet-2025.png"
+coverImage: "/images/poster/meet-and-greet-2025.png"
 status: "Past"
 ---
 

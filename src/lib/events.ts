@@ -10,7 +10,7 @@ export interface EventData {
     date: string;
     time: string;
     schedule?: { date: string; time: string }[];
-    category: 'Workshop' | 'Seminar' | 'Hackathon';
+    category: 'Workshop' | 'Seminar' | 'Hackathon' | 'Event' | 'Competition' | 'Student Talk' | 'Student Talks' | 'Discussion Session';
     status?: 'Live' | 'Upcoming' | 'Past';
     coverImage?: string;
     resources?: {
@@ -18,6 +18,7 @@ export interface EventData {
       github?: string;
       slides?: string;
       docs?: string;
+      [key: string]: string | undefined;
     };
     gallery?: string[];
   };

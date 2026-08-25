@@ -3,7 +3,7 @@ title: "Student Talks: Git Workshop"
 date: "2026-04-09"
 time: "21:00 IST"
 category: "Student Talks"
-coverImage: "/images/poster/student-talks-git-2026.jpg"
+coverImage: "/images/poster/student-talks-git-2026.png"
 status: "Past"
 ---
 

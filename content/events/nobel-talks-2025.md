@@ -38,4 +38,4 @@ Whether you’re curious, confused, or just want to sound smart at dinner, these
 
 *Note: Refreshments will be served outside the auditorium after the talks, courtesy of the DoIRO and the IRO section.*
 
-![Nobel Talks 2025 Official Poster](/images/nobel-talks-2025-poster.jpg)
+![Nobel Talks 2025 Official Poster](/images/poster/nobel-talks-2025.png)

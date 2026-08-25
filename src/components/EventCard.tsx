@@ -4,6 +4,7 @@ import { EventData } from '@/lib/events';
 import { EventStatusBadge } from './events/EventStatusBadge';
 import Link from 'next/link';
 import { TagPill } from './ui/TagPill';
+import { getResourceStyles, renderInlineMarkdown } from '@/lib/eventUtils';
 
 interface EventCardProps {
   event: EventData;
@@ -36,21 +37,23 @@ export function EventCard({ event }: EventCardProps) {
     return `${m1} ${d1.getDate()} - ${m2} ${d2.getDate()}, ${y1}`;
   };
 
-  const formattedDate = schedule && schedule.length > 0 ? "Multiple Dates" : formatRange(date);
-  const displayTime = schedule && schedule.length > 0 ? "Scheduled Sessions" : time;
+  const formattedDate = formatRange(date);
+  const displayTime = time;
 
   return (
     <div className="group relative flex flex-col md:flex-row rounded-2xl bg-[var(--background)] ring-[3px] ring-[var(--color-primary)]/20 shadow-xl transition-all duration-300 ease-out transform-gpu hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(var(--color-primary-rgb),0.4)] dark:hover:shadow-[0_20px_50px_rgba(var(--color-primary-rgb),0.25)] hover:ring-[var(--color-primary)]/80 overflow-hidden p-5 gap-4 w-full z-10">
       {/* Absolute link mapping the card to details page */}
       <Link href={`/events/${event.slug}`} className="absolute inset-0 z-[10]" aria-label={`View details for ${title}`} />
       
-      <div className="flex flex-row md:flex-col items-center md:items-start justify-between md:justify-start md:w-32 shrink-0 relative z-[20]">
-        <div className="flex flex-col gap-2 pointer-events-none">
+      <div className="flex flex-row md:flex-col items-center md:items-start justify-between md:justify-start md:w-32 shrink-0 relative z-[20] gap-4">
+        <div className="flex flex-col gap-3 pointer-events-none w-full">
           <TagPill tag={category} className="w-fit pointer-events-auto" />
-          <span className="text-2xl font-extrabold text-foreground tracking-tight font-sans leading-tight">{formattedDate}</span>
-          <span className="text-xs text-foreground/50 mt-1 uppercase tracking-widest font-medium">{displayTime}</span>
+          <div className="flex flex-col gap-1">
+            <span className="text-xl font-extrabold text-foreground tracking-tight font-sans leading-tight">{formattedDate}</span>
+            <span className="text-xs text-foreground/50 uppercase tracking-widest font-medium leading-none">{displayTime}</span>
+          </div>
         </div>
-        <div className="mt-0 md:mt-4">
+        <div className="mt-0 md:mt-2 shrink-0">
           <EventStatusBadge event={event.frontmatter} />
         </div>
       </div>
@@ -60,27 +63,35 @@ export function EventCard({ event }: EventCardProps) {
           <h3 className="text-2xl font-extrabold group-hover:text-primary transition-colors line-clamp-2 leading-tight">
             {title}
           </h3>
-          <p className="text-md text-foreground/70 mt-3 line-clamp-3 leading-relaxed opacity-90">
-            {event.content}
-          </p>
+          <p 
+            className="text-md text-foreground/70 mt-3 line-clamp-3 leading-relaxed opacity-90"
+            dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(event.content) }}
+          />
         </div>
         
         {resources && Object.keys(resources).length > 0 && (
-          <div className="flex flex-wrap gap-2 mt-6 relative z-[20] pointer-events-none">
-            {Object.entries(resources).map(([type]) => {
-              let colorClass = 'bg-primary/5 text-primary border-primary/20';
-              if (type.toLowerCase() === 'youtube') colorClass = 'bg-live/10 text-live dark:text-live/90 border-live/20';
-              if (type.toLowerCase() === 'github') colorClass = 'bg-foreground/5 text-foreground border-foreground/10';
+          <div className="flex flex-wrap gap-2 mt-6 relative z-[25] pointer-events-auto">
+            {Object.entries(resources).slice(0, 3).map(([type, url]) => {
+              const colorClass = getResourceStyles(type, false);
 
               return (
-                <span 
+                <a 
                   key={type} 
-                  className={`px-3 py-1 rounded-full border text-[10px] sm:text-[11px] font-bold uppercase tracking-wider whitespace-nowrap ${colorClass}`}
+                  href={url as string}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className={`px-3 py-1 rounded-full border text-[10px] sm:text-[11px] font-bold uppercase tracking-wider whitespace-nowrap active:scale-95 transition-all ${colorClass}`}
                 >
                   {type}
-                </span>
+                </a>
               );
             })}
+            {Object.keys(resources).length > 3 && (
+              <span className="px-3 py-1 rounded-full border border-[#0291B2]/30 bg-[#0291B2]/10 text-[#0291B2] text-[10px] sm:text-[11px] font-black uppercase tracking-wider whitespace-nowrap">
+                + {Object.keys(resources).length - 3} More
+              </span>
+            )}
           </div>
         )}
       </div>

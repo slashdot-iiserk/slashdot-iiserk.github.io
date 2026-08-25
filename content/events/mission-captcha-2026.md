@@ -3,7 +3,7 @@ title: "MISSION: CAPTCHA (Slashdot x Inquicon)"
 date: "2026-02-01"
 time: "23:59 IST"
 category: "Competition"
-coverImage: "/images/mission-captcha-poster.png"
+coverImage: "/images/poster/mission-captcha-2026.jpg"
 status: "Past"
 ---
 

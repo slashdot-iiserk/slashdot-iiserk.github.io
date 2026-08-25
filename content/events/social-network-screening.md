@@ -3,7 +3,7 @@ title: "Movie Night: The Social Network"
 date: "2026-02-27"
 time: "21:00 - 23:00 IST"
 category: "Event"
-coverImage: "/images/poster/social-network-screening-2026.jpg"
+coverImage: "/images/poster/social-network-screening.jpg"
 status: "Past"
 resources:
   youtube: "https://youtu.be/lB95KLmpLR4?si=6wihPvEv6QVEhe5n"
