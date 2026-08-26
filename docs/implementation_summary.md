@@ -27,6 +27,8 @@ This document is the architectural "Source of Truth" for the Slashdot Website 20
 18. [Real-Time Event Status Engine](#18-real-time-event-status-engine)
 19. [Global Search (Ctrl+K)](#19-global-search-ctrlk)
 20. [Asset Pathing — GitHub Pages Subpath](#20-asset-pathing--github-pages-subpath)
+21. [Event Ordering & Sorting Logic](#21-event-ordering--sorting-logic)
+22. [Events Hub Content, Sizing, and Tag Refinements](#22-events-hub-content-sizing-and-tag-refinements)
 
 ---
 
@@ -503,4 +505,34 @@ Use the `getImgPath(path)` utility (`src/lib/utils.ts`) for dynamic image path c
 
 ---
 
-*Last Updated: April 17, 2026 (Full documentation audit & expansion)*
+## 21. Event Ordering & Sorting Logic
+
+**File**: `src/lib/events.ts`
+
+Events retrieved via `getEvents()` are sorted dynamically:
+1. **By Status Weight**: `Live` (weight 3) -> `Upcoming` (weight 2) -> `Past` (weight 1).
+2. **By Date**:
+   - `Upcoming` events are sorted in ascending chronological order of their start date (nearest events first).
+   - `Live` and `Past` events are sorted in descending chronological order of their start date (newest/most recent events first).
+3. **By Time (Intraday)**:
+   - If multiple events fall on the exact same day/start date, they are sorted in **descending order of start time** (later start times first). This uses a `getStartTime` utility to parse out the start hours/minutes from the event's `time` frontmatter string.
+
+---
+
+## 22. Events Hub Content, Sizing, and Tag Refinements
+
+### 🏷️ Interactive Resource Navigation & Spacing
+- **Propagation Suppression**: Resource badges on event cards are rendered as direct `a` tags (anchors) with `onClick={(e) => e.stopPropagation()}` to prevent event bubbling that triggers the outer card-level `Link` router navigation.
+- **Card-Level Overflow Limit**: Preview tags are limited to a maximum of `3` visible tags, displaying a `+ X More` placeholder to prevent card bloating.
+- **Centralized Brand Colors**: Visual styles for resource tags are mapped in `getResourceStyles(type, isDetail)` (e.g. YouTube is Live Red, GitHub is monochrome, Website is Teal, Docs are Purple, Forms/Drives are Amber) sitewide.
+
+### 🖼️ Auto-Scaling Event Cover Images
+- **Portrait Preservation**: In the event details page (`events/[slug]/page.tsx`), the cover image container has been centering-aligned with `flex justify-center` and uses `object-contain max-h-[750px] md:max-h-[850px] w-auto h-auto`. 
+- **Snug Bordering**: The shadow, border, and rounded corners are applied directly to the `<img />` tag rather than the parent container, wrapping snugly around portrait posters to avoid uncropped clipping.
+
+### 📝 Inline Preview Markdown Rendering
+- **Micro-Parsed HTML**: Event Card descriptions use `renderInlineMarkdown` and `dangerouslySetInnerHTML`. Inline styles (bold `**`, italics `*`, inline code backticks, and links) are styled and rendered inside card summaries while block-level markdown structures are stripped.
+
+---
+
+*Last Updated: August 26, 2026 (Documented events hub layout, inline HTML previews, and cover image improvements)*

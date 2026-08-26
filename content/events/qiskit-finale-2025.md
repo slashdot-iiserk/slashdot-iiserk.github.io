@@ -1,5 +1,5 @@
 ---
-title: "Qiskit Fall Fest Day 3: Error Mitigation & Careers in Quantum Tech"
+title: "Qiskit Fall Fest Finale: Error Mitigation & Careers in Quantum Tech"
 date: "2025-10-30"
 time: "17:30 - 19:30 IST"
 category: "Seminar"

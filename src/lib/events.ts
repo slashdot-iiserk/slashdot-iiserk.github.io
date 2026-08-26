@@ -25,6 +25,15 @@ export interface EventData {
   content: string;
 }
 
+function getStartTime(timeStr: string): string {
+  if (!timeStr) return '00:00';
+  const match = timeStr.match(/(\d{1,2}):(\d{2})/);
+  if (!match) return '00:00';
+  const hours = match[1].padStart(2, '0');
+  const minutes = match[2];
+  return `${hours}:${minutes}`;
+}
+
 export function getEvents(): EventData[] {
   const targetDirectory = path.join(process.cwd(), 'content/events');
   
@@ -67,6 +76,15 @@ export function getEvents(): EventData[] {
 
     const dateA = a.frontmatter.date || '';
     const dateB = b.frontmatter.date || '';
+
+    const startDateA = dateA.split(' - ')[0].trim();
+    const startDateB = dateB.split(' - ')[0].trim();
+
+    if (startDateA === startDateB) {
+      const timeA = getStartTime(a.frontmatter.time);
+      const timeB = getStartTime(b.frontmatter.time);
+      return timeB.localeCompare(timeA); // Descending order of time
+    }
 
     if (statusA === 'Upcoming') {
       return dateA.localeCompare(dateB);
