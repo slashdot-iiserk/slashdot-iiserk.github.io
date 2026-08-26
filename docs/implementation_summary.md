@@ -269,25 +269,45 @@ Prevents `...` from collapsing into `…` (the Unicode ellipsis glyph).
 ---
 
 ## 10. Hero Canvas Improvements
-
-### Depth-Linked Opacity (Inverse Proportion)
-```js
-baseOpacity = (BASE_OPACITY_MAX × FONT_SIZE_MIN) / size  // y = k/x
-```
-- 10px symbol → opacity 1.0 (sharp, near)
-- 24px symbol → opacity ~0.42 (diffuse, far)
-
-### Mouse Tracking with DPI Correction
-```js
-mouseX = (e.clientX - rect.left) * (canvas.width / rect.width);
-mouseY = (e.clientY - rect.top) * (canvas.height / rect.height);
-```
-`scaleX/scaleY` ratios handle CSS layout stretching on high-DPI screens.
-
-### Performance Culling Engine
-- Monitors frame delta; if it exceeds 35ms for 10 consecutive frames, reduces symbol count by 50.
-- Floor: 200 symbols. Ceiling: 600 symbols.
-- Particles respawn on `useEffect` mount; changing culling parameters takes effect on full page reload only.
+ 
+ ### Depth-Linked Opacity (Inverse Proportion)
+ ```js
+-baseOpacity = (BASE_OPACITY_MAX × FONT_SIZE_MIN) / size  // y = k/x
++baseOpacity = (BASE_OPACITY_MAX × FONT_SIZE_MIN) / baseSize  // y = k/x
+ ```
+ - 10px symbol → opacity 1.0 (sharp, near)
+ - 24px symbol → opacity ~0.42 (diffuse, far)
+ 
+-### Mouse Tracking with DPI Correction
++### High-DPI Context Scaling & Device Pixel Grid Snapping
++- **DPR Buffer Scaling**: Canvas backing store scales by `devicePixelRatio` while drawing commands remain in logical CSS pixels (`ctx.scale(dpr, dpr)`).
++- **Pixel Grid Snapping**: Snaps render coordinates to physical pixel lines (`Math.round(this.x * dpr) / dpr`), locking subpixel anti-aliasing weights and eliminating text rasterization shimmer.
++
++### Smooth Movement Physics & Velocity Floor
++- Floored `OSCILLATION_SPEED_MIN = 0.003` to prevent discrete pixel jumpiness at very slow velocities.
++- Disabled frame-by-frame white-noise jitter (`BROWNIAN_JITTER = 0.0`) to avoid micro-vibrations across pixel snapping thresholds.
++
++### Theme-Aware Dynamic Contrast
++- Uses a reactive `useRef` to track `next-themes` state without tearing down the rAF loop.
++- **Dark Mode**: `hsl(hue, 100%, 50%)` (vivid neon).
++- **Light Mode**: `hsl(hue, 70%, 45%)` (deep high-contrast tones, avoiding fluorescent wash-out on white backgrounds).
++
++### Cursor-Relative Particle Field Rotation
++- Rotates each character glyph dynamically around its center (`ctx.textAlign = 'center'`, `ctx.textBaseline = 'middle'`) based on the angular vector from cursor to particle: `theta = Math.atan2(this.y - mouseY, this.x - mouseX)`.
++
++### Optical Area Fill Density Scaling ($(1/\text{size})^2$)
++- Rather than fixed particle counts, density scales with screen area while compensating quadratically for smaller mobile font sizes:
++  ```ts
++  const sizeScale = Math.min(1.0, Math.max(0.75, Math.min(width, height) / 800));
++  const densityBoost = 1 / (sizeScale * sizeScale);
++  const baseSymbols = Math.round(area * CONFIG.DENSITY_FACTOR * densityBoost);
++  ```
++- Responsive scaling extends to font sizes ($8\text{--}18\text{px}$ on mobile vs $10\text{--}24\text{px}$ on desktop) and the Gaussian ring radius ($120\text{px}$ on mobile vs $160\text{px}$ on desktop).
++- Mobile yields ~160 crisp particles matching the optical visual density of a 1920×1080 desktop monitor (600 particles).
++
++### Adaptive Performance Culling Engine
++- Monitors frame delta; if it exceeds 35ms for 10 consecutive frames, reduces symbol count by 50 down to the responsive `minSymbols` floor.
++- Window resize events dynamically replenish or trim particles to maintain target density.
 
 ---
 

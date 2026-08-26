@@ -45,7 +45,17 @@ Data for each strip is fetched server-side in `app/page.tsx`:
 
 ## 2. Hero Canvas — `HeroCanvas.tsx`
 
-A full-screen `<canvas>` element that renders 600 floating symbols as an interactive particle field.
+A full-screen, high-DPI `<canvas>` element that renders an interactive, responsive particle field (scaling from ~160 particles on mobile up to 600 on desktop) with cursor-reactive illumination and rotation.
+
+### High-DPI & Device Pixel Grid Snapping
+To eliminate subpixel text rasterization shimmering and jagged motion:
+1. **DPR Context Scaling**: Backing store dimensions scale by `window.devicePixelRatio` while drawing commands stay in logical CSS pixels via `ctx.scale(dpr, dpr)`.
+2. **Physical Pixel Snapping**: Coordinates are snapped to physical device pixel boundaries prior to drawing:
+   ```ts
+   const renderX = Math.round(this.x * dpr) / dpr;
+   const renderY = Math.round(this.y * dpr) / dpr;
+   ```
+   This prevents font rasterizers from continuously shifting anti-aliasing weights at fractional offsets.
 
 ### Symbol Pool (`lib/symbols.ts`)
 Characters drawn from three categories to represent the club's multi-disciplinary identity:
@@ -53,73 +63,90 @@ Characters drawn from three categories to represent the club's multi-disciplinar
 - **Code / Syntax**: `</> => ptr* {} [] () && || == !=`
 - **Chemistry / Structure**: `⏣ ⌬ ⎔`
 
-### Color System
-All symbols use a full-spectrum **vivid HSL palette** — each particle is assigned a random hue (0°–360°) at full saturation and 50% lightness:
-```ts
-this.hue = Math.random() * 360;
-ctx.fillStyle = `hsl(${this.hue}, 100%, 50%)`;
-```
-This produces a vibrant, energetic field that contrasts with both light and dark site backgrounds.
+### Theme-Aware Dynamic Color System
+All symbols use a full-spectrum HSL palette that automatically adapts to the active Next-Themes mode via a reactive `useRef` to maintain contrast without interrupting the animation loop:
+- **Dark Mode**: Fully saturated, vivid neon tones (`hsl(${this.hue}, 100%, 50%)`).
+- **Light Mode**: Deeper, higher-contrast tones (`hsl(${this.hue}, 70%, 45%)`) preventing fluorescent wash-out against white backgrounds.
 
 ### Depth — Inverse-Proportion Opacity
-Particle opacity is inversely proportional to its size, simulating depth:
+Particle opacity is inversely proportional to its base size, simulating depth:
 ```ts
-this.baseOpacity = (BASE_OPACITY_MAX * FONT_SIZE_MIN) / this.size;
+this.baseOpacity = (BASE_OPACITY_MAX * FONT_SIZE_MIN) / this.baseSize;
 ```
-- Small symbols (10px) → opacity ≈ 1.0 (appear sharp, close)
-- Large symbols (24px) → opacity ≈ 0.42 (appear diffuse, distant)
+- Small symbols (~10px) → opacity ≈ 1.0 (appear sharp, close)
+- Large symbols (~24px) → opacity ≈ 0.42 (appear diffuse, distant)
 
-### Movement Physics
-Each symbol uses a **Lissajous / Brownian hybrid** motion:
-- **Center drift (Brownian)**: `cx` and `cy` drift by `±BROWNIAN_JITTER` each frame.
-- **Orbital oscillation**: Actual render position orbits around the center: `x = cx + cos(angle) * radius`.
-- **Boundary wrap**: When a symbol exits the canvas bounds, it wraps to the opposite edge.
+### Movement Physics & Velocity Floor
+Each symbol uses a **Lissajous orbit** physics model:
+- **Velocity Floor**: Minimum oscillation speed is floored at `OSCILLATION_SPEED_MIN = 0.003` (and max `0.008`) to ensure smooth continuous motion across physical pixel thresholds.
+- **Smooth Orbit**: `x = cx + Math.cos(this.angle) * this.radius` and `y = cy + Math.sin(this.angle * 0.8) * this.radius`.
+- **Logical Boundary Wrapping**: Boundaries wrap using logical viewport coordinates (`width` and `height`).
 
-### Gaussian "Flashlight" Ring
-The mouse creates a visible zone via a Gaussian function:
+### Cursor-Relative Particle Field Rotation
+Each particle glyph rotates dynamically around its center to align with the angular vector towards/away from the cursor:
 ```ts
-const gaussianOpacity = Math.exp(-Math.pow(r - r0, 2) / (2 * Math.pow(SIGMA, 2)));
+const theta = Math.atan2(this.y - mouseY, this.x - mouseX);
+ctx.save();
+ctx.translate(renderX, renderY);
+ctx.rotate(theta);
+ctx.font = `${this.size}px monospace`;
+ctx.textAlign = "center";
+ctx.textBaseline = "middle";
+ctx.fillText(this.char, 0, 0);
+ctx.restore();
 ```
-- `r0` = base radius + `sin(time * BREATHE_SPEED) * BREATHE_AMPLITUDE` → the ring **breathes** in and out.
-- `SIGMA` = controls the sharpness of the ring edge (wider = softer).
 
-### Simplex Noise "Blobs"
-A 3D Simplex Noise field modulates the Gaussian ring angularly, creating organic gaps:
+### Optical Area Fill Density Scaling ($(1/\text{size})^2$)
+Rather than a fixed particle count, density scales dynamically with screen area and compensates for smaller mobile font sizes to maintain identical optical ink coverage:
 ```ts
-const noiseVal = noise3D(
-  Math.cos(theta) * NOISE_SCALE_ANGULAR,
-  Math.sin(theta) * NOISE_SCALE_ANGULAR,
-  time * NOISE_SPEED
-);
-const finalOpacity = gaussianOpacity * normalizedNoise * this.baseOpacity;
+const sizeScale = Math.min(1.0, Math.max(0.75, Math.min(width, height) / 800));
+const area = width * height;
+const densityBoost = 1 / (sizeScale * sizeScale);
+const baseSymbols = Math.round(area * CONFIG.DENSITY_FACTOR * densityBoost);
+
+maxSymbols = Math.max(80, Math.min(CONFIG.MAX_SYMBOLS, baseSymbols));
+minSymbols = Math.max(30, Math.min(CONFIG.MIN_SYMBOLS, Math.round(baseSymbols * 0.33)));
 ```
-This means the ring is never a perfect circle — it has "blobs" and gaps that evolve over time.
+- **Desktop ($1920 \times 1080$)**: 600 particles, $10\text{--}24\text{px}$ fonts, $160\text{px}$ spotlight ring.
+- **Mobile ($375 \times 812$)**: ~160 particles, $8\text{--}18\text{px}$ fonts, $120\text{px}$ spotlight ring.
+- **Window Resize**: Dynamically spawns or slices particles on-the-fly to adapt to viewport or orientation changes.
+
+### Gaussian "Flashlight" Ring & Simplex Noise
+The cursor creates an organic illuminated zone:
+- Ring radius $r_0 = (\text{RING\_BASE\_RADIUS} + \sin(\text{time} \cdot \text{BREATHE\_SPEED}) \cdot \text{BREATHE\_AMPLITUDE}) \cdot \text{sizeScale}$.
+- Ring edge softness $\sigma = \text{RING\_SIGMA} \cdot \text{sizeScale}$.
+- Modulated angularly by a 3D Simplex noise field to create dynamic, living organic gaps.
 
 ### Adaptive Performance Culling
 ```ts
 if (delta > FPS_DROP_THRESHOLD_MS) {
   slowFramesTracker++;
-  if (slowFramesTracker > SLOW_FRAME_TOLERANCE && symbols.length > MIN_SYMBOLS) {
+  if (slowFramesTracker > SLOW_FRAME_TOLERANCE && symbols.length > minSymbols) {
     symbols.length -= CULL_RATE;
+    slowFramesTracker = 0;
   }
 }
 ```
-If sustained frame time exceeds 35ms (sub-30fps), symbols are removed in batches of 50, down to a minimum of 200.
+If sustained frame time exceeds 35ms (sub-30fps), symbols are removed in batches of 50 down to the responsive `minSymbols` floor.
 
 ### CONFIG Object
-All tunable parameters are in a single exported `CONFIG` object at the top of `HeroCanvas.tsx`:
+All tunable parameters in `CONFIG` at the top of `HeroCanvas.tsx`:
 
 | Parameter | Default | Effect |
 | :--- | :--- | :--- |
-| `MAX_SYMBOLS` | 600 | Starting particle count |
-| `MIN_SYMBOLS` | 200 | Floor during culling |
-| `CULL_RATE` | 50 | How many removed per lag event |
-| `RING_BASE_RADIUS` | 160 | Default flashlight radius |
-| `RING_BREATHE_AMPLITUDE` | 20 | Ring pulse range |
+| `MAX_SYMBOLS` | 600 | Maximum starting particle ceiling on 1920×1080 |
+| `MIN_SYMBOLS` | 200 | Culling floor on 1920×1080 |
+| `DENSITY_FACTOR` | `600 / (1920 * 1080)` | Base density per pixel |
+| `CULL_RATE` | 50 | Particles removed per lag spike |
+| `FONT_SIZE_MIN` / `MAX` | 10 / 24 | Base font size bounds (scaled by `sizeScale`) |
+| `OSCILLATION_SPEED_MIN` / `MAX`| 0.003 / 0.008 | Speed floor and ceiling preventing jitter |
+| `BROWNIAN_JITTER` | 0.0 | Jitter rate (0.0 prevents subpixel shivering) |
+| `RING_BASE_RADIUS` | 160 | Spotlight baseline radius (scaled by `sizeScale`) |
+| `RING_BREATHE_AMPLITUDE` | 20 | Ring pulse expansion range |
 | `RING_BREATHE_SPEED` | 1.2 | Pulse cycle speed |
-| `RING_SIGMA` | 60 | Ring edge softness |
-| `NOISE_INTENSITY` | 0.9 | Blob intensity |
-| `NOISE_SPEED` | 0.4 | Blob evolution speed |
+| `RING_SIGMA` | 60 | Ring edge softness blur |
+| `NOISE_INTENSITY` | 0.9 | Simplex noise void intensity |
+| `NOISE_SPEED` | 0.4 | Simplex noise evolution rate |
 
 ---
 

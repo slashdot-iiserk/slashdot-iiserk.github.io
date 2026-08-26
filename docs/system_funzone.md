@@ -148,10 +148,13 @@ The device frame resizes the inner viewport and shows dimensional overlays (e.g.
 ## 6. Generative Art Components
 
 ### `HeroArt.tsx` — Canvas-Based
-A Simplex-noise-driven particle field identical in architecture to the Hero Canvas (same CONFIG pattern), but with content-specific tuning:
+A Simplex-noise-driven particle field identical in engine architecture to the Hero Canvas (same CONFIG pattern), with content-specific tuning:
 - Renders brand glyphs from `lib/symbols.ts`
-- Can be configured with a `theme` prop to shift color palette
-- Uses the same `BackgroundSymbol` class pattern
+- Can be configured with a `primaryHue` prop to lock or randomize the color spectrum
+- **High-DPI & Physical Pixel Snapping**: Uses `devicePixelRatio` scaling and physical device pixel rounding to eliminate subpixel jitter.
+- **Cursor-Relative Rotation**: Rotates character glyphs dynamically based on angular direction from the pointer (`theta = Math.atan2(dy, dx)`).
+- **Theme-Aware Palette**: Adapts HSL saturation and lightness dynamically between dark mode (`100%` sat, `50%` light) and light mode (`70%` sat, `45%` light).
+- **Optical Density Scaling**: Scales particle count with screen area and $(1/\text{sizeScale})^2$, dynamically resizing fonts, spotlight radius, and orbital swings for mobile devices.
 
 ### `HeroMatrixArt.tsx` — SVG-Based
 A high-fidelity brand SVG matrix pattern:

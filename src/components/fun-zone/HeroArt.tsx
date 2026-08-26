@@ -47,24 +47,28 @@ class BackgroundSymbol {
   x: number;
   y: number;
   char: string;
+  baseSize: number;
   size: number;
+  sizeScale: number;
   angle: number;
   radius: number;
   speed: number;
   baseOpacity: number;
   hue: number;
 
-  constructor(width: number, height: number, pool: string[], customHue?: number) {
+  constructor(width: number, height: number, pool: string[], customHue?: number, sizeScale: number = 1) {
     this.cx = Math.random() * width;
     this.cy = Math.random() * height;
     this.x = this.cx;
     this.y = this.cy;
     this.char = pool[Math.floor(Math.random() * pool.length)];
-    this.size = Math.random() * (CONFIG.FONT_SIZE_MAX - CONFIG.FONT_SIZE_MIN) + CONFIG.FONT_SIZE_MIN;
+    this.sizeScale = sizeScale;
+    this.baseSize = Math.random() * (CONFIG.FONT_SIZE_MAX - CONFIG.FONT_SIZE_MIN) + CONFIG.FONT_SIZE_MIN;
+    this.size = this.baseSize * this.sizeScale;
     this.angle = Math.random() * Math.PI * 2;
-    this.radius = Math.random() * (CONFIG.OSCILLATION_RADIUS_MAX - CONFIG.OSCILLATION_RADIUS_MIN) + CONFIG.OSCILLATION_RADIUS_MIN;
+    this.radius = (Math.random() * (CONFIG.OSCILLATION_RADIUS_MAX - CONFIG.OSCILLATION_RADIUS_MIN) + CONFIG.OSCILLATION_RADIUS_MIN) * this.sizeScale;
     this.speed = Math.random() * (CONFIG.OSCILLATION_SPEED_MAX - CONFIG.OSCILLATION_SPEED_MIN) + CONFIG.OSCILLATION_SPEED_MIN;
-    this.baseOpacity = (CONFIG.BASE_OPACITY_MAX * CONFIG.FONT_SIZE_MIN) / (this.size || 1);
+    this.baseOpacity = (CONFIG.BASE_OPACITY_MAX * CONFIG.FONT_SIZE_MIN) / (this.baseSize || 1);
     this.hue = customHue !== undefined ? customHue : Math.random() * 360;
   }
 
@@ -97,8 +101,9 @@ class BackgroundSymbol {
 
     const noiseBaseline = 1.0 - CONFIG.NOISE_INTENSITY;
     const normalizedNoise = ((noiseVal + 1) / 2) * CONFIG.NOISE_INTENSITY + noiseBaseline;
-    const r0 = CONFIG.RING_BASE_RADIUS + Math.sin(time * CONFIG.RING_BREATHE_SPEED) * CONFIG.RING_BREATHE_AMPLITUDE;
-    const gaussianOpacity = Math.exp(-Math.pow(r - r0, 2) / (2 * Math.pow(CONFIG.RING_SIGMA, 2)));
+    const r0 = (CONFIG.RING_BASE_RADIUS + Math.sin(time * CONFIG.RING_BREATHE_SPEED) * CONFIG.RING_BREATHE_AMPLITUDE) * this.sizeScale;
+    const ringSigma = CONFIG.RING_SIGMA * this.sizeScale;
+    const gaussianOpacity = Math.exp(-Math.pow(r - r0, 2) / (2 * Math.pow(ringSigma, 2)));
 
     const finalOpacity = gaussianOpacity * normalizedNoise * this.baseOpacity;
 
@@ -118,7 +123,7 @@ class BackgroundSymbol {
     ctx.globalAlpha = finalOpacity;
     // Dynamic styling based on the theme (saturated for dark mode, darker/readable for light mode)
     const saturation = isDark ? 100 : 70;
-    const lightness = isDark ? 50 : 35;
+    const lightness = isDark ? 50 : 45;
     ctx.fillStyle = `hsl(${this.hue}, ${saturation}%, ${lightness}%)`;
     ctx.fillText(this.char, 0, 0);
     ctx.restore();
@@ -167,10 +172,12 @@ export function HeroArt({
       canvas.height = rect.height * dpr;
       ctx.scale(dpr, dpr);
 
+      const sizeScale = Math.min(1.0, Math.max(0.75, Math.min(rect.width, rect.height) / 800));
       const area = rect.width * rect.height;
-      const baseSymbols = Math.round(area * densityFactor);
-      currentMaxSymbols = Math.max(50, Math.min(maxSymbols, baseSymbols));
-      currentMinSymbols = Math.max(20, Math.min(CONFIG.MIN_SYMBOLS, Math.round(baseSymbols * 0.33)));
+      const densityBoost = 1 / (sizeScale * sizeScale);
+      const baseSymbols = Math.round(area * densityFactor * densityBoost);
+      currentMaxSymbols = Math.max(80, Math.min(maxSymbols, baseSymbols));
+      currentMinSymbols = Math.max(30, Math.min(CONFIG.MIN_SYMBOLS, Math.round(baseSymbols * 0.33)));
 
       // Initialize or re-fill symbols
       if (symbols.length === 0) {
@@ -179,7 +186,8 @@ export function HeroArt({
             rect.width,
             rect.height,
             symbolPool,
-            primaryHue === 'random' ? undefined : primaryHue
+            primaryHue === 'random' ? undefined : primaryHue,
+            sizeScale
           )
         );
       } else {
@@ -192,7 +200,8 @@ export function HeroArt({
                 rect.width,
                 rect.height,
                 symbolPool,
-                primaryHue === 'random' ? undefined : primaryHue
+                primaryHue === 'random' ? undefined : primaryHue,
+                sizeScale
               )
             );
           }
@@ -201,6 +210,9 @@ export function HeroArt({
         }
 
         symbols.forEach(symbol => {
+          symbol.sizeScale = sizeScale;
+          symbol.size = symbol.baseSize * sizeScale;
+          symbol.radius = (Math.random() * (CONFIG.OSCILLATION_RADIUS_MAX - CONFIG.OSCILLATION_RADIUS_MIN) + CONFIG.OSCILLATION_RADIUS_MIN) * sizeScale;
           if (symbol.cx > rect.width) symbol.cx = Math.random() * rect.width;
           if (symbol.cy > rect.height) symbol.cy = Math.random() * rect.height;
         });

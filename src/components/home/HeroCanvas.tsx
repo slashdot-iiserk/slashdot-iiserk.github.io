@@ -52,29 +52,33 @@ class BackgroundSymbol {
   x: number;
   y: number;
   char: string;
+  baseSize: number;
   size: number;
+  sizeScale: number;
   angle: number;
   radius: number;
   speed: number;
   baseOpacity: number;
   hue: number;         // Random hue across full 0–360 spectrum (HSV x,100,100)
 
-  constructor(width: number, height: number) {
+  constructor(width: number, height: number, sizeScale: number = 1) {
     this.cx = Math.random() * width;
     this.cy = Math.random() * height;
     this.x = this.cx;
     this.y = this.cy;
     this.char = SYMBOL_POOL[Math.floor(Math.random() * SYMBOL_POOL.length)];
 
-    // Abstracting to CONFIG
-    this.size = Math.random() * (CONFIG.FONT_SIZE_MAX - CONFIG.FONT_SIZE_MIN) + CONFIG.FONT_SIZE_MIN;
+    this.sizeScale = sizeScale;
+    // Abstracting to CONFIG with responsive scale
+    this.baseSize = Math.random() * (CONFIG.FONT_SIZE_MAX - CONFIG.FONT_SIZE_MIN) + CONFIG.FONT_SIZE_MIN;
+    this.size = this.baseSize * this.sizeScale;
     this.angle = Math.random() * Math.PI * 2;
-    this.radius = Math.random() * (CONFIG.OSCILLATION_RADIUS_MAX - CONFIG.OSCILLATION_RADIUS_MIN) + CONFIG.OSCILLATION_RADIUS_MIN;
+    this.radius = (Math.random() * (CONFIG.OSCILLATION_RADIUS_MAX - CONFIG.OSCILLATION_RADIUS_MIN) + CONFIG.OSCILLATION_RADIUS_MIN) * this.sizeScale;
     this.speed = Math.random() * (CONFIG.OSCILLATION_SPEED_MAX - CONFIG.OSCILLATION_SPEED_MIN) + CONFIG.OSCILLATION_SPEED_MIN;
 
     // True Inverse Proportionality: Opacity = k / size
     // Where k = MAX_OPACITY * MIN_SIZE. This yields 1.0 at min font, and naturally scales down as size increases.
-    this.baseOpacity = (CONFIG.BASE_OPACITY_MAX * CONFIG.FONT_SIZE_MIN) / (this.size || 1);
+    this.baseOpacity = (CONFIG.BASE_OPACITY_MAX * CONFIG.FONT_SIZE_MIN) / (this.baseSize || 1);
 
     // Full-spectrum vivid color: HSV(x, 100, 100) → HSL(x, 100%, 50%)
     this.hue = Math.random() * 360;
@@ -113,9 +117,10 @@ class BackgroundSymbol {
     const noiseBaseline = 1.0 - CONFIG.NOISE_INTENSITY;
     const normalizedNoise = ((noiseVal + 1) / 2) * CONFIG.NOISE_INTENSITY + noiseBaseline;
 
-    // 2. Gaussian Ring Abstracted
-    const r0 = CONFIG.RING_BASE_RADIUS + Math.sin(time * CONFIG.RING_BREATHE_SPEED) * CONFIG.RING_BREATHE_AMPLITUDE;
-    const gaussianOpacity = Math.exp(-Math.pow(r - r0, 2) / (2 * Math.pow(CONFIG.RING_SIGMA, 2)));
+    // 2. Gaussian Ring Abstracted (scaled by sizeScale)
+    const r0 = (CONFIG.RING_BASE_RADIUS + Math.sin(time * CONFIG.RING_BREATHE_SPEED) * CONFIG.RING_BREATHE_AMPLITUDE) * this.sizeScale;
+    const ringSigma = CONFIG.RING_SIGMA * this.sizeScale;
+    const gaussianOpacity = Math.exp(-Math.pow(r - r0, 2) / (2 * Math.pow(ringSigma, 2)));
 
     // 3. Composite Final Opacity
     const finalOpacity = gaussianOpacity * normalizedNoise * this.baseOpacity * CONFIG.GLOBAL_ALPHA_LIMIT;
@@ -181,12 +186,14 @@ export function HeroCanvas({ opacity = 100 }: { opacity?: number } = {}) {
       canvas.height = height * dpr;
       ctx.scale(dpr, dpr);
 
+      const sizeScale = Math.min(1.0, Math.max(0.75, Math.min(width, height) / 800));
       const area = width * height;
-      const baseSymbols = Math.round(area * CONFIG.DENSITY_FACTOR);
-      maxSymbols = Math.max(50, Math.min(CONFIG.MAX_SYMBOLS, baseSymbols));
-      minSymbols = Math.max(20, Math.min(CONFIG.MIN_SYMBOLS, Math.round(baseSymbols * 0.33)));
+      const densityBoost = 1 / (sizeScale * sizeScale);
+      const baseSymbols = Math.round(area * CONFIG.DENSITY_FACTOR * densityBoost);
+      maxSymbols = Math.max(80, Math.min(CONFIG.MAX_SYMBOLS, baseSymbols));
+      minSymbols = Math.max(30, Math.min(CONFIG.MIN_SYMBOLS, Math.round(baseSymbols * 0.33)));
 
-      symbols = Array.from({ length: maxSymbols }, () => new BackgroundSymbol(width, height));
+      symbols = Array.from({ length: maxSymbols }, () => new BackgroundSymbol(width, height, sizeScale));
     };
 
     initCanvas();
@@ -199,22 +206,27 @@ export function HeroCanvas({ opacity = 100 }: { opacity?: number } = {}) {
       canvas.height = height * dpr;
       ctx.scale(dpr, dpr);
 
+      const sizeScale = Math.min(1.0, Math.max(0.75, Math.min(width, height) / 800));
       const area = width * height;
-      const baseSymbols = Math.round(area * CONFIG.DENSITY_FACTOR);
-      maxSymbols = Math.max(50, Math.min(CONFIG.MAX_SYMBOLS, baseSymbols));
-      minSymbols = Math.max(20, Math.min(CONFIG.MIN_SYMBOLS, Math.round(baseSymbols * 0.33)));
+      const densityBoost = 1 / (sizeScale * sizeScale);
+      const baseSymbols = Math.round(area * CONFIG.DENSITY_FACTOR * densityBoost);
+      maxSymbols = Math.max(80, Math.min(CONFIG.MAX_SYMBOLS, baseSymbols));
+      minSymbols = Math.max(30, Math.min(CONFIG.MIN_SYMBOLS, Math.round(baseSymbols * 0.33)));
 
       // Adjust particle count to match new screen density
       if (symbols.length < maxSymbols) {
         const diff = maxSymbols - symbols.length;
         for (let i = 0; i < diff; i++) {
-          symbols.push(new BackgroundSymbol(width, height));
+          symbols.push(new BackgroundSymbol(width, height, sizeScale));
         }
       } else if (symbols.length > maxSymbols) {
         symbols.length = maxSymbols;
       }
 
       symbols.forEach(symbol => {
+        symbol.sizeScale = sizeScale;
+        symbol.size = symbol.baseSize * sizeScale;
+        symbol.radius = (Math.random() * (CONFIG.OSCILLATION_RADIUS_MAX - CONFIG.OSCILLATION_RADIUS_MIN) + CONFIG.OSCILLATION_RADIUS_MIN) * sizeScale;
         if (symbol.cx > width) symbol.cx = Math.random() * width;
         if (symbol.cy > height) symbol.cy = Math.random() * height;
       });
