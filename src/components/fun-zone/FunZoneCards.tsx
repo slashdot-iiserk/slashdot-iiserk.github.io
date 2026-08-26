@@ -99,7 +99,7 @@ export const GameCard = ({ title, description, url, imgUrl, tags, slug, onClick,
               {description}
             </p>
             <div className="w-full mt-1 border-t border-black/5 dark:border-white/5 pt-1.5 flex-1 pointer-events-auto">
-              <table className="w-full text-center text-[12px] opacity-70 mt-1 mx-auto">
+              <table className="w-full text-center text-[13px] opacity-70 mt-1 mx-auto font-pixel">
                 <tbody>
                   <tr><td className="py-0.5 text-left pl-4">👑 Neo</td><td className="text-right pr-4 font-bold">24,400</td></tr>
                   <tr><td className="py-0.5 text-left pl-4">Trinity</td><td className="text-right pr-4 font-bold">18,200</td></tr>
@@ -109,7 +109,7 @@ export const GameCard = ({ title, description, url, imgUrl, tags, slug, onClick,
             </div>
 
             <div className="w-full flex justify-center mt-2 pointer-events-auto">
-              <span className="w-full max-w-[200px] py-1.5 bg-[var(--color-primary)] hover:bg-[#06b6d4] text-white rounded-full font-black text-[12px] uppercase tracking-widest shadow-md hover:shadow-[0_0_15px_rgba(2,145,178,0.5)] transition-all shrink-0 z-[20] flex items-center justify-center gap-1.5">
+              <span className="w-full max-w-[200px] py-1.5 bg-[var(--color-primary)] hover:bg-[#06b6d4] text-white rounded-full font-pixel text-[13px] uppercase tracking-widest shadow-md hover:shadow-[0_0_15px_rgba(2,145,178,0.5)] transition-all shrink-0 z-[20] flex items-center justify-center gap-1.5">
                 Play Game
               </span>
             </div>
@@ -169,9 +169,9 @@ export const ArtCard = ({ title, blurColor, slug, onClick, className = "" }: Art
           })()}
         </div>
         <div className="px-5 pt-4 pb-1 flex flex-col flex-1 overflow-hidden font-sans">
-          <div className="relative flex items-center justify-center w-full mb-1 text-[13px] font-bold tracking-tight">
+          <div className="relative flex items-center justify-center w-full mb-1 text-[14px] font-bold tracking-tight">
             <div className="z-[20] relative text-center">
-              <span className="text-[var(--color-primary)] opacity-80 uppercase">By Slashdot Labs</span>
+              <span className="text-[var(--color-primary)] opacity-80 uppercase font-pixel">By Slashdot Labs</span>
             </div>
           </div>
           <div className="flex flex-col flex-1 min-h-0 text-center items-center">

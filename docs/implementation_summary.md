@@ -130,15 +130,15 @@ The Navbar's scroll progress `useEffect` checks `isTransitioningRef.current` bef
 
 ---
 
-## 4. Typography — Arista Pro & Fallback Strategy
+## 4. Typography — Font System (Arista Pro & Pixelify Sans)
 
-### Font Face Registration
-`AristaProBold.ttf` is loaded from the GitHub Pages-prefixed path:
+### Font Face Registration (Arista Pro)
+`AristaProBold.ttf` is loaded from the relative path:
 
 ```css
 @font-face {
   font-family: 'Arista Pro';
-  src: url('/slashdot-website-2026/fonts/AristaProBold.ttf') format('truetype');
+  src: url('/fonts/AristaProBold.ttf') format('truetype');
   font-weight: bold;
   font-display: swap;
   unicode-range: U+0000-002F, U+003A-003F, U+0041-10FFFF;
@@ -161,8 +161,37 @@ A second `@font-face` block for the same `font-family: 'Arista Pro'` covers exac
 
 This means **dates, version numbers, and email `@` symbols** in any `font-heading` element automatically use Inter/Segoe, while all letters still use Arista Pro — with zero JavaScript and zero font-flash.
 
+### Retro Font Registration (Pixelify Sans)
+`PixelifySans.ttf` is loaded locally from `/fonts/PixelifySans.ttf` for retro arcade accents:
+
+```css
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('/fonts/PixelifySans.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+```
+
+It is registered in the `@theme inline` block:
+```css
+@theme inline {
+  /* ... */
+  --font-pixel: 'Pixelify Sans', cursive, sans-serif;
+}
+```
+
+### Selective Retro Accent Font Strategy
+To maintain a high degree of content readability while instilling a retro/arcade vibe, the `font-pixel` family is applied **exclusively** to chrome, metadata, and interactive details:
+- **Loading Terminal**: Prompt tags, typed commands, taglines, and ghost templates (with increased font sizes for pixel density).
+- **Navigation Chrome**: Navbar menu items, mobile tabs, CTA action buttons (e.g. "JOIN THE CLUB").
+- **Component Accent Headers**: Category Pills, Tag Pills, Author tags (`AuthorPill`), week day labels and selectors in the `InteractiveCalendar`, git metadata hashes and commit dates in `JourneyTimeline`, and arcade-style leaderboard tables/Play buttons in `FunZoneCards`.
+- **Exclusions**: The **Search Overlay** and the bottom-most footer attribution bar ("Crafted with <3...") are explicitly excluded from `font-pixel` to maintain original look, feel, and legibility.
+- **Sizing adjustments**: Because pixelated fonts naturally compress visual glyph area, text sizing class variables were bumped by $+1\text{px}$ or $+0.1\text{rem}$ across all styled nodes for comfortable reading.
+
 ### Usage
-Use `font-heading` (mapped to `var(--font-brand)`) for any Arista Pro text. Standard body text uses `font-sans` (Geist Sans) and `font-mono` (Geist Mono).
+Use `font-heading` (mapped to `var(--font-brand)`) for any Arista Pro text. Standard body text uses `font-sans` (Geist Sans) and `font-mono` (Geist Mono). Accent UI text uses `font-pixel`.
 
 ---
 

@@ -102,7 +102,7 @@ export default function Home() {
               <p className="text-foreground/70 max-w-md">Meet the humans behind the matrices. Explore the Slashdot hierarchy and contributor profiles.</p>
             </div>
             <div className="mt-8 md:mt-0 relative z-10">
-              <div className="px-8 py-4 bg-foreground text-background dark:bg-white dark:text-black rounded-full font-black uppercase tracking-widest text-sm group-hover:bg-primary group-hover:var(--color-primary) transition-all transform group-hover:scale-105 active:scale-95">
+              <div className="px-8 py-4 bg-foreground text-background dark:bg-white dark:text-black rounded-full font-pixel uppercase tracking-widest text-base group-hover:bg-primary group-hover:var(--color-primary) transition-all transform group-hover:scale-105 active:scale-95">
                 Meet the Team
               </div>
             </div>

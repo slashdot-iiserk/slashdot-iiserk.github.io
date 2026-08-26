@@ -25,7 +25,7 @@ export function EventStatusBadge({ event }: EventStatusBadgeProps) {
   }, [event]);
 
   const baseClasses =
-    "inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold border uppercase tracking-widest shadow-sm transition-all duration-300";
+    "inline-flex items-center px-4 py-1.5 rounded-full text-sm font-pixel border uppercase tracking-widest shadow-sm transition-all duration-300";
 
   if (status === "Live") {
     return (

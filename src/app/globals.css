@@ -21,6 +21,14 @@
   unicode-range: U+0030-0039, U+0040;
 }
 
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('/fonts/PixelifySans.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --color-primary: #0291B2;
   --color-primary-rgb: 2, 145, 178;
@@ -31,6 +39,7 @@
   --color-upcoming: #10b981;
   --color-upcoming-rgb: 16, 185, 129;
   --font-brand: 'Arista Pro';
+  --font-pixel: 'Pixelify Sans', cursive, sans-serif;
 }
 
 .dark {
@@ -53,6 +62,7 @@
   --font-heading: var(--font-brand);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-pixel: var(--font-pixel);
 }
 
 html,

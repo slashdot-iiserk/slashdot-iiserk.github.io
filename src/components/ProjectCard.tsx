@@ -31,7 +31,7 @@ function StatusBadge({ status }: { status: string }) {
     Archived: 'bg-black/30 text-white/60 border-white/10',
   };
   return (
-    <span className={`px-5 py-2 text-[12px] font-black rounded-full shadow-2xl uppercase tracking-widest border ${styles[status] ?? 'bg-white/20 text-white border-white/20'}`}>
+    <span className={`px-5 py-2 text-[13px] font-pixel rounded-full shadow-2xl uppercase tracking-widest border ${styles[status] ?? 'bg-white/20 text-white border-white/20'}`}>
       {status}
     </span>
   );
@@ -111,7 +111,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <div className="z-[20] relative text-xl sm:text-[15px]">
               <TypePill category={frontmatter.category} />
             </div>
-            <div className="text-black/50 dark:text-white/50 uppercase tracking-widest text-[11px] sm:text-[12px]">
+            <div className="text-black/50 dark:text-white/50 uppercase tracking-widest text-[12px] sm:text-[13px] font-pixel">
               {formattedDate}
             </div>
           </div>

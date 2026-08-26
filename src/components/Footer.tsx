@@ -61,7 +61,7 @@ export function Footer() {
           <div className="pt-4">
             <a
               href="mailto:slashdot@iiserkol.ac.in"
-              className="inline-flex justify-center items-center px-8 py-3 text-base font-bold rounded-full text-white bg-[var(--color-primary)] hover:opacity-90 transition-all duration-300 shadow-xl hover:shadow-[var(--color-primary)]/20 hover:scale-105 active:scale-95"
+              className="inline-flex justify-center items-center px-8 py-3 text-[17px] font-pixel rounded-full text-white bg-[var(--color-primary)] hover:opacity-90 transition-all duration-300 shadow-xl hover:shadow-[var(--color-primary)]/20 hover:scale-105 active:scale-95"
             >
               JOIN
             </a>
@@ -102,7 +102,7 @@ export function Footer() {
             <div className="md:col-span-10 order-1 md:order-2 grid grid-cols-2 gap-x-10 sm:gap-x-20 gap-y-10 px-8 md:px-18 py-12 md:py-0 border-b md:border-b-0 md:border-x border-black/10 dark:border-white/10">
               {/* Quick Links */}
               <div className="flex flex-col space-y-6 items-start text-left">
-                <h3 className="text-sm font-bold uppercase tracking-widest text-[var(--color-primary)]">Sitemap</h3>
+                <h3 className="text-base font-pixel uppercase tracking-widest text-[var(--color-primary)]">Sitemap</h3>
                 <ul className="space-y-3 text-sm sm:text-base">
                   <li><Link href="/" className="opacity-70 hover:opacity-100 hover:text-[var(--color-primary)] transition-all">Home</Link></li>
                   <li><Link href="/team" className="opacity-70 hover:opacity-100 hover:text-[var(--color-primary)] transition-all">The Team</Link></li>
@@ -114,7 +114,7 @@ export function Footer() {
 
               {/* Resources */}
               <div className="flex flex-col space-y-6 items-end text-right">
-                <h3 className="text-sm font-bold uppercase tracking-widest text-[var(--color-primary)]">Resources</h3>
+                <h3 className="text-base font-pixel uppercase tracking-widest text-[var(--color-primary)]">Resources</h3>
                 <ul className="space-y-3">
                   <li><a href="https://w" target="_blank" className="opacity-70 hover:opacity-100 hover:text-[var(--color-primary)] transition-all">Design Systems</a></li>
                   <li><Link href="/fun-zone" className="opacity-70 hover:opacity-100 hover:text-[var(--color-primary)] transition-all">Fun Zone</Link></li>
@@ -126,7 +126,7 @@ export function Footer() {
 
             {/* Social Section */}
             <div className="md:col-span-7 order-2 md:order-3 flex flex-col space-y-6 items-center py-12 md:py-0 md:px-0 border-b md:border-b-0 border-black/10 dark:border-white/10">
-              <h3 className="text-sm font-bold uppercase tracking-widest text-[var(--color-primary)]">Connect</h3>
+              <h3 className="text-base font-pixel uppercase tracking-widest text-[var(--color-primary)]">Connect</h3>
               <div className="flex flex-col items-center gap-6">
 
                 {/* Email Display (Now Above) */}

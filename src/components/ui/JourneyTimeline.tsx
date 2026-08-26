@@ -13,7 +13,7 @@ export function JourneyTimeline() {
     <div className="relative w-full max-w-3xl mx-auto py-20 px-4">
       <div className="text-center mb-16 relative">
         <h2 className="text-4xl font-extrabold tracking-tight text-[var(--color-primary)] mb-2">Our Journey</h2>
-        <p className="font-mono text-xs opacity-50 uppercase tracking-widest">&gt; git log --oneline</p>
+        <p className="font-pixel text-sm opacity-50 uppercase tracking-widest">&gt; git log --oneline</p>
       </div>
 
       <div className="relative">
@@ -64,13 +64,13 @@ export function JourneyTimeline() {
                     <div className="absolute -inset-1 bg-gradient-to-r from-transparent via-[var(--color-primary)]/5 to-transparent skew-x-[-19deg] translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
 
                     <div className="flex items-center gap-3 mb-2 opacity-70">
-                      <span className="font-mono text-[10px] bg-[var(--color-primary)]/10 text-[var(--color-primary)] px-2 py-0.5 rounded border border-[var(--color-primary)]/20">
+                      <span className="font-pixel text-[11px] bg-[var(--color-primary)]/10 text-[var(--color-primary)] px-2 py-0.5 rounded border border-[var(--color-primary)]/20">
                         {item.commit}
                       </span>
-                      <span className="font-mono text-[10px] tracking-widest">{item.date}</span>
+                      <span className="font-pixel text-[11px] tracking-widest">{item.date}</span>
                     </div>
 
-                    <div className="flex items-start gap-2 font-mono text-sm leading-relaxed">
+                    <div className="flex items-start gap-2 font-pixel text-base leading-relaxed">
                       <span className="text-[var(--color-primary)] opacity-50 shrink-0">&gt;</span>
                       <p>{item.message}</p>
                     </div>

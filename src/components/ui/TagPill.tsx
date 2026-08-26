@@ -37,7 +37,7 @@ export function TagPill({ tag, className = "", active = false }: TagPillProps) {
   return (
     <button
       onClick={handleClick}
-      className={`px-3 py-1 bg-[#0291B2]/5 text-[#0291B2] border border-[#0291B2]/20 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider whitespace-nowrap hover:bg-[#0291B2]/10 hover:border-[#0291B2]/40 transition-all active:scale-95 z-[30] relative group/pill ${active ? 'bg-[#0291B2] text-white border-[#0291B2]' : ''} ${className}`}
+      className={`px-3 py-1 bg-[#0291B2]/5 text-[#0291B2] border border-[#0291B2]/20 rounded-full text-[11px] sm:text-[12px] font-pixel uppercase tracking-wider whitespace-nowrap hover:bg-[#0291B2]/10 hover:border-[#0291B2]/40 transition-all active:scale-95 z-[30] relative group/pill ${active ? 'bg-[#0291B2] text-white border-[#0291B2]' : ''} ${className}`}
     >
       <span className="opacity-70 group-hover/pill:opacity-100 transition-opacity mr-0.5">#</span>
       {tag ? tag.replace(/^#/, '') : 'UNTAGGED'}

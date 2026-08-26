@@ -34,9 +34,9 @@ export function AuthorPill({ author, className = "" }: AuthorPillProps) {
     <button
       onClick={handleClick}
       title={`See all posts by ${author}`}
-      className={`inline-flex items-center gap-1 text-[#0291B2] hover:underline transition-all active:scale-95 z-[30] relative group/author font-bold ${className}`}
+      className={`inline-flex items-center gap-1 text-[#0291B2] hover:underline transition-all active:scale-95 z-[30] relative group/author font-pixel text-sm ${className}`}
     >
-      <span className="opacity-60 group-hover/author:opacity-100 transition-opacity text-[11px]">@</span>
+      <span className="opacity-60 group-hover/author:opacity-100 transition-opacity text-[12px]">@</span>
       <span>{author}</span>
     </button>
   );

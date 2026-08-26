@@ -43,7 +43,7 @@ export function TypePill({ category, className = "" }: TypePillProps) {
     <button
       onClick={handleClick}
       title={`Browse ${displayLabel} projects`}
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider hover:bg-violet-500/20 hover:border-violet-500/40 transition-all active:scale-95 z-[30] relative ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20 rounded-full text-[11px] sm:text-[12px] font-pixel uppercase tracking-wider hover:bg-violet-500/20 hover:border-violet-500/40 transition-all active:scale-95 z-[30] relative ${className}`}
     >
       <FolderIcon />
       {displayLabel}

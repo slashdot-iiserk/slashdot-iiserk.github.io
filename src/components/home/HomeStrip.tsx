@@ -97,7 +97,7 @@ export function HomeStrip({
             {title}
           </h2>
           {subtitle && (
-            <p className="text-foreground/60 mt-2 uppercase tracking-[0.2em] text-xs md:text-sm">
+            <p className="text-foreground/60 mt-2 uppercase tracking-[0.2em] text-[13px] md:text-[15px] font-pixel">
               {subtitle}
             </p>
           )}
@@ -144,7 +144,7 @@ export function HomeStrip({
           </div>
           <a
             href={viewAllLink}
-            className="px-5 py-2 border-2 border-primary text-primary hover:bg-primary hover:text-white transition-colors font-bold uppercase tracking-wider rounded-xl text-xs whitespace-nowrap"
+            className="px-5 py-2 border-2 border-primary text-primary hover:bg-primary hover:text-white transition-colors font-pixel uppercase tracking-wider rounded-xl text-sm whitespace-nowrap"
           >
             View All
           </a>

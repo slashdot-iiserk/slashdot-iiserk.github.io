@@ -271,7 +271,7 @@ export function LoadingScreen() {
           --c-welcome: #ffffff;
           --c-tagline: #888888;
           --c-bg: #0f0f0f;
-          --sz-terminal: 1.4rem;
+          --sz-terminal: 1.55rem;
           --sz-brand-base: 6rem;
           --sz-nav-logo: 1.8rem;
           --t-type-cmd: 150ms;
@@ -284,12 +284,14 @@ export function LoadingScreen() {
           --t-handoff: 0.8s;
           --t-bg-reveal: 2s;
           --t-clutter-exit: 0.5s;
+          --f-prompt: var(--font-pixel);
+          --f-welcome: var(--font-pixel);
         }
 
         @media (max-width: 768px) {
           :root {
             --sz-brand-base: 3.5rem;
-            --sz-terminal: 1.1rem;
+            --sz-terminal: 1.25rem;
           }
         }
 
@@ -319,7 +321,7 @@ export function LoadingScreen() {
           margin-bottom: 5px;
           font-size: var(--sz-terminal);
           white-space: nowrap;
-          font-family: var(--font-geist-mono);
+          font-family: var(--font-pixel);
         }
 
         .tagline-block-loading {
@@ -344,14 +346,14 @@ export function LoadingScreen() {
 
         .tag-text {
             color: var(--c-tagline);
-            font-family: var(--font-geist-sans);
-            font-size: 1.2rem;
+            font-family: var(--font-pixel);
+            font-size: 1.35rem;
             line-height: 1.3;
         }
 
         @media (max-width: 768px) {
           .tag-text {
-            font-size: 0.85rem;
+            font-size: 0.95rem;
           }
         }
 
@@ -381,17 +383,17 @@ export function LoadingScreen() {
       <div className="relative inline-block invisible" style={{ transition: 'transform var(--t-flight) linear, opacity var(--t-handoff) ease' }} ref={containerRef}>
         <div className="terminal-block-loading" ref={termPosRef}>
           <div className="flex whitespace-pre">
-            <span className="text-white font-[family-name:var(--font-geist-mono)]">{"> "}</span>
-            <span className="text-[var(--color-primary)] font-[family-name:var(--font-geist-mono)]" ref={cmdOutRef}></span>
+            <span className="text-white font-pixel">{"> "}</span>
+            <span className="text-[var(--color-primary)] font-pixel" ref={cmdOutRef}></span>
             <span
-              className="text-[var(--color-primary)] font-[family-name:var(--font-geist-mono)] hidden"
+              className="text-[var(--color-primary)] font-pixel hidden"
               ref={dotRef}
               style={{ fontVariantLigatures: 'none', fontFeatureSettings: '"liga" 0', letterSpacing: '0.1em' }}
             ></span>
           </div>
           <div className="flex invisible whitespace-pre" ref={welcomeRowRef}>
-            <span className="text-white font-[family-name:var(--font-geist-mono)]">{"> "}</span>
-            <span className="text-white font-[family-name:var(--font-geist-sans)]" ref={welcomeOutRef}></span>
+            <span className="text-white font-pixel">{"> "}</span>
+            <span className="text-white font-pixel" ref={welcomeOutRef}></span>
           </div>
         </div>
 
@@ -406,7 +408,7 @@ export function LoadingScreen() {
             <span ref={tagLine2Ref} className="tag-text"></span>
           </div>
 
-          <div id="tagline-ghost" className="opacity-0 pointer-events-none text-[1.2rem] leading-[1.3] font-[family-name:var(--font-geist-sans)]" ref={tagGhostRef}>
+          <div id="tagline-ghost" className="opacity-0 pointer-events-none text-[1.35rem] leading-[1.3] font-pixel" ref={tagGhostRef}>
             The Coding & Designing<br />Club of IISER Kolkata
           </div>
         </div>

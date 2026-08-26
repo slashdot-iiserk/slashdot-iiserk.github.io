@@ -237,7 +237,7 @@ export const InteractiveCalendar = memo(function InteractiveCalendar({
 
       weekDays.push(
         <div key={dStr} className="flex flex-col items-center gap-1">
-          <span className="text-[10px] text-foreground/40 font-black uppercase tracking-widest">
+          <span className="text-[11px] text-foreground/40 font-pixel uppercase tracking-widest">
             {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'][i]}
           </span>
           <div className="relative flex items-center justify-center">
@@ -271,13 +271,13 @@ export const InteractiveCalendar = memo(function InteractiveCalendar({
         <div className="flex flex-col">
           <button
             onClick={() => setViewMode(viewMode === 'month' ? 'year' : 'month')}
-            className="font-extrabold text-lg flex items-center gap-2 hover:text-primary transition-colors group"
+            className="font-pixel text-lg flex items-center gap-2 hover:text-primary transition-colors group"
           >
             {viewMode === 'month' ? `${monthNames[month]} ${year}` : viewMode === 'week' ? `${monthNames[currentMonth.getMonth()]}` : year}
             <span className={`text-[10px] opacity-20 group-hover:opacity-100 transition-all ${viewMode === 'year' ? 'rotate-180' : ''}`}>▼</span>
           </button>
           {viewMode === 'week' && (
-            <span className="text-[10px] font-bold text-foreground/40 uppercase tracking-widest -mt-1">{year}</span>
+            <span className="text-[11px] font-pixel text-foreground/40 uppercase tracking-widest -mt-1">{year}</span>
           )}
         </div>
 
@@ -286,13 +286,13 @@ export const InteractiveCalendar = memo(function InteractiveCalendar({
             <div className="flex gap-1 bg-foreground/5 p-1 rounded-lg">
               <button
                 onClick={() => setViewMode('week')}
-                className={`px-3 py-1 text-[10px] font-black uppercase tracking-wider rounded-md transition-all ${viewMode === 'week' ? 'bg-background shadow-sm text-primary' : 'text-foreground/40 hover:text-foreground/60'}`}
+                className={`px-3 py-1 text-[11px] font-pixel uppercase tracking-wider rounded-md transition-all ${viewMode === 'week' ? 'bg-background shadow-sm text-primary' : 'text-foreground/40 hover:text-foreground/60'}`}
               >
                 Week
               </button>
               <button
                 onClick={() => setViewMode('month')}
-                className={`px-3 py-1 text-[10px] font-black uppercase tracking-wider rounded-md transition-all ${viewMode === 'month' ? 'bg-background shadow-sm text-primary' : 'text-foreground/40 hover:text-foreground/60'}`}
+                className={`px-3 py-1 text-[11px] font-pixel uppercase tracking-wider rounded-md transition-all ${viewMode === 'month' ? 'bg-background shadow-sm text-primary' : 'text-foreground/40 hover:text-foreground/60'}`}
               >
                 Month
               </button>
@@ -309,7 +309,7 @@ export const InteractiveCalendar = memo(function InteractiveCalendar({
         <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
           <div className="grid grid-cols-7 gap-y-2 place-items-center mb-4">
             {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(d => (
-              <div key={d} className="text-[10px] text-foreground/40 font-black uppercase tracking-widest">{d}</div>
+              <div key={d} className="text-[11px] text-foreground/40 font-pixel uppercase tracking-widest">{d}</div>
             ))}
           </div>
           <div className="grid grid-cols-7 gap-y-2 place-items-center gap-y-4">
@@ -324,7 +324,7 @@ export const InteractiveCalendar = memo(function InteractiveCalendar({
 
       {/* 1. Shift color coding legend below calendar */}
       {viewMode !== 'week' && (
-        <div className="flex gap-4 justify-center mt-8 pt-6 border-t-2 border-foreground/5 text-[9px] font-black uppercase tracking-[0.2em] opacity-60">
+        <div className="flex gap-4 justify-center mt-8 pt-6 border-t-2 border-foreground/5 text-[10px] font-pixel uppercase tracking-[0.2em] opacity-60">
           <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-live shadow-[0_0_8px_rgba(var(--color-live-rgb),0.5)]"></span> Live</span>
           <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-upcoming shadow-[0_0_8px_rgba(var(--color-upcoming-rgb),0.5)]"></span> Upcoming</span>
           <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-primary/80 shadow-[0_0_8px_rgba(var(--color-primary-rgb),0.4)]"></span> Past</span>
@@ -335,7 +335,7 @@ export const InteractiveCalendar = memo(function InteractiveCalendar({
         <div className="mt-3 text-center animate-in fade-in">
           <button
             onClick={() => onSelectDate(null)}
-            className="text-xs font-semibold text-primary/80 hover:text-primary transition-colors cursor-pointer"
+            className="text-sm font-pixel text-primary/80 hover:text-primary transition-colors cursor-pointer"
           >
             Clear Selected Date
           </button>

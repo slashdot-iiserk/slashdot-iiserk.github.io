@@ -193,10 +193,10 @@ export function HomeHero() {
           {/* Tagline — fades out in the first 30% of the scroll transition */}
           <div className="hero-tagline-block absolute top-[100%] mt-[-5px] right-0 flex flex-col items-end text-right w-full" style={{ willChange: 'opacity' }}>
             <div className="flex justify-end w-full whitespace-nowrap">
-              <span className="text-[#888888] font-sans text-[0.85rem] md:text-[1.2rem] leading-[1.3]">The Coding &amp; Designing</span>
+              <span className="text-[#888888] font-pixel text-[0.95rem] md:text-[1.35rem] leading-[1.3]">The Coding &amp; Designing</span>
             </div>
             <div className="flex justify-end w-full whitespace-nowrap">
-              <span className="text-[#888888] font-sans text-[0.85rem] md:text-[1.2rem] leading-[1.3]">Club of IISER Kolkata</span>
+              <span className="text-[#888888] font-pixel text-[0.95rem] md:text-[1.35rem] leading-[1.3]">Club of IISER Kolkata</span>
             </div>
           </div>
 

@@ -65,12 +65,12 @@ export function BlogCard({ post, index }: BlogCardProps) {
 
       <div className="absolute top-4 left-4 z-[30] flex flex-wrap gap-2 pointer-events-none">
         {showLatest && (
-          <span className="px-5 py-2 bg-gradient-to-r from-red-500 to-orange-500 text-white text-[12px] font-black rounded-full shadow-2xl uppercase tracking-widest border border-white/20">
+          <span className="px-5 py-2 bg-gradient-to-r from-red-500 to-orange-500 text-white text-[13px] font-pixel rounded-full shadow-2xl uppercase tracking-widest border border-white/20">
             Latest
           </span>
         )}
         {showNew && (
-          <span className="px-5 py-2 bg-[#22C55E] text-white text-[12px] font-black rounded-full shadow-2xl uppercase tracking-widest border border-white/20">
+          <span className="px-5 py-2 bg-[#22C55E] text-white text-[13px] font-pixel rounded-full shadow-2xl uppercase tracking-widest border border-white/20">
             New
           </span>
         )}
@@ -91,7 +91,7 @@ export function BlogCard({ post, index }: BlogCardProps) {
             <div className="z-[20] relative text-xl sm:text-[15px]">
               <AuthorPill author={post.frontmatter.author} />
             </div>
-            <div className="text-black/50 dark:text-white/50 uppercase tracking-widest text-[11px] sm:text-[12px]">{formattedDate}</div>
+            <div className="text-black/50 dark:text-white/50 uppercase tracking-widest text-[12px] sm:text-[13px] font-pixel">{formattedDate}</div>
           </div>
 
           <div className="flex flex-col flex-1 min-h-0">

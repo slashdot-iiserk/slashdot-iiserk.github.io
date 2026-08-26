@@ -33,7 +33,7 @@ export default function TeamPage() {
         <div className="max-w-7xl mx-auto text-center flex flex-col items-center relative z-10">
           <div className="inline-flex items-center justify-center space-x-4 mb-6">
             <div className="h-px w-8 bg-[var(--color-primary)] opacity-50"></div>
-            <span className="font-mono text-xs uppercase tracking-[0.3em] text-[var(--color-primary)]">Core Contributors</span>
+            <span className="font-pixel text-sm uppercase tracking-[0.3em] text-[var(--color-primary)]">Core Contributors</span>
             <div className="h-px w-8 bg-[var(--color-primary)] opacity-50"></div>
           </div>
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 text-[var(--foreground)] font-heading">The <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-primary)] to-sky-400">Team</span></h1>

@@ -175,7 +175,7 @@ export function Navbar() {
                   <Link
                     key={link.name}
                     href={link.href}
-                    className={`px-4 py-2 rounded-full text-base font-medium transition-all duration-200 relative ${isActive
+                    className={`px-4 py-2 rounded-full text-[17px] font-pixel transition-all duration-200 relative ${isActive
                       ? "text-[var(--color-primary)]"
                       : "text-neutral-600 dark:text-neutral-400 hover:text-[var(--color-primary)] hover:bg-[var(--color-primary)]/5"
                       }`}
@@ -205,7 +205,7 @@ export function Navbar() {
 
               <Link
                 href="#join-us"
-                className="ml-2 bg-[var(--color-primary)] text-white px-7 py-2.5 rounded-full font-bold text-base hover:brightness-110 transition-all shadow-lg shadow-[var(--color-primary)]/20 active:scale-95 whitespace-nowrap"
+                className="ml-2 bg-[var(--color-primary)] text-white px-7 py-2.5 rounded-full font-pixel text-[17px] hover:brightness-110 transition-all shadow-lg shadow-[var(--color-primary)]/20 active:scale-95 whitespace-nowrap"
               >
                 JOIN
               </Link>
@@ -300,7 +300,7 @@ export function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className={`block px-4 py-3 rounded-xl font-medium transition-colors relative ${isActive
+                className={`block px-4 py-3 rounded-xl font-pixel text-[17px] transition-colors relative ${isActive
                   ? "text-[var(--color-primary)]"
                   : "hover:text-[var(--color-primary)] hover:bg-black/5 dark:hover:bg-white/5"
                   }`}
@@ -328,7 +328,7 @@ export function Navbar() {
                   }, 300);
                 }
               }}
-              className="block w-full text-center px-4 py-4 rounded-xl font-bold bg-[var(--color-primary)] text-white hover:brightness-110 transition-all shadow-lg shadow-[var(--color-primary)]/20"
+              className="block w-full text-center px-4 py-4 rounded-xl font-pixel text-[17px] bg-[var(--color-primary)] text-white hover:brightness-110 transition-all shadow-lg shadow-[var(--color-primary)]/20"
             >
               JOIN THE CLUB
             </Link>
