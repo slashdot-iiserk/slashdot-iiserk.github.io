@@ -173,6 +173,24 @@
     "schedule": []
   },
   {
+    "id": "event-infinix-connect-2026",
+    "title": "Infinix Campus Connect",
+    "type": "event",
+    "slug": "infinix-connect-2026",
+    "tags": [
+      "Event"
+    ],
+    "description": "Innovation begins with curiosity, and every great idea starts with a new experience. Join us at Infinix Campus Connect for a day where technology, creativity, and fun come together. Explore the lates...",
+    "category": "Event",
+    "date": "2026-06-27",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Event",
+    "time": "10:00 - 17:00 IST",
+    "schedule": []
+  },
+  {
     "id": "event-ioccc-2026",
     "title": "IOCCC 2026: The International Obfuscated C Code Contest",
     "type": "event",
@@ -375,8 +393,39 @@
     ]
   },
   {
+    "id": "event-qiskit-fall-fest-2026",
+    "title": "IBM Qiskit Fall Fest 2026",
+    "type": "event",
+    "slug": "qiskit-fall-fest-2026",
+    "tags": [
+      "Workshop"
+    ],
+    "description": "The second edition of the IBM Qiskit Fall Fest at IISER Kolkata brought together students and enthusiasts to celebrate 100 years of quantum mechanics through hands-on learning. The main fest spanned...",
+    "category": "Workshop",
+    "date": "2026-10-09 - 2026-10-11",
+    "image": "",
+    "url": "",
+    "author": "",
+    "projectType": "Workshop",
+    "time": "Multiple Sessions (See Schedule)",
+    "schedule": [
+      {
+        "date": "2026-10-09",
+        "time": "21:30 - 23:45 IST"
+      },
+      {
+        "date": "2026-10-10",
+        "time": "14:00 - 17:30 IST"
+      },
+      {
+        "date": "2026-10-11",
+        "time": "14:00 - 17:30 IST"
+      }
+    ]
+  },
+  {
     "id": "event-qiskit-finale-2025",
-    "title": "Qiskit Fall Fest Day 3: Error Mitigation & Careers in Quantum Tech",
+    "title": "Qiskit Fall Fest Finale: Error Mitigation & Careers in Quantum Tech",
     "type": "event",
     "slug": "qiskit-finale-2025",
     "tags": [
