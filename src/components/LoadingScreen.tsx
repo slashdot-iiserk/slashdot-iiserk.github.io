@@ -30,15 +30,18 @@ export function LoadingScreen() {
   useEffect(() => {
     // ── Returning Visitor Guard ──────────────────────────────────────────
 
-    // Check for "Returning Visitor" to skip animation
+    // Check for "Returning Visitor" or skip parameter to skip animation
     const SKIP_STORAGE_KEY = 'slashdot_last_visit';
-    const TIME_SKIP = 10 * 60 * 1000;//10 minutes now //24 * 60 * 60 * 1000; //in milisecond
+    const TIME_SKIP = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
 
     const now = Date.now();
     const lastVisit = localStorage.getItem(SKIP_STORAGE_KEY);
+    const searchParams = new URLSearchParams(window.location.search);
+    const isSkipParam = searchParams.get('skipLoader') === 'true' || searchParams.get('skip') === 'true';
 
-    if (lastVisit && (now - parseInt(lastVisit)) < TIME_SKIP) {
+    if (isSkipParam || (lastVisit && (now - parseInt(lastVisit)) < TIME_SKIP)) {
       // Immediate reveal for returning users
+      localStorage.setItem(SKIP_STORAGE_KEY, now.toString());
       document.body.classList.add('stage-active-site');
       document.body.classList.remove('overflow-hidden');
       document.body.style.overflow = '';

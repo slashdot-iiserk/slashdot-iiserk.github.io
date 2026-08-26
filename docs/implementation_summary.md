@@ -283,7 +283,7 @@ The `LoadingScreen` executes a two-stage cinematic sequence:
 - **Sub-Pages**: The brand text physically translates via JS `transform` to the Navbar logo position (`final-logo-pos`). `getBoundingClientRect()` is used to compute the vector.
 
 ### Session Awareness
-- **Skip Key**: `slashdot_last_visit` in `localStorage`. Within 10 minutes, the full animation is skipped.
+- **Skip Key**: `slashdot_last_visit` in `localStorage`. Within 24 hours (1 day), the full animation is skipped.
 - **Skip Path**: Immediately dispatches `slashdot:loading-ready` (with `skipped: true`) and `slashdot:loader-fade-complete`, then unmounts.
 - **Fail-Safe**: Navbar has an 8-second safety timer to force visibility if the event never arrives.
 
