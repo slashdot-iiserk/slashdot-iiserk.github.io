@@ -1,0 +1,222 @@
+1:"$Sreact.fragment"
+2:I[13312,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"LoadingScreen"]
+3:I[59919,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"ThemeProvider"]
+4:I[18008,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"TouchNavDelay"]
+5:I[45678,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"Navbar"]
+6:I[39756,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"default"]
+7:I[37457,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"default"]
+8:I[13642,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"Footer"]
+9:I[56613,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"SearchOverlay"]
+b:I[97367,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:I[97367,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"ViewportBoundary"]
+11:I[97367,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"MetadataBoundary"]
+13:I[68027,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"default",1]
+:HL["/_next/static/chunks/066jf0nk75nic.css","style"]
+:HL["/_next/static/chunks/101_gn5w7b6ue.css","style"]
+:HL["/_next/static/media/797e433ab948586e-s.p.08e28id.o-okb.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/caa3a2e1cccd8315-s.p.09~u27dqhyhd6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+0:{"P":null,"c":["","blog","godot_reinforcement_learning",""],"q":"","i":false,"f":[[["",{"children":["blog",{"children":[["slug","godot_reinforcement_learning","d",null],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/066jf0nk75nic.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/101_gn5w7b6ue.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/0_18fbuccwq0y.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0fg6sg-l7_t9p.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/0d3shmwh5_nmn.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__variable h-full antialiased","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","base",null,{"href":"/"}]}],["$","body",null,{"className":"min-h-full flex flex-col overflow-x-clip","children":[["$","$L2",null,{}],["$","$L3",null,{"attribute":"class","defaultTheme":"system","enableSystem":true,"children":[["$","$L4",null,{}],["$","div",null,{"id":"site-wrapper-loading","className":"flex-1 flex flex-col min-h-screen","children":[["$","$L5",null,{}],["$","main",null,{"className":"flex-1 flex flex-col","children":["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$L8",null,{}],["$","$L9",null,{}]]}]]}]]}]]}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":["$La",[["$","script","script-0",{"src":"/_next/static/chunks/09fi1mga~adfg.js","async":true,"nonce":"$undefined"}]],["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],{},null,false,null]},null,false,"$@e"]},null,false,"$@e"]},null,false,null],["$","$1","h",{"children":[null,["$","$Lf",null,{"children":"$L10"}],["$","div",null,{"hidden":true,"children":["$","$L11",null,{"children":["$","$c",null,{"name":"Next.Metadata","children":"$L12"}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],false]],"m":"$undefined","G":["$13",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/066jf0nk75nic.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/101_gn5w7b6ue.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"Hco92FU61ipDR277vwoUM"}
+14:[]
+e:"$W14"
+15:I[48126,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/09fi1mga~adfg.js"],"default"]
+16:I[22016,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/09fi1mga~adfg.js"],""]
+17:I[67022,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/09fi1mga~adfg.js"],"AuthorPill"]
+18:I[57450,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/09fi1mga~adfg.js"],"TagPill"]
+a:["$","div",null,{"className":"min-h-screen pt-32 pb-16 px-4 sm:px-6 lg:px-8","children":[["$","$L15",null,{}],["$","article",null,{"className":"max-w-3xl mx-auto","children":[["$","$L16",null,{"href":"/blog","className":"inline-flex items-center text-[#0291B2] hover:text-[#0291B2]/80 font-semibold mb-8 transition-colors group","children":[["$","svg",null,{"xmlns":"http://www.w3.org/2000/svg","className":"h-5 w-5 mr-2 transform group-hover:-translate-x-1 transition-transform","fill":"none","viewBox":"0 0 24 24","stroke":"currentColor","children":["$","path",null,{"strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":2,"d":"M10 19l-7-7m0 0l7-7m-7 7h18"}]}],"Back to Blog"]}],["$","header",null,{"className":"mb-12","children":[["$","h1",null,{"className":"text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 text-[var(--foreground)] leading-tight","children":"Reinforcement Learning in Godot"}],["$","div",null,{"className":"flex items-center justify-between w-full border-b border-black/5 dark:border-white/10 pb-4 mb-8 text-[15px] font-bold tracking-tight","children":[["$","div",null,{"className":"z-20 relative","children":["$","$L17",null,{"author":"Bikash Jyoti Saharia"}]}],["$","time",null,{"dateTime":"2026-08-26","className":"text-black/40 dark:text-white/40 uppercase tracking-widest text-[12px]","children":"August 26th, 2026"}]]}],["$","div",null,{"className":"flex flex-wrap gap-3 mt-6","children":[["$","$L18","Reinforcement Learning",{"tag":"Reinforcement Learning"}],["$","$L18","Game Dev",{"tag":"Game Dev"}],["$","$L18","Godot",{"tag":"Godot"}]]}]]}],"$undefined",["$","div",null,{"className":"mdx-content text-lg leading-relaxed text-[var(--foreground)] opacity-90 space-y-6  [&>h1]:text-3xl [&>h1]:font-bold [&>h1]:mb-6 [&>h1]:mt-10 [&>h1]:text-[#0291B2] [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:mb-4 [&>h2]:mt-8 [&>h3]:text-xl  [&>h3]:font-bold [&>h3]:mb-4 [&>h3]:mt-6 [&>p]:mb-6      [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>li]:mb-2     [&>a]:text-[#0291B2] [&>a]:underline [&>a]:font-medium [&>blockquote]:border-l-4 [&>blockquote]:border-[#0291B2] [&>blockquote]:pl-4 [&>blockquote]:italic","children":"$L19"}]]}]]}]
+1a:Tb55,extends PPOEnvironment # Make Sure to extend this RefCounted Object
+class_name CartPoleEnv
+
+# Define the Environment Parameters
+const GRAVITY := 9.8
+const MASS_CART := 1.0
+const MASS_POLE := 0.1
+const TOTAL_MASS := MASS_CART + MASS_POLE
+const POLE_HALF_LENGTH := 0.5
+const POLE_MASS_LENGTH := MASS_POLE * POLE_HALF_LENGTH
+const FORCE_MAG := 10.0
+const TAU := 0.02
+
+const THETA_THRESHOLD := deg_to_rad(12.0)
+const X_THRESHOLD := 2.4
+const MAX_STEPS := 500
+
+var x := 0.0
+var x_dot := 0.0
+var theta := 0.0
+var theta_dot := 0.0
+var steps := 0
+
+var KE: float = 0.0
+var PE: float = 0.0
+
+# Public Available API to reset the environment state after each episode
+func _reset() -> PackedFloat32Array:
+	x = randf_range(-0.5, 0.5)
+	x_dot = randf_range(-0.2, 0.2)
+	theta = randf_range(-0.2, 0.2)
+	theta_dot = randf_range(-0.2, 0.2)
+	steps = 0
+	KE = 0.5 * (MASS_CART + MASS_POLE) * pow(x_dot, 2) + 0.5 * pow(theta_dot, 2)
+	PE = GRAVITY * MASS_POLE * POLE_HALF_LENGTH * 2 * cos(theta)
+	return _state()
+
+
+func reset_to(p_x: float, p_x_dot: float, p_theta: float, p_theta_dot: float) -> PackedFloat32Array:
+	x = p_x
+	x_dot = p_x_dot
+	theta = p_theta
+	theta_dot = p_theta_dot
+	steps = 0
+	return _state()
+
+# Public Available API for an action step in the environment
+# Musr Return a Dictionary with atleast fields "state", "reward" and "done" for the internal backend to access the current state
+func _step(action: int) -> Dictionary:
+	var force := FORCE_MAG if action == 1 else -FORCE_MAG
+	var cos_theta := cos(theta)
+	var sin_theta := sin(theta)
+	var temp := (force + POLE_MASS_LENGTH * theta_dot * theta_dot * sin_theta) / TOTAL_MASS
+	var theta_acc := (GRAVITY * sin_theta - cos_theta * temp) / \
+		(POLE_HALF_LENGTH * (4.0 / 3.0 - MASS_POLE * cos_theta * cos_theta / TOTAL_MASS))
+	var x_acc := temp - POLE_MASS_LENGTH * theta_acc * cos_theta / TOTAL_MASS
+
+	x += TAU * x_dot
+	x_dot += TAU * x_acc
+	theta += TAU * theta_dot
+	theta_dot += TAU * theta_acc
+	steps += 1
+
+	var done := absf(x) > X_THRESHOLD or absf(theta) > THETA_THRESHOLD or steps >= MAX_STEPS
+	var KE_1 = 0.5 * (MASS_CART + MASS_POLE) * pow(x_dot, 2) + 0.5 * pow(theta_dot, 2)
+	var PE_1 = GRAVITY * MASS_POLE * POLE_HALF_LENGTH * 2 * cos(theta)
+
+	var diff: float = absf((KE + PE) - (KE_1 + PE_1))/(KE + PE + 1e-8)
+	var reward := 1.0 - diff if not done or steps >= MAX_STEPS else 0.0
+
+	return {"state": _state(), "reward": reward, "done": done}
+
+# Public Available API for setting the state dims for internal calculations
+# Important!! in order to have the environment backend know the state size
+func _get_state_dims() -> int: return 4
+
+# Public Available API for setting the action dims for internal calculations
+# Important !! in order to have the environment backend to take proper step based on model predictions
+func _get_action_dims() -> int: return 2
+
+func _state() -> PackedFloat32Array:
+	return PackedFloat32Array([x, x_dot, theta, theta_dot])
+
+19:[["$","h2",null,{"children":"Introduction"}],"\n",["$","p",null,{"children":"Reinforcement learning (RL) is powerful, but integrating it into game engines isn't straightforward. Most game object AI, examples including path-finders, etc; are simple algorithm based and does not allow much flexibility. This addon as an attempt to integrate reinforcement learning in gamedev with the hopes to fascilitate a rather natural NPC Behaviour."}],"\n",["$","p",null,{"children":["This addon ",["$","a",null,{"href":"https://github.com/halfdisposal/GDPPO.git","children":"GDPPO"}]," is based on ",["$","a",null,{"href":"https://www.mlpack.org/","children":"MLPack"}]," (a fast C++ ML library) and uses it as a backend for training and inference of the models."]}],"\n",["$","h2",null,{"children":"Architecture Overview"}],"\n",["$","h3",null,{"children":"High-Level Design"}],"\n",["$","pre",null,{"children":["$","code",null,{"children":"|---------------------------------|\n|       GDScript Layer            |\n|  (PPO, PPOEnvironment refs)     |\n|---------------------------------|\n               |\n    [GDExtension Bindings]\n               |\n|--------------v------------------|\n|      C++ Plugin Layer           |\n|  (MLPack wrapper, PPO impl.)    |\n|---------------------------------|\n"}]}],"\n",["$","p",null,{"children":["$","strong",null,{"children":"Key components:"}]}],"\n",["$","p",null,{"children":["| Component | Responsibility |\n|-----------|-----------------|\n| ",["$","code",null,{"children":"PPOEnvironment"}]," | GDScript base class; child implements overloads ",["$","code",null,{"children":"_step()"}],", ",["$","code",null,{"children":"_reset()"}],", ",["$","code",null,{"children":"_state()"}],", ",["$","code",null,{"children":"_get_state_dims()"}],", ",["$","code",null,{"children":"_get_action_dims()"}]," |\n| ",["$","code",null,{"children":"PPO"}]," | Godot RefObject wrapping MLPack's PPO algorithm |\n| ",["$","code",null,{"children":"MLPack bindings"}]," | C++ layer exposing model architecture, training, inference |"]}],"\n",["$","h3",null,{"children":"Supported Architecture"}],"\n",["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"Layers"}],": Linear (fully connected)"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"Activations"}],": ReLU, Sigmoid, tanh, Leaky ReLU, softmax, logsoftmax"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"Algorithm"}],": PPO (Proximal Policy Optimization)"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"Inference"}],": Single-step policy evaluation, batch inference"]}],"\n"]}],"\n",["$","hr",null,{}],"\n",["$","h2",null,{"children":"Building Your First Agent"}],"\n",["$","h3",null,{"children":"Step 1: Define the Environment"}],"\n",["$","p",null,{"children":["Extend ",["$","code",null,{"children":"PPOEnvironment"}]," and implement the required methods:"]}],"\n",["$","pre",null,{"children":["$","code",null,{"className":"language-gdscript","children":"$1a"}]}],"\n","$L1b","\n","$L1c","\n","$L1d","\n","$L1e","\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27"]
+:HL["/images/blog/godot_without_trained.gif","image"]
+:HL["/images/blog/godot_trained.gif","image"]
+1b:["$","h3",null,{"children":"Step 2: Create and Train the Agent"}]
+28:Tc79,extends Node2D
+
+const PIXELS_PER_METER := 100.0
+
+# Initialize the Environment and Model
+@onready var env := CartPoleEnv.new()
+@onready var ppo := PPO.new()
+
+# Access GUI Elements
+@onready var cart: Node2D = $Cart
+@onready var pole: Node2D = $Pole
+
+# Define the training parameters
+@export var total_timesteps: int = 200000
+@export var rollout_steps: int = 2048
+@export var epochs_per_update: int = 10
+@export var minibatch_size: int = 64
+@export var clip_eps: float = 0.2
+@export var gamma: float = 0.99
+@export var gae_lambda: float = 0.95
+@export var actor_lr: float = 0.0003
+@export var critic_lr: float = 0.001
+@export var print_loss: bool = true
+@export var print_every: int = 1
+
+var running := false
+var current_position: Vector2
+
+# Override the ready function to build the model
+func _ready() -> void:
+	current_position = cart.global_position
+
+	if cart is RigidBody2D: cart.freeze = true
+	if pole is RigidBody2D: pole.freeze = true
+
+	# Layers are Defined via Array of Dictionary
+	# with fields
+	# "layer_id" [LINEAR_LAYER, ACTIVATION_LAYER]
+	# "out_dims" output dims of the layer
+	# "activation" [RELU, SIGMOID, SOFTMAX, LEAKYRELU, TANH, LOGSOFTMAX]
+	var actor_layers: Array = [
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 32},
+		{"layer_id": FFN.ACTIVATION_LAYER, "activation": FFN.TANH},
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 64},
+		{"layer_id": FFN.ACTIVATION_LAYER, "activation": FFN.TANH},
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 2},
+		{"layer_id": FFN.ACTIVATION_LAYER, "activation": FFN.SOFTMAX},
+	]
+	var critic_layers: Array = [
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 32},
+		{"layer_id": FFN.ACTIVATION_LAYER, "activation": FFN.TANH},
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 64},
+		{"layer_id": FFN.ACTIVATION_LAYER, "activation": FFN.TANH},
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 1},
+	]
+
+	# Build the model via the public API
+	# takes the actor_layers and critic_layers
+	# Note: the actor must output at softmax activation or log softmax activation as the action space must be a probability distribution while the critic must return a regression type output
+	print("Building PPO actor/critic...")
+	ppo.build(actor_layers, critic_layers)
+
+	# Set the environment via set_environment
+	ppo.set_environment(env)
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("train"):
+		train()
+	if event.is_action_pressed("predict"):
+		env.reset_to(0.0, 0.0, randf_range(-0.1, 0.1), 0.0)
+		running = true
+	if event.is_action_pressed("ui_accept"):
+		running = !running
+
+func train() -> void:
+	print("Training...")
+	# Train API for training via the set parameters
+	ppo.train(total_timesteps, rollout_steps, epochs_per_update, minibatch_size, clip_eps, gamma, gae_lambda, actor_lr, critic_lr, print_loss, print_every)
+	print("Training finished")
+
+# Run Prediction Model Once Trained
+func _process(_delta: float) -> void:
+	if not running:
+		return
+
+	var state := env._state()
+	var action: int = ppo.get_action(state)
+	var result: Dictionary = env._step(action)
+
+	var s: PackedFloat32Array = result["state"]
+	cart.global_position.x = current_position.x + s[0] * PIXELS_PER_METER
+	pole.global_position.x = cart.global_position.x
+	pole.rotation = s[2]
+1c:["$","pre",null,{"children":["$","code",null,{"className":"language-gdscript","children":"$28"}]}]
+1d:["$","hr",null,{}]
+1e:["$","h2",null,{"children":"Implementation Highlights"}]
+1f:["$","h3",null,{"children":"Without Training"}]
+20:["$","p",null,{"children":["$","img",null,{"src":"/images/blog/godot_without_trained.gif","alt":"Without Training","className":"rounded-xl shadow-lg border border-black/5 dark:border-white/10 my-8 mx-auto"}]}]
+21:["$","h3",null,{"children":"After Training for 200000 timesteps, each episode being 2048 time steps long"}]
+22:["$","p",null,{"children":["$","img",null,{"src":"/images/blog/godot_trained.gif","alt":"After Training","className":"rounded-xl shadow-lg border border-black/5 dark:border-white/10 my-8 mx-auto"}]}]
+23:["$","h3",null,{"children":"Key Design Decisions"}]
+24:["$","ol",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"RefObject-based"}],": PPO and PPOEnvironment inherit from RefObject for Godot's lifecycle management"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"PackedFloat32Array"}],": Used for state/action tensors (efficient C++ interop)"]}],"\n"]}]
+25:["$","hr",null,{}]
+26:["$","h2",null,{"children":"Conclusion"}]
+27:["$","h2",null,{"children":["Embedding RL directly into Godot opens new possibilities for adaptive game AI. This plugin is at its early-stage and is still under development. The repository is available as ",["$","a",null,{"href":"https://github.com/halfdisposal/GDPPO.git","children":"GDPPO"}],". Stay tuned for further updates. ",["$","em",null,{"children":"Currently no example projects are provided. Will add one once I resolve the security issue."}]]}]
+10:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+29:I[27201,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"IconMark"]
+d:null
+12:[["$","title","0",{"children":"Slashdot Competition - Themed App"}],["$","meta","1",{"name":"description","content":"A responsive themed website for the Slashdot competition."}],["$","link","2",{"rel":"icon","href":"/icon.png?icon.0ijd1-5y4kgnc.png","sizes":"1667x1667","type":"image/png"}],["$","$L29","3",{}]]

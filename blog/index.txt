@@ -9,12 +9,555 @@
 9:I[56613,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"SearchOverlay"]
 a:I[77938,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0qxev1rv97on6.js","/_next/static/chunks/0h6ehqbr32_z5.js"],"PageHero"]
 b:I[1041,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0qxev1rv97on6.js","/_next/static/chunks/0h6ehqbr32_z5.js"],"BlogGrid"]
-12:I[68027,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"default",1]
+16:I[68027,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"default",1]
 :HL["/_next/static/chunks/066jf0nk75nic.css","style"]
-:HL["/_next/static/chunks/0qarkarfwo2u1.css","style"]
+:HL["/_next/static/chunks/101_gn5w7b6ue.css","style"]
 :HL["/_next/static/media/797e433ab948586e-s.p.08e28id.o-okb.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/caa3a2e1cccd8315-s.p.09~u27dqhyhd6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-c:T537,
+c:T2231,
+## Introduction
+
+Reinforcement learning (RL) is powerful, but integrating it into game engines isn't straightforward. Most game object AI, examples including path-finders, etc; are simple algorithm based and does not allow much flexibility. This addon as an attempt to integrate reinforcement learning in gamedev with the hopes to fascilitate a rather natural NPC Behaviour.
+
+This addon [GDPPO](https://github.com/halfdisposal/GDPPO.git) is based on [MLPack](https://www.mlpack.org/) (a fast C++ ML library) and uses it as a backend for training and inference of the models.
+
+## Architecture Overview
+
+### High-Level Design
+
+```
+|---------------------------------|
+|       GDScript Layer            |
+|  (PPO, PPOEnvironment refs)     |
+|---------------------------------|
+               |
+    [GDExtension Bindings]
+               |
+|--------------v------------------|
+|      C++ Plugin Layer           |
+|  (MLPack wrapper, PPO impl.)    |
+|---------------------------------|
+```
+
+**Key components:**
+
+| Component | Responsibility |
+|-----------|-----------------|
+| `PPOEnvironment` | GDScript base class; child implements overloads `_step()`, `_reset()`, `_state()`, `_get_state_dims()`, `_get_action_dims()` |
+| `PPO` | Godot RefObject wrapping MLPack's PPO algorithm |
+| `MLPack bindings` | C++ layer exposing model architecture, training, inference |
+
+### Supported Architecture
+
+- **Layers**: Linear (fully connected)
+- **Activations**: ReLU, Sigmoid, tanh, Leaky ReLU, softmax, logsoftmax
+- **Algorithm**: PPO (Proximal Policy Optimization)
+- **Inference**: Single-step policy evaluation, batch inference
+
+---
+
+## Building Your First Agent
+
+### Step 1: Define the Environment
+
+Extend `PPOEnvironment` and implement the required methods:
+
+```gdscript
+extends PPOEnvironment # Make Sure to extend this RefCounted Object
+class_name CartPoleEnv
+
+# Define the Environment Parameters
+const GRAVITY := 9.8
+const MASS_CART := 1.0
+const MASS_POLE := 0.1
+const TOTAL_MASS := MASS_CART + MASS_POLE
+const POLE_HALF_LENGTH := 0.5
+const POLE_MASS_LENGTH := MASS_POLE * POLE_HALF_LENGTH
+const FORCE_MAG := 10.0
+const TAU := 0.02
+
+const THETA_THRESHOLD := deg_to_rad(12.0)
+const X_THRESHOLD := 2.4
+const MAX_STEPS := 500
+
+var x := 0.0
+var x_dot := 0.0
+var theta := 0.0
+var theta_dot := 0.0
+var steps := 0
+
+var KE: float = 0.0
+var PE: float = 0.0
+
+# Public Available API to reset the environment state after each episode
+func _reset() -> PackedFloat32Array:
+	x = randf_range(-0.5, 0.5)
+	x_dot = randf_range(-0.2, 0.2)
+	theta = randf_range(-0.2, 0.2)
+	theta_dot = randf_range(-0.2, 0.2)
+	steps = 0
+	KE = 0.5 * (MASS_CART + MASS_POLE) * pow(x_dot, 2) + 0.5 * pow(theta_dot, 2)
+	PE = GRAVITY * MASS_POLE * POLE_HALF_LENGTH * 2 * cos(theta)
+	return _state()
+
+
+func reset_to(p_x: float, p_x_dot: float, p_theta: float, p_theta_dot: float) -> PackedFloat32Array:
+	x = p_x
+	x_dot = p_x_dot
+	theta = p_theta
+	theta_dot = p_theta_dot
+	steps = 0
+	return _state()
+
+# Public Available API for an action step in the environment
+# Musr Return a Dictionary with atleast fields "state", "reward" and "done" for the internal backend to access the current state
+func _step(action: int) -> Dictionary:
+	var force := FORCE_MAG if action == 1 else -FORCE_MAG
+	var cos_theta := cos(theta)
+	var sin_theta := sin(theta)
+	var temp := (force + POLE_MASS_LENGTH * theta_dot * theta_dot * sin_theta) / TOTAL_MASS
+	var theta_acc := (GRAVITY * sin_theta - cos_theta * temp) / \
+		(POLE_HALF_LENGTH * (4.0 / 3.0 - MASS_POLE * cos_theta * cos_theta / TOTAL_MASS))
+	var x_acc := temp - POLE_MASS_LENGTH * theta_acc * cos_theta / TOTAL_MASS
+
+	x += TAU * x_dot
+	x_dot += TAU * x_acc
+	theta += TAU * theta_dot
+	theta_dot += TAU * theta_acc
+	steps += 1
+
+	var done := absf(x) > X_THRESHOLD or absf(theta) > THETA_THRESHOLD or steps >= MAX_STEPS
+	var KE_1 = 0.5 * (MASS_CART + MASS_POLE) * pow(x_dot, 2) + 0.5 * pow(theta_dot, 2)
+	var PE_1 = GRAVITY * MASS_POLE * POLE_HALF_LENGTH * 2 * cos(theta)
+
+	var diff: float = absf((KE + PE) - (KE_1 + PE_1))/(KE + PE + 1e-8)
+	var reward := 1.0 - diff if not done or steps >= MAX_STEPS else 0.0
+
+	return {"state": _state(), "reward": reward, "done": done}
+
+# Public Available API for setting the state dims for internal calculations
+# Important!! in order to have the environment backend know the state size
+func _get_state_dims() -> int: return 4
+
+# Public Available API for setting the action dims for internal calculations
+# Important !! in order to have the environment backend to take proper step based on model predictions
+func _get_action_dims() -> int: return 2
+
+func _state() -> PackedFloat32Array:
+	return PackedFloat32Array([x, x_dot, theta, theta_dot])
+
+```
+
+### Step 2: Create and Train the Agent
+
+```gdscript
+extends Node2D
+
+const PIXELS_PER_METER := 100.0
+
+# Initialize the Environment and Model
+@onready var env := CartPoleEnv.new()
+@onready var ppo := PPO.new()
+
+# Access GUI Elements
+@onready var cart: Node2D = $Cart
+@onready var pole: Node2D = $Pole
+
+# Define the training parameters
+@export var total_timesteps: int = 200000
+@export var rollout_steps: int = 2048
+@export var epochs_per_update: int = 10
+@export var minibatch_size: int = 64
+@export var clip_eps: float = 0.2
+@export var gamma: float = 0.99
+@export var gae_lambda: float = 0.95
+@export var actor_lr: float = 0.0003
+@export var critic_lr: float = 0.001
+@export var print_loss: bool = true
+@export var print_every: int = 1
+
+var running := false
+var current_position: Vector2
+
+# Override the ready function to build the model
+func _ready() -> void:
+	current_position = cart.global_position
+
+	if cart is RigidBody2D: cart.freeze = true
+	if pole is RigidBody2D: pole.freeze = true
+
+	# Layers are Defined via Array of Dictionary
+	# with fields
+	# "layer_id" [LINEAR_LAYER, ACTIVATION_LAYER]
+	# "out_dims" output dims of the layer
+	# "activation" [RELU, SIGMOID, SOFTMAX, LEAKYRELU, TANH, LOGSOFTMAX]
+	var actor_layers: Array = [
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 32},
+		{"layer_id": FFN.ACTIVATION_LAYER, "activation": FFN.TANH},
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 64},
+		{"layer_id": FFN.ACTIVATION_LAYER, "activation": FFN.TANH},
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 2},
+		{"layer_id": FFN.ACTIVATION_LAYER, "activation": FFN.SOFTMAX},
+	]
+	var critic_layers: Array = [
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 32},
+		{"layer_id": FFN.ACTIVATION_LAYER, "activation": FFN.TANH},
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 64},
+		{"layer_id": FFN.ACTIVATION_LAYER, "activation": FFN.TANH},
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 1},
+	]
+
+	# Build the model via the public API
+	# takes the actor_layers and critic_layers
+	# Note: the actor must output at softmax activation or log softmax activation as the action space must be a probability distribution while the critic must return a regression type output
+	print("Building PPO actor/critic...")
+	ppo.build(actor_layers, critic_layers)
+
+	# Set the environment via set_environment
+	ppo.set_environment(env)
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("train"):
+		train()
+	if event.is_action_pressed("predict"):
+		env.reset_to(0.0, 0.0, randf_range(-0.1, 0.1), 0.0)
+		running = true
+	if event.is_action_pressed("ui_accept"):
+		running = !running
+
+func train() -> void:
+	print("Training...")
+	# Train API for training via the set parameters
+	ppo.train(total_timesteps, rollout_steps, epochs_per_update, minibatch_size, clip_eps, gamma, gae_lambda, actor_lr, critic_lr, print_loss, print_every)
+	print("Training finished")
+
+# Run Prediction Model Once Trained
+func _process(_delta: float) -> void:
+	if not running:
+		return
+
+	var state := env._state()
+	var action: int = ppo.get_action(state)
+	var result: Dictionary = env._step(action)
+
+	var s: PackedFloat32Array = result["state"]
+	cart.global_position.x = current_position.x + s[0] * PIXELS_PER_METER
+	pole.global_position.x = cart.global_position.x
+	pole.rotation = s[2]
+```
+
+---
+
+## Implementation Highlights
+
+### Without Training
+![Without Training](/images/blog/godot_without_trained.gif)
+
+### After Training for 200000 timesteps, each episode being 2048 time steps long
+![After Training](/images/blog/godot_trained.gif)
+
+### Key Design Decisions
+
+1. **RefObject-based**: PPO and PPOEnvironment inherit from RefObject for Godot's lifecycle management
+2. **PackedFloat32Array**: Used for state/action tensors (efficient C++ interop)
+
+---
+
+## Conclusion
+
+Embedding RL directly into Godot opens new possibilities for adaptive game AI. This plugin is at its early-stage and is still under development. The repository is available as [GDPPO](https://github.com/halfdisposal/GDPPO.git). Stay tuned for further updates. *Currently no example projects are provided. Will add one once I resolve the security issue.*
+---d:T211d,
+# Deepfrying My Brain: What Rust's Borrow Checker Taught Me About Systems Thinking
+
+### Brainwashing phase? Is it really worth it?
+
+Learning Rust as a Python or JavaScript developer isn't just about learning new syntax - it's about adopting a different operating system for your brain, a strict tutor who refuses to introduce bad practises to the code. 
+
+When you start, you think you are just replacing `null` with `Option` and `var` with `let`. Then you hit your first compile error. The compiler doesn't just tell you it's broken. It tells you *why* it's broken, *where* the memory lives, and *who* is responsible for cleaning it up. I started calling it the "The Strict Mentor." It doesn't let you pass go until you prove, beyond a shadow of a doubt, that you understand the data flow.
+
+However, me getting slowly brainwashed to learn Rust dates way back than this incident of getting time back in July and exploring the language, let's leave that for another blog post :3 .
+
+---
+
+### What I have to say?
+
+This piece is not a tutorial. It is a reflection on how learning a systems language reshaped my entire engineering identity. 
+
+- I will explore **memory management** (ownership, borrowing, and lifetimes) not as a hurdle, but as a design tool.
+- I will discuss **Programming Language Theory (PLT)** - how the constraints of a language shape the architecture of your programs.
+- And most importantly, I will walk you through my personal journey from the forgiving, garbage-collected world of JavaScript to the explicit, compile-time safety of Rust.
+
+---
+
+### The Deep Dive: Trust me bro
+
+To understand the shift, look at a simple data transformation pipeline. In JavaScript, we write this almost instinctively:
+
+```javascript
+function transform(data) {
+    return data
+        .filter(item => item.active)
+        .map(item => item.value * 2);
+}
+```
+
+It is fluid. The garbage collector silently manages the memory of the temporary arrays. We don't think about it. I never even thought about it. 
+
+**The Rust version is a mirror held to your intentions.** It's a one-to-one correspondence of what you actually want the code to do.
+
+```rust
+fn transform(data: Vec<Data>) -> Vec<i32> {
+    data.into_iter()
+        .filter(|item| item.active)
+        .map(|item| item.value * 2)
+        .collect()
+}
+```
+
+At first glance, it looks similar. But look at the type signature. In Rust, I had to decide: **Do I want to *borrow* the data (`&[Data]`) or *take ownership* (`Vec<Data>`)?** Same as renting or buying a car. If you rent a car, you can't just damage it give it back to the owner and expect an `"Ok"` as a `Result<T, E>` in return, but you can go whatever`unsafe` path you want to go if that's your car. 
+
+Please try to study Rust if you have time, and are a masochist instead of a larper. 
+
+That single decision forces me to define the contract upfront, to think about what I "really" want to do with the data I want to bring into the scope. If I take ownership, the caller cannot use the data again. I am effectively destroying it to save memory, changing it's scope, relocating it without have an URI associated to it. If I borrow, I promise not to mutate it, but I must ensure the reference outlives the function call. In JavaScript, these are invisible architectural decisions. In Rust, they are laws written into the function signature. 
+
+---
+
+### The Specific Moment: Redesigning My Architecture
+
+I vividly remember the moment the borrow checker broke my brain and then rebuilt it. I was building a simple CLI tool (a search program, a smaller, scoped-down re-implementation of `grep` calling it `minigrep`). I wanted to hold a reference to a string and pass it around to different functions for searching and output formatting.
+
+The compiler yelled at me: *"cannot move out of borrowed content."*
+
+My Python instinct told me this is wrong, declare it in the global scope, My JavaScript instinct told me to just clone the string everywhere - duplicate the data to make the compiler happy. But that felt wrong, that felt slow, that felt slow. I was writing a CLI tool to be fast, not to choke on memory.
+
+So, I had to redesign, good old pen and paper. Instead of treating the string as a "thing" that I passed around, I treated it as a *resource* with a single owner. I restructured my entire program so that the `main` function owned the string and simply *borrowed* it (`&str`) to the functions that needed to read it. It may have a lot of references that don't destroy this resource, but it can only have one reference that destroys it (arch nemesis), but not all at once, have to be procedural, but that to with guardrails. 
+
+The architecture went from a tangled web of "this uses that" to a clean, linear tree of ownership. The borrow checker didn't just catch a bug. It forced me to map out the entire data flow of my program on a whiteboard. It taught me that good systems design isn't about making the code run fast; it's about organizing the data so that it naturally falls out of scope cleanly.
+
+---
+
+### How Rust Rewired My Garbage Collector brain (Even When I'm Not Writing It)?
+
+Here is the strangest outcome. Even when I go back to writing Python or JavaScript, I write better code. Why?
+
+I now see the invisible GC, got one right inside my head.
+
+I instinctively try to write functions that take data and return new data, rather than modifying the original. I think in terms of **"Who owns this variable right now?"** even in languages that don't care. Rust effectively installed a borrow checker in my brain-and it runs silently in the background no matter what language I'm using.
+
+---
+
+### Now, brainwashing you!
+
+This journey is not just about learning to code in Rust; it's about upgrading your mental model of how software actually works, or maybe recuriting new people to join and learn Rust, demand for a Rust workshop from the core community members and type `#rewriteinrust` trend :3 . Here is the breakdown of what I took away:
+
+| Layer                   | Takeaway                                                                                                                                                              |
+| :---------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Skill**               | How to reason about ownership and borrowing-not just to pass the compiler, but to write efficient code that avoids costly heap allocations.                           |
+| **New Way of Thinking** | View programs as **data flow + ownership**, not just sequential instructions. The architecture is defined by who holds the data, not by the order of the lines.       |
+| **Curiosity**           | A nudge to explore systems languages. Even if you stick with JS/Python, understanding how memory works makes you a better *user* of your tools.                       |
+| **Technique**           | How to read Rust compiler errors effectively. They are not gibberish-they are a diagnostic blueprint. The compiler tells you exactly where the lifecycle mismatch is. |
+
+---
+
+### Finally...
+
+The borrow checker is not the enemy, `clippy` is not a suggestion engine, both are lot more than just that. Sure, it's the most rigorous code reviewer you will ever have, sure you may sob, you may wanna leave Rust for good; However, It forces you to state your assumptions explicitly, while you are yet to write the code. It humbles you when you think you can get away with "just making it work." And it eventually gives you the power to know that if your code compiles, it is memory safe. And it gives you the ability to say "safe, fearlessly concurrent, and proper memory management at compile time without needing a garbage collector" in every conversions you would need to have from that day on.  
+
+That level of certainty is addictive, bewitching, painful??? It changes how you think about code forever, for better or worse. 
+
+If you've ever felt curious about systems programming but were intimidated by the complexity, my advice is simple: pick up THE beginner book, install Rust, and let the compiler be your mentor not something you fight with. It will take your cognitive load off your working memory and put it into proven, machine-checked logic, which is developed by a large community far better engineers over the last decade, a tool that addresses a lot of painpoints while introducting some.
+
+e:T23c2,
+# From Idea to Live: Building a Personal Blog from Scratch with Flask and Vanilla CSS
+
+## Introduction
+
+A few weeks ago, I decided I wanted a blog where I can share my own writings, product walkthroughs and fun projects which I build on the side apart from learning Physics and 
+wrestling with new programming concepts everyday. Not a WordPress site, Not a Framer Animations loaded site, not a Substack newsletter with little to no followers on any platform — something I built myself, from the ground up, and I have decided to open-source it such that anyone who wants to have a blog like me can get it for minimum friction possible.
+
+I had a few reasons for what I did that follows: 
+1. I wanted to understand how web applications actually work.
+2. I wanted to own my content and my design, without being locked into a platform.
+3. I want to handcraft majority of it's portion myself 
+4. And I wanted to learn — not by following a tutorial, but by building something real and shipping it and making it visible to the public on a live link.
+
+This is the story of how I built a fully functional blog using Flask, SQLite, and vanilla CSS. No React, no Tailwind, no frameworks. Just Python, a database, and some (1000+ lines `<3`) handwritten CSS.
+
+It wasn't always pretty. But it taught me more than any course ever could.
+
+---
+
+## The Stack (and Why I Chose It)
+
+The tech stack is simple:
+
+| Layer                   | Technology                               |
+| :---------------------- | :--------------------------------------- |
+| **Backend**             | Flask (Python)                           |
+| **Database**            | SQLite with SQLAlchemy ORM               |
+| **Frontend**            | Vanilla CSS + JavaScript                 |
+| **Markdown**            | markdown2 + pygments                     |
+| **Deployment**          | PythonAnywhere                           |
+| **Environment manager** | **uv** and other related tools by Astral |
+
+Why no frameworks?
+
+There are a couple of good reasons: 
+1. I wanted to implement every line of code without abstracting away good parts and pain points.
+2. I didn't want a black box that I don't understand myself and even I can't contribute more to moving forward.
+3. I wanted to understand how routing works, how forms work, how form validations work, how authentication works, and how static files are served from a server.
+4. By using Flask and writing my own CSS, I had to understand every part of the stack.
+5. It's a small website, a personal project, an educational project, going pull on AI or Choosing React and Tailwind for the project would definitely be an overkill. 
+
+It was slower. It was harder. That's the point. Sometimes it's not always about speed of development but doing something the hardway, reinventing the wheel once again just to know why a wheel exists in the first place. 
+
+---
+
+## The Hardest Part: Publishing Workflow
+
+The hardest part wasn't authentication or database design (this 2 were easy due to plugins from established Flask Community, else this should have been the real pain). It was the **publishing workflow**. I want to do CRUD operations on the fly with as making content upload as easy as possible. 
+
+I wanted to write my posts in Markdown and upload them as ZIP files — along with images — and have the blog automatically parse, render, and display them. Out of 6 days that I have given to build this blog, 3 days were spent on this, 1 days on CSS (cause of course I did, and it still looks bland `</3` ) Here's what that involved:
+
+- **ZIP extraction**: Unzipping the file and finding the `.md` file inside.
+- **Title extraction**: Reading the first `#` line in the Markdown as the post title.
+- **Markdown parsing**: Rendering the Markdown to HTML with syntax highlighting for code blocks.
+- **Image handling**: Extracting images, saving them to the server, and rewriting image paths in the Markdown so they point to the correct location.
+- **Form validation, authentications, and a CRUD dashboard**: To edit some mistakes on the fly. 
+
+The image path rewriting was the trickiest part. I had to handle relative paths, absolute paths, and external URLs — all while making sure existing images didn't break.
+
+Here's the core logic I wrote to handle image paths (extracted out):
+
+```python
+for img in image_filenames:
+    pattern = r"(!\[.*?\]\()(.*?)(" + re.escape(img) + r")(\))"
+
+    def repl(match):
+        path = match.group(2)
+        if path.startswith(("http://", "https://", "/")):
+            return match.group(0)
+        new_path = f"/static/post_images/{post_id}/{img}"
+        return match.group(1) + new_path + match.group(4)
+
+    content_raw = re.sub(pattern, repl, content_raw)
+```
+
+It's not complete. But it works.
+
+---
+
+## What I Learned
+
+### 1. Design matters — but you don't need a framework
+
+Or a better way to put it would be, having a rough idea of what the end product should like, why it should look like that, and by when it should be ready to be viewed by other is far more important and hectic than the "how" of the product.
+
+I built the entire design with vanilla CSS. No Bootstrap. No Tailwind. Just CSS variables, flexbox, grid, and a lot of trial and error.
+
+I learned that good design is about consistency, spacing, and typography — not about using a framework. A few well‑chosen fonts, a consistent color palette, and careful attention to padding and margins go a long way.
+
+I learned that Design doesn't have to be UI/UX related but it can be designing the flow, positioning and framing a solution properly, designing the database schema (I am still not sure on this)
+
+### 2. Deployment is a skill
+
+Deploying the blog to PythonAnywhere taught me about WSGI, environment variables, static file configuration, and setting up a virtual environment. It was frustrating at first — but now I understand how to ship a web application end‑to‑end.
+
+In retrospect however, this was the most easiest part. It was way harder the first time because I was always trapped to the `localhost` side of things when it comes to websites and smaller components, and I have never implemented anything that interacts with the server anyday. 
+
+### 3. Debugging is part of building
+
+At various points, the blog broke. Images didn't load. Pages returned 500 errors (I did route them nicely later on). The database wouldn't migrate. I learned to interpret error logs of Flask, trace back through the stack, and fix things one step at a time.
+
+It's not glamorous. But it's how you get better.
+
+### 4. You don't need a complicated stack to ship something real
+
+This was the biggest takeaway. I built a fully functional blog — with admin dashboard, user authentication, tags, and a custom publishing workflow — using just Flask, SQLite, and a bit of JavaScript.
+
+No microservices. No Kubernetes. No complex state management. Just a simple, working application that people can actually use.
+
+### 5. Analytics taught me how people use what I build
+
+After I deployed the blog, I wanted to know if anyone was actually reading what I wrote. I chose PostHog because it's open-source, developer-friendly, and respects reader privacy — unlike some other analytics tools.
+
+Setting it up was straightforward, and mostly the work is done by an autonomous agent made by them. 
+
+Seeing that first real-time event from someone reading my [Rust/Zig post](https://sandeepkumarkuanar.pythonanywhere.com/writings/2) was genuinely exciting. It made the blog feel alive — not just a static page, but something people were actually engaging with.
+
+I also learned how to manage environment variables across development and production. That turned out to be a surprisingly useful skill: how to keep API keys and tokens out of your codebase while still making sure they're available when the app runs.
+
+If you're building something — even a small blog — adding analytics can turn a "dumped" project into a "living" one. It's not about tracking people; it's about understanding what works and what doesn't.
+
+---
+
+## Takeaway: Ship It
+
+You don't need to wait until you know everything. You don't need a perfect tech stack. You don't need to understand every concept before you start.
+
+Start with what you know. Build something small. Deploy it. Break it. Fix it. Learn from it.
+
+If you have the entire somewhere in a spec-document or such, try to break it down into weekly or even daily tasks or what I like to call → "Treats" such that you can have a treat daily and be happy that after a few days or weeks you will have something to show for. 
+
+That's how you get better. That's how you build something real.
+
+My blog is live. It's not perfect. But it's mine. And I built it from scratch.
+
+---
+
+## Postscript
+
+If you're interested, the full code is open‑source on [GitHub](https://github.com/SandeepKumarKuanar/personal-blog)
+
+And the live blog is [here](https://sandeepkumarkuanar.pythonanywhere.com/).
+
+Go ahead, take a look, star the repo, fork it or contribute to it. And if you've been thinking about building something — go build it. You'll learn more than you expect. I think you shouldn't ask for permissions anymore.f:T161e,
+# Navigating the Digital Panopticon
+
+When we founded Slashdot at IISER Kolkata, our primary goal was to close the gap between theoretical computer science and modern framework tooling. However, writing good code is only half the battle. As developers and citizens, understanding the socio-technical ecosystem where our applications operate is equally vital. 
+
+India is currently undergoing an unprecedented digital transformation. From instant UPI payments at the campus canteen to accessing essential government services online, digital infrastructure is deeply woven into our daily routines. But as our digital footprints expand, it is crucial to objectively examine how our personal data is handled, governed, and protected.
+
+---
+
+## 1. The Foundation: Digital Public Goods and Policy Wins
+
+To discuss digital privacy accurately, we must acknowledge the structural successes that have brought hundreds of millions of people into the formal digital economy.
+
+* **Digital Public Infrastructure (DPI):** Frameworks like UPI and the Account Aggregator ecosystem have revolutionized peer-to-peer transactions and data sharing. By utilizing open digital protocols, India has reduced its reliance on closed, foreign tech monopolies and empowered citizens with more seamless financial tools.
+* **Direct Benefit Transfers (DBT):** The digital identity stack has successfully minimized bureaucratic friction, allowing welfare subsidies to reach beneficiaries directly and efficiently.
+* **Legislative Milestones:** The landmark 2017 Supreme Court ruling in *K.S. Puttaswamy v. Union of India* cemented the Right to Privacy as a fundamental right. Following this, the *Digital Personal Data Protection (DPDP) Act* was introduced to establish baseline standards for how corporate entities process user data, complete with mandates for clear consent notices.
+
+---
+
+## 2. The Balancing Act: Complexities in Data Governance
+
+While the infrastructure scales beautifully, the balance between state administration, national security, and individual civil liberties remains a complex, ongoing conversation. International tech policy watchdogs and independent researchers often emphasize that rapid digitization must be accompanied by equally robust checks and balances.
+
+Rather than viewing these issues in black and white, it is helpful to look at the areas where policy researchers suggest room for improvement:
+
+* **Administrative Exemptions vs. Judicial Oversight:** Organizations like the [Internet Freedom Foundation (IFF)](https://internetfreedom.in/) have observed that the current data protection frameworks grant significant exemptions to state agencies for "public order" and "national security." Policy experts advocate for stronger, independent judicial oversight to ensure these exemptions maintain a healthy digital ecosystem without overreaching.
+* **Network Reliability and Access:** According to tracking by [Access Now's #KeepItOn Coalition](https://www.accessnow.org/keepiton/), there is a frequent administrative reliance on localized internet blackouts. While these are deployed primarily as law-and-order measures, watchdogs note that they severely disrupt digital commerce, education, and fundamental civil connectivity.
+* **Security Technologies and Surveillance:** Collaborative investigations by [Citizen Lab](https://citizenlab.ca/), [Amnesty International’s Security Lab](https://www.amnesty.org/en/tech/), and [Freedom House](https://freedomhouse.org/countries/freedom-net/scores) have pointed to the necessity of deeper regulatory scrutiny. They highlight concerns regarding the deployment of commercial surveillance software (like Pegasus) and the widespread use of facial recognition technology (FRT) without stringent statutory backing.
+
+---
+
+## 3. Practical Digital Hygiene: How to Keep Yourself Safe
+
+You do not need to be a cybersecurity researcher to protect your privacy. By adopting a few deliberate habits, you can drastically reduce your exposure to data brokers, identity theft, and unwarranted profiling.
+
+### Identity and Authentication
+* **Use a Masked Aadhaar:** Never share a full photocopy of your 12-digit Aadhaar card for routine verifications (like hotel check-ins). Download the **Masked Aadhaar** directly from the UIDAI portal, which obscures the first eight digits.
+* **Biometric Locking:** Your biometric data is sensitive. Use the official **mAadhaar app** or the UIDAI portal to keep your biometrics locked by default. Only unlock them temporarily when you are actively completing an authentication request.
+* **Upgrade Your 2FA:** SMS-based OTPs are vulnerable to SIM-swapping attacks. Shift your critical accounts (email, banking, GitHub) to an Authenticator App like **Aegis**, **2FAS**, or use a physical hardware key.
+
+### Device and Application Security
+* **Audit App Permissions:** Regularly review your smartphone settings and revoke microphone, camera, contact, and precise background location permissions from apps that don't strictly need them (e.g., a calculator or a food delivery app).
+* **Secure Your Communications:** Shift your sensitive personal conversations to messaging platforms that utilize verified end-to-end encryption by default, such as **Signal**. Utilize disappearing messages for temporary information.
+* **DNS-Level Protection:** Configure a privacy-preserving DNS service (such as NextDNS or Quad9) on your devices. This acts as a protective shield, blocking tracking domains, malicious telemetry, and intrusive ads before they even load on your network.
+
+> "True digital literacy means moving from being passive consumers of technology to active managers of our digital footprint."
+10:T537,
 # A Quantum Leap at IISER Kolkata
 
 The **IBM Qiskit Fall Fest 2025** at IISER Kolkata concluded with an incredible success, transitioning from technical workshops to deep industry insights. While the first three days focused on building the "Quantum Toolkit," our finale session bridged the gap between academic theory and real-world application.
@@ -30,20 +573,20 @@ The floor opened for a **Special Panel Discussion** featuring Dr. Majumdar along
 * **Questions & Answers:** The panel addressed community queries submitted via our [Google Form](https://slashdot-iiserk.github.io/qiskit_fallfest/).
 * **Contact the Team:** Reach out to us at [slashdot@iiserkol.ac.in](mailto:slashdot@iiserkol.ac.in).
 
-> "This is a must-attend session for anyone wondering how we deal with noise in today's quantum computers."0:{"P":null,"c":["","blog",""],"q":"","i":false,"f":[[["",{"children":["blog",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/066jf0nk75nic.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0qarkarfwo2u1.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/0_18fbuccwq0y.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0fg6sg-l7_t9p.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/0d3shmwh5_nmn.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__variable h-full antialiased","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","base",null,{"href":"/"}]}],["$","body",null,{"className":"min-h-full flex flex-col overflow-x-clip","children":[["$","$L2",null,{}],["$","$L3",null,{"attribute":"class","defaultTheme":"system","enableSystem":true,"children":[["$","$L4",null,{}],["$","div",null,{"id":"site-wrapper-loading","className":"flex-1 flex flex-col min-h-screen","children":[["$","$L5",null,{}],["$","main",null,{"className":"flex-1 flex flex-col","children":["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$L8",null,{}],["$","$L9",null,{}]]}]]}]]}]]}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":[["$","div",null,{"className":"min-h-screen pb-16","children":[["$","$La",null,{"className":"pt-44 pb-24 px-4 sm:px-6 lg:px-12","children":["$","div",null,{"className":"max-w-5xl mx-auto text-center relative z-10","children":[["$","h1",null,{"className":"text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 text-[var(--foreground)] font-heading","children":"Our Blog"}],["$","p",null,{"className":"text-xl text-[var(--foreground)] opacity-80 max-w-2xl mx-auto","children":"Updates, tutorials, and insights from Slashdot."}]]}]}],["$","div",null,{"className":"max-w-5xl mx-auto px-4 sm:px-6 lg:px-12 pt-12 pb-16","children":["$","$Lb",null,{"posts":[{"slug":"first-post","frontmatter":{"title":"The Future of Slashdot: 2026 and Beyond","date":"2026-04-09","excerpt":"A deep dive into how we are rebuilding our digital presence at IISER Kolkata.","author":"Slashdot Core","authorEmail":"mailto:slashdot@iiserkol.ac.in","tags":["Vision","NextJS","Web3"]},"content":"# Welcome to the New Slashdot\n\nThis is our very first post managed entirely via **Markdown**. \n\n### Why Markdown?\n* **Speed**: Just drop a file and push.\n* **Consistency**: Every post looks professional automatically.\n* **Developer Friendly**: Write in your favorite editor.\n\nWe are excited to use this space to share tutorials, project updates, and scientific computing insights.\n"},{"slug":"second-post","frontmatter":{"title":"Embracing the Dark Mode: Slashdot's UI Philosophy","date":"2026-04-06","excerpt":"Why we chose an unapologetically stark aesthetic for our new platform. It reduces eye strain and looks incredible.","author":"Design Team","authorEmail":"mailto:design@slashdot.com","tags":["UI/UX","Design","Tailwind"],"coverImage":"/logos/Logo_Black_BG.png"},"content":"# Aesthetic Philosophy\nOur goal is beautiful visual weight balancing with neon contrasting palettes.\n\nBy picking teal `#0291B2` we were able to bridge professionalism with modern hacker aesthetic successfully.\n"},{"slug":"third-post","frontmatter":{"title":"The Genesis of Slashdot","date":"2026-03-15","excerpt":"A retrospective look back at how IISER Kolkata's coding club started, and what the future holds for developers.","author":"Founders","authorEmail":"mailto:founders@slashdot.com","tags":["History","Community","Origins"],"coverImage":"/logos/Logo_White_BG.png"},"content":"# History of Slashdot\n\nBack when we formed the team, we realized students had very little hands-on, practical web development experience. We formed this club to close the gap between theoretical computer science and modern framework tooling!\n"},{"slug":"qiskit-fall-fest","frontmatter":{"title":"From Qubits to Careers: The Qiskit Fall Fest 2025 Finale","date":"2025-10-31","excerpt":"Recapping a high-octane week at IISER Kolkata, concluding with insights from IBM Quantum research and a cross-disciplinary panel.","author":"SlashDot Core","authorEmail":"mailto:slashdot@iiserkol.ac.in","tags":["Quantum Computing","Qiskit","IBM Quantum","Career","Error Mitigation"],"coverImage":"/images/qiskit-fall-fest.jpg","time":"17:00 - 19:30 IST","category":"Seminar","status":"Past"},"content":"$c"}]}]}]]}],["$Ld","$Le"],"$Lf"]}],{},null,false,null]},null,false,"$@10"]},null,false,null],"$L11",false]],"m":"$undefined","G":["$12",["$L13","$L14"]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"N9AgIzKDygdRByEGnG273"}
-15:I[97367,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]
-16:"$Sreact.suspense"
-19:I[97367,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"ViewportBoundary"]
-1b:I[97367,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"MetadataBoundary"]
-d:["$","script","script-0",{"src":"/_next/static/chunks/0qxev1rv97on6.js","async":true,"nonce":"$undefined"}]
-e:["$","script","script-1",{"src":"/_next/static/chunks/0h6ehqbr32_z5.js","async":true,"nonce":"$undefined"}]
-f:["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]
-18:[]
-10:"$W18"
-11:["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","div",null,{"hidden":true,"children":["$","$L1b",null,{"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1c"}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
-13:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/066jf0nk75nic.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-14:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0qarkarfwo2u1.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-1d:I[27201,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"IconMark"]
-17:null
-1c:[["$","title","0",{"children":"Slashdot Competition - Themed App"}],["$","meta","1",{"name":"description","content":"A responsive themed website for the Slashdot competition."}],["$","link","2",{"rel":"icon","href":"/icon.png?icon.0ijd1-5y4kgnc.png","sizes":"1667x1667","type":"image/png"}],["$","$L1d","3",{}]]
+> "This is a must-attend session for anyone wondering how we deal with noise in today's quantum computers."0:{"P":null,"c":["","blog",""],"q":"","i":false,"f":[[["",{"children":["blog",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/066jf0nk75nic.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/101_gn5w7b6ue.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/0_18fbuccwq0y.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0fg6sg-l7_t9p.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/0d3shmwh5_nmn.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__variable h-full antialiased","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","base",null,{"href":"/"}]}],["$","body",null,{"className":"min-h-full flex flex-col overflow-x-clip","children":[["$","$L2",null,{}],["$","$L3",null,{"attribute":"class","defaultTheme":"system","enableSystem":true,"children":[["$","$L4",null,{}],["$","div",null,{"id":"site-wrapper-loading","className":"flex-1 flex flex-col min-h-screen","children":[["$","$L5",null,{}],["$","main",null,{"className":"flex-1 flex flex-col","children":["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$L8",null,{}],["$","$L9",null,{}]]}]]}]]}]]}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":[["$","div",null,{"className":"min-h-screen pb-16","children":[["$","$La",null,{"className":"pt-44 pb-24 px-4 sm:px-6 lg:px-12","children":["$","div",null,{"className":"max-w-5xl mx-auto text-center relative z-10","children":[["$","h1",null,{"className":"text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 text-[var(--foreground)] font-heading","children":"Our Blog"}],["$","p",null,{"className":"text-xl text-[var(--foreground)] opacity-80 max-w-2xl mx-auto","children":"Updates, tutorials, and insights from Slashdot."}]]}]}],["$","div",null,{"className":"max-w-5xl mx-auto px-4 sm:px-6 lg:px-12 pt-12 pb-16","children":["$","$Lb",null,{"posts":[{"slug":"godot_reinforcement_learning","frontmatter":{"title":"Reinforcement Learning in Godot","date":"2026-08-26","excerpt":"An attempt to port RL, in Godot via MLPack (a fast C++ ML library).","author":"Bikash Jyoti Saharia","authorEmail":"mailto:halfdisposal@gmail.com","tags":["Reinforcement Learning","Game Dev","Godot"]},"content":"$c"},{"slug":"rust_borrow_checker","frontmatter":{"title":"Deepfrying My Brain: What Rust's Borrow Checker Taught Me","date":"2026-08-25","excerpt":"From JavaScript's forgiving GC to Rust's strict compiler, a journey into systems thinking.","author":"Sandeep Kumar Kuanar","authorEmail":"mailto:skk23ms213@iiserkol.ac.in","tags":["Rust","Systems Programming","Memory Management"],"coverImage":"/images/blog/rust_checker.png"},"content":"$d"},{"slug":"from_idea_to_live","frontmatter":{"title":"From Idea to Live","date":"2026-08-25","excerpt":"Building a Personal Blog from Scratch with Flask and Vanilla CSS.","author":"Sandeep Kumar Kuanar","authorEmail":"mailto:skk23ms213@iiserkol.ac.in","tags":["Python"," Flask"," Web Development"," Engineering Philosophy"," Developer Experience"],"coverImage":"/images/blog/sandeep_blog.png"},"content":"$e"},{"slug":"digital_privacy","frontmatter":{"title":"Tech Privacy in India: A Student's Guide","date":"2026-08-19","excerpt":"A comprehensive look at India's digital public infrastructure, the evolving data policy landscape, and practical steps to secure your personal digital footprint.","author":"Anuprovo Debanth","authorEmail":"mailto:ad23ms110@iiserkol.ac.in","tags":["Privacy","India","CyberSecurity","Policy","DigitalRights"],"coverImage":"/images/blog/digital-privacy.jpg"},"content":"$f"},{"slug":"qiskit-fall-fest","frontmatter":{"title":"From Qubits to Careers: The Qiskit Fall Fest 2025 Finale","date":"2025-10-31","excerpt":"Recapping a high-octane week at IISER Kolkata, concluding with insights from IBM Quantum research and a cross-disciplinary panel.","author":"SlashDot Core","authorEmail":"mailto:slashdot@iiserkol.ac.in","tags":["Quantum Computing","Qiskit","IBM Quantum","Career","Error Mitigation"],"coverImage":"/images/qiskit-fall-fest-25.jpg","time":"17:00 - 19:30 IST","category":"Seminar","status":"Past"},"content":"$10"}]}]}]]}],["$L11","$L12"],"$L13"]}],{},null,false,null]},null,false,"$@14"]},null,false,null],"$L15",false]],"m":"$undefined","G":["$16",["$L17","$L18"]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"Hco92FU61ipDR277vwoUM"}
+19:I[97367,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]
+1a:"$Sreact.suspense"
+1d:I[97367,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"ViewportBoundary"]
+1f:I[97367,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"MetadataBoundary"]
+11:["$","script","script-0",{"src":"/_next/static/chunks/0qxev1rv97on6.js","async":true,"nonce":"$undefined"}]
+12:["$","script","script-1",{"src":"/_next/static/chunks/0h6ehqbr32_z5.js","async":true,"nonce":"$undefined"}]
+13:["$","$L19",null,{"children":["$","$1a",null,{"name":"Next.MetadataOutlet","children":"$@1b"}]}]
+1c:[]
+14:"$W1c"
+15:["$","$1","h",{"children":[null,["$","$L1d",null,{"children":"$L1e"}],["$","div",null,{"hidden":true,"children":["$","$L1f",null,{"children":["$","$1a",null,{"name":"Next.Metadata","children":"$L20"}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+17:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/066jf0nk75nic.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+18:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/101_gn5w7b6ue.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+1e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+21:I[27201,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"IconMark"]
+1b:null
+20:[["$","title","0",{"children":"Slashdot Competition - Themed App"}],["$","meta","1",{"name":"description","content":"A responsive themed website for the Slashdot competition."}],["$","link","2",{"rel":"icon","href":"/icon.png?icon.0ijd1-5y4kgnc.png","sizes":"1667x1667","type":"image/png"}],["$","$L21","3",{}]]

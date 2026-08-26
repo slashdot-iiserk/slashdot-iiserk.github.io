@@ -1,0 +1,213 @@
+1:"$Sreact.fragment"
+2:I[48126,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/09fi1mga~adfg.js"],"default"]
+3:I[22016,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/09fi1mga~adfg.js"],""]
+4:I[67022,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/09fi1mga~adfg.js"],"AuthorPill"]
+5:I[57450,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/09fi1mga~adfg.js"],"TagPill"]
+22:I[97367,["/_next/static/chunks/0_18fbuccwq0y.js","/_next/static/chunks/0fg6sg-l7_t9p.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]
+23:"$Sreact.suspense"
+:HL["/images/blog/godot_without_trained.gif","image"]
+:HL["/images/blog/godot_trained.gif","image"]
+0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"min-h-screen pt-32 pb-16 px-4 sm:px-6 lg:px-8","children":[["$","$L2",null,{}],["$","article",null,{"className":"max-w-3xl mx-auto","children":[["$","$L3",null,{"href":"/blog","className":"inline-flex items-center text-[#0291B2] hover:text-[#0291B2]/80 font-semibold mb-8 transition-colors group","children":[["$","svg",null,{"xmlns":"http://www.w3.org/2000/svg","className":"h-5 w-5 mr-2 transform group-hover:-translate-x-1 transition-transform","fill":"none","viewBox":"0 0 24 24","stroke":"currentColor","children":["$","path",null,{"strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":2,"d":"M10 19l-7-7m0 0l7-7m-7 7h18"}]}],"Back to Blog"]}],["$","header",null,{"className":"mb-12","children":[["$","h1",null,{"className":"text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 text-[var(--foreground)] leading-tight","children":"Reinforcement Learning in Godot"}],["$","div",null,{"className":"flex items-center justify-between w-full border-b border-black/5 dark:border-white/10 pb-4 mb-8 text-[15px] font-bold tracking-tight","children":[["$","div",null,{"className":"z-20 relative","children":["$","$L4",null,{"author":"Bikash Jyoti Saharia"}]}],["$","time",null,{"dateTime":"2026-08-26","className":"text-black/40 dark:text-white/40 uppercase tracking-widest text-[12px]","children":"August 26th, 2026"}]]}],["$","div",null,{"className":"flex flex-wrap gap-3 mt-6","children":[["$","$L5","Reinforcement Learning",{"tag":"Reinforcement Learning"}],["$","$L5","Game Dev",{"tag":"Game Dev"}],["$","$L5","Godot",{"tag":"Godot"}]]}]]}],"$undefined",["$","div",null,{"className":"mdx-content text-lg leading-relaxed text-[var(--foreground)] opacity-90 space-y-6  [&>h1]:text-3xl [&>h1]:font-bold [&>h1]:mb-6 [&>h1]:mt-10 [&>h1]:text-[#0291B2] [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:mb-4 [&>h2]:mt-8 [&>h3]:text-xl  [&>h3]:font-bold [&>h3]:mb-4 [&>h3]:mt-6 [&>p]:mb-6      [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>li]:mb-2     [&>a]:text-[#0291B2] [&>a]:underline [&>a]:font-medium [&>blockquote]:border-l-4 [&>blockquote]:border-[#0291B2] [&>blockquote]:pl-4 [&>blockquote]:italic","children":[["$","h2",null,{"children":"Introduction"}],"\n",["$","p",null,{"children":"Reinforcement learning (RL) is powerful, but integrating it into game engines isn't straightforward. Most game object AI, examples including path-finders, etc; are simple algorithm based and does not allow much flexibility. This addon as an attempt to integrate reinforcement learning in gamedev with the hopes to fascilitate a rather natural NPC Behaviour."}],"\n",["$","p",null,{"children":["This addon ",["$","a",null,{"href":"https://github.com/halfdisposal/GDPPO.git","children":"GDPPO"}]," is based on ",["$","a",null,{"href":"https://www.mlpack.org/","children":"MLPack"}]," (a fast C++ ML library) and uses it as a backend for training and inference of the models."]}],"\n",["$","h2",null,{"children":"Architecture Overview"}],"\n",["$","h3",null,{"children":"High-Level Design"}],"\n",["$","pre",null,{"children":["$","code",null,{"children":"|---------------------------------|\n|       GDScript Layer            |\n|  (PPO, PPOEnvironment refs)     |\n|---------------------------------|\n               |\n    [GDExtension Bindings]\n               |\n|--------------v------------------|\n|      C++ Plugin Layer           |\n|  (MLPack wrapper, PPO impl.)    |\n|---------------------------------|\n"}]}],"\n",["$","p",null,{"children":["$","strong",null,{"children":"Key components:"}]}],"\n",["$","p",null,{"children":["| Component | Responsibility |\n|-----------|-----------------|\n| ",["$","code",null,{"children":"PPOEnvironment"}]," | GDScript base class; child implements overloads ",["$","code",null,{"children":"_step()"}],", ",["$","code",null,{"children":"_reset()"}],", ",["$","code",null,{"children":"_state()"}],", ","$L6",", ","$L7"," |\n| ","$L8"," | Godot RefObject wrapping MLPack's PPO algorithm |\n| ","$L9"," | C++ layer exposing model architecture, training, inference |"]}],"\n","$La","\n","$Lb","\n","$Lc","\n","$Ld","\n","$Le","\n","$Lf","\n","$L10","\n","$L11","\n","$L12","\n","$L13","\n","$L14","\n","$L15","\n","$L16","\n","$L17","\n","$L18","\n","$L19","\n","$L1a","\n","$L1b","\n","$L1c","\n","$L1d"]}]]}]]}],["$L1e"],"$L1f"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"Hco92FU61ipDR277vwoUM"}
+6:["$","code",null,{"children":"_get_state_dims()"}]
+7:["$","code",null,{"children":"_get_action_dims()"}]
+8:["$","code",null,{"children":"PPO"}]
+9:["$","code",null,{"children":"MLPack bindings"}]
+a:["$","h3",null,{"children":"Supported Architecture"}]
+b:["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"Layers"}],": Linear (fully connected)"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"Activations"}],": ReLU, Sigmoid, tanh, Leaky ReLU, softmax, logsoftmax"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"Algorithm"}],": PPO (Proximal Policy Optimization)"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"Inference"}],": Single-step policy evaluation, batch inference"]}],"\n"]}]
+c:["$","hr",null,{}]
+d:["$","h2",null,{"children":"Building Your First Agent"}]
+e:["$","h3",null,{"children":"Step 1: Define the Environment"}]
+f:["$","p",null,{"children":["Extend ",["$","code",null,{"children":"PPOEnvironment"}]," and implement the required methods:"]}]
+20:Tb55,extends PPOEnvironment # Make Sure to extend this RefCounted Object
+class_name CartPoleEnv
+
+# Define the Environment Parameters
+const GRAVITY := 9.8
+const MASS_CART := 1.0
+const MASS_POLE := 0.1
+const TOTAL_MASS := MASS_CART + MASS_POLE
+const POLE_HALF_LENGTH := 0.5
+const POLE_MASS_LENGTH := MASS_POLE * POLE_HALF_LENGTH
+const FORCE_MAG := 10.0
+const TAU := 0.02
+
+const THETA_THRESHOLD := deg_to_rad(12.0)
+const X_THRESHOLD := 2.4
+const MAX_STEPS := 500
+
+var x := 0.0
+var x_dot := 0.0
+var theta := 0.0
+var theta_dot := 0.0
+var steps := 0
+
+var KE: float = 0.0
+var PE: float = 0.0
+
+# Public Available API to reset the environment state after each episode
+func _reset() -> PackedFloat32Array:
+	x = randf_range(-0.5, 0.5)
+	x_dot = randf_range(-0.2, 0.2)
+	theta = randf_range(-0.2, 0.2)
+	theta_dot = randf_range(-0.2, 0.2)
+	steps = 0
+	KE = 0.5 * (MASS_CART + MASS_POLE) * pow(x_dot, 2) + 0.5 * pow(theta_dot, 2)
+	PE = GRAVITY * MASS_POLE * POLE_HALF_LENGTH * 2 * cos(theta)
+	return _state()
+
+
+func reset_to(p_x: float, p_x_dot: float, p_theta: float, p_theta_dot: float) -> PackedFloat32Array:
+	x = p_x
+	x_dot = p_x_dot
+	theta = p_theta
+	theta_dot = p_theta_dot
+	steps = 0
+	return _state()
+
+# Public Available API for an action step in the environment
+# Musr Return a Dictionary with atleast fields "state", "reward" and "done" for the internal backend to access the current state
+func _step(action: int) -> Dictionary:
+	var force := FORCE_MAG if action == 1 else -FORCE_MAG
+	var cos_theta := cos(theta)
+	var sin_theta := sin(theta)
+	var temp := (force + POLE_MASS_LENGTH * theta_dot * theta_dot * sin_theta) / TOTAL_MASS
+	var theta_acc := (GRAVITY * sin_theta - cos_theta * temp) / \
+		(POLE_HALF_LENGTH * (4.0 / 3.0 - MASS_POLE * cos_theta * cos_theta / TOTAL_MASS))
+	var x_acc := temp - POLE_MASS_LENGTH * theta_acc * cos_theta / TOTAL_MASS
+
+	x += TAU * x_dot
+	x_dot += TAU * x_acc
+	theta += TAU * theta_dot
+	theta_dot += TAU * theta_acc
+	steps += 1
+
+	var done := absf(x) > X_THRESHOLD or absf(theta) > THETA_THRESHOLD or steps >= MAX_STEPS
+	var KE_1 = 0.5 * (MASS_CART + MASS_POLE) * pow(x_dot, 2) + 0.5 * pow(theta_dot, 2)
+	var PE_1 = GRAVITY * MASS_POLE * POLE_HALF_LENGTH * 2 * cos(theta)
+
+	var diff: float = absf((KE + PE) - (KE_1 + PE_1))/(KE + PE + 1e-8)
+	var reward := 1.0 - diff if not done or steps >= MAX_STEPS else 0.0
+
+	return {"state": _state(), "reward": reward, "done": done}
+
+# Public Available API for setting the state dims for internal calculations
+# Important!! in order to have the environment backend know the state size
+func _get_state_dims() -> int: return 4
+
+# Public Available API for setting the action dims for internal calculations
+# Important !! in order to have the environment backend to take proper step based on model predictions
+func _get_action_dims() -> int: return 2
+
+func _state() -> PackedFloat32Array:
+	return PackedFloat32Array([x, x_dot, theta, theta_dot])
+
+10:["$","pre",null,{"children":["$","code",null,{"className":"language-gdscript","children":"$20"}]}]
+11:["$","h3",null,{"children":"Step 2: Create and Train the Agent"}]
+21:Tc79,extends Node2D
+
+const PIXELS_PER_METER := 100.0
+
+# Initialize the Environment and Model
+@onready var env := CartPoleEnv.new()
+@onready var ppo := PPO.new()
+
+# Access GUI Elements
+@onready var cart: Node2D = $Cart
+@onready var pole: Node2D = $Pole
+
+# Define the training parameters
+@export var total_timesteps: int = 200000
+@export var rollout_steps: int = 2048
+@export var epochs_per_update: int = 10
+@export var minibatch_size: int = 64
+@export var clip_eps: float = 0.2
+@export var gamma: float = 0.99
+@export var gae_lambda: float = 0.95
+@export var actor_lr: float = 0.0003
+@export var critic_lr: float = 0.001
+@export var print_loss: bool = true
+@export var print_every: int = 1
+
+var running := false
+var current_position: Vector2
+
+# Override the ready function to build the model
+func _ready() -> void:
+	current_position = cart.global_position
+
+	if cart is RigidBody2D: cart.freeze = true
+	if pole is RigidBody2D: pole.freeze = true
+
+	# Layers are Defined via Array of Dictionary
+	# with fields
+	# "layer_id" [LINEAR_LAYER, ACTIVATION_LAYER]
+	# "out_dims" output dims of the layer
+	# "activation" [RELU, SIGMOID, SOFTMAX, LEAKYRELU, TANH, LOGSOFTMAX]
+	var actor_layers: Array = [
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 32},
+		{"layer_id": FFN.ACTIVATION_LAYER, "activation": FFN.TANH},
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 64},
+		{"layer_id": FFN.ACTIVATION_LAYER, "activation": FFN.TANH},
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 2},
+		{"layer_id": FFN.ACTIVATION_LAYER, "activation": FFN.SOFTMAX},
+	]
+	var critic_layers: Array = [
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 32},
+		{"layer_id": FFN.ACTIVATION_LAYER, "activation": FFN.TANH},
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 64},
+		{"layer_id": FFN.ACTIVATION_LAYER, "activation": FFN.TANH},
+		{"layer_id": FFN.LINEAR_LAYER, "out_dims": 1},
+	]
+
+	# Build the model via the public API
+	# takes the actor_layers and critic_layers
+	# Note: the actor must output at softmax activation or log softmax activation as the action space must be a probability distribution while the critic must return a regression type output
+	print("Building PPO actor/critic...")
+	ppo.build(actor_layers, critic_layers)
+
+	# Set the environment via set_environment
+	ppo.set_environment(env)
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("train"):
+		train()
+	if event.is_action_pressed("predict"):
+		env.reset_to(0.0, 0.0, randf_range(-0.1, 0.1), 0.0)
+		running = true
+	if event.is_action_pressed("ui_accept"):
+		running = !running
+
+func train() -> void:
+	print("Training...")
+	# Train API for training via the set parameters
+	ppo.train(total_timesteps, rollout_steps, epochs_per_update, minibatch_size, clip_eps, gamma, gae_lambda, actor_lr, critic_lr, print_loss, print_every)
+	print("Training finished")
+
+# Run Prediction Model Once Trained
+func _process(_delta: float) -> void:
+	if not running:
+		return
+
+	var state := env._state()
+	var action: int = ppo.get_action(state)
+	var result: Dictionary = env._step(action)
+
+	var s: PackedFloat32Array = result["state"]
+	cart.global_position.x = current_position.x + s[0] * PIXELS_PER_METER
+	pole.global_position.x = cart.global_position.x
+	pole.rotation = s[2]
+12:["$","pre",null,{"children":["$","code",null,{"className":"language-gdscript","children":"$21"}]}]
+13:["$","hr",null,{}]
+14:["$","h2",null,{"children":"Implementation Highlights"}]
+15:["$","h3",null,{"children":"Without Training"}]
+16:["$","p",null,{"children":["$","img",null,{"src":"/images/blog/godot_without_trained.gif","alt":"Without Training","className":"rounded-xl shadow-lg border border-black/5 dark:border-white/10 my-8 mx-auto"}]}]
+17:["$","h3",null,{"children":"After Training for 200000 timesteps, each episode being 2048 time steps long"}]
+18:["$","p",null,{"children":["$","img",null,{"src":"/images/blog/godot_trained.gif","alt":"After Training","className":"rounded-xl shadow-lg border border-black/5 dark:border-white/10 my-8 mx-auto"}]}]
+19:["$","h3",null,{"children":"Key Design Decisions"}]
+1a:["$","ol",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"RefObject-based"}],": PPO and PPOEnvironment inherit from RefObject for Godot's lifecycle management"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"PackedFloat32Array"}],": Used for state/action tensors (efficient C++ interop)"]}],"\n"]}]
+1b:["$","hr",null,{}]
+1c:["$","h2",null,{"children":"Conclusion"}]
+1d:["$","h2",null,{"children":["Embedding RL directly into Godot opens new possibilities for adaptive game AI. This plugin is at its early-stage and is still under development. The repository is available as ",["$","a",null,{"href":"https://github.com/halfdisposal/GDPPO.git","children":"GDPPO"}],". Stay tuned for further updates. ",["$","em",null,{"children":"Currently no example projects are provided. Will add one once I resolve the security issue."}]]}]
+1e:["$","script","script-0",{"src":"/_next/static/chunks/09fi1mga~adfg.js","async":true}]
+1f:["$","$L22",null,{"children":["$","$23",null,{"name":"Next.MetadataOutlet","children":"$@24"}]}]
+24:null
