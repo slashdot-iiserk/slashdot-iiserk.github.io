@@ -5,7 +5,7 @@ excerpt: "Recapping a high-octane week at IISER Kolkata, concluding with insight
 author: "SlashDot Core"
 authorEmail: "mailto:slashdot@iiserkol.ac.in"
 tags: ["Quantum Computing", "Qiskit", "IBM Quantum", "Career", "Error Mitigation"]
-coverImage: "/images/qiskit-fall-fest.jpg"
+coverImage: "/images/qiskit-fall-fest-25.jpg"
 time: "17:00 - 19:30 IST"
 category: "Seminar"
 status: "Past"
