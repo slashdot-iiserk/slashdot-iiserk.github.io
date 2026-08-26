@@ -31,20 +31,31 @@ export function ThemeToggle() {
     const measure = document.createElement("div");
     measure.style.height = "100lvh";
     measure.style.position = "fixed";
+    measure.style.top = "0";
+    measure.style.left = "0";
+    measure.style.width = "0";
     measure.style.visibility = "hidden";
+    measure.style.pointerEvents = "none";
     document.body.appendChild(measure);
 
     const lvh = measure.getBoundingClientRect().height;
     const viewH = window.visualViewport?.height || window.innerHeight;
-    const barHeight = lvh - viewH;
+    const barHeight = Math.max(0, lvh - viewH);
 
     // Clean up measurement element
     document.body.removeChild(measure);
 
-    // 2. Calculate coordinates from the exact center of the theme toggle button / icon
-    const buttonRect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-    const x = buttonRect.left + buttonRect.width / 2;
-    const y = buttonRect.top + buttonRect.height / 2 + barHeight;
+    // 2. Calculate coordinates from the exact center of the visible Sun/Moon icon
+    const button = e.currentTarget as HTMLElement;
+    const svgs = Array.from(button.querySelectorAll<SVGElement>("svg"));
+    const activeSvg = svgs.find((svg) => {
+      const style = window.getComputedStyle(svg);
+      return style.display !== "none" && style.visibility !== "hidden";
+    }) || button;
+
+    const iconRect = activeSvg.getBoundingClientRect();
+    const x = iconRect.left + iconRect.width / 2;
+    const y = iconRect.top + iconRect.height / 2 + barHeight;
 
     const width = document.documentElement.clientWidth;
     // Calculate maximal distance from (x, y) to the screen corners
@@ -78,7 +89,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="p-2 rounded-md hover:bg-black/10 dark:hover:bg-white/10 transition-colors relative z-50"
+      className="p-2 rounded-md hover:bg-black/10 dark:hover:bg-white/10 transition-colors relative z-50 flex items-center justify-center"
       aria-label="Toggle theme"
     >
       <Moon className="h-5 w-5 dark:hidden" />
