@@ -10,7 +10,7 @@ schedule:
   - date: "2026-10-11"
     time: "14:00 - 17:30 IST"
 category: "Workshop"
-#coverImage: "/images/poster/qiskit-fall-fest-2026.png"
+{/* coverImage: "/images/poster/qiskit-fall-fest-2026.png" */}
 status: "Upcoming"
 resources:
   github: "https://github.com/slashdot-iiserk/qiskit_fallfest"
@@ -41,9 +41,9 @@ The second edition of the IBM Qiskit Fall Fest at IISER Kolkata brought together
 
 Participants who completed and submitted all three Jupyter notebook exercises via the official Google Form earned an official IBM Qiskit certification.
 
-<!-- ![Main Fest Event Snapshot](/images/qiskit-fall-fest-25.jpg)
+{/* ![Main Fest Event Snapshot](/images/qiskit-fall-fest-25.jpg)
 
 **Quick Links:**
 * **Official Website:** [slashdot-iiserk.github.io/qiskit_fallfest/](https://slashdot-iiserk.github.io/qiskit_fallfest/)
 * **Registration & Info:** [About the Event](https://slashdot-iiserk.github.io/qiskit_fallfest/#about)
-* **Installation Guide:** [Prepare your Toolkit](https://slashdot-iiserk.github.io/qiskit_fallfest/#installation) -->
+* **Installation Guide:** [Prepare your Toolkit](https://slashdot-iiserk.github.io/qiskit_fallfest/#installation) */}
