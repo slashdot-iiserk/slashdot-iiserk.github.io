@@ -1,6 +1,6 @@
 1:"$Sreact.fragment"
-2:I[62299,["/_next/static/chunks/0445_yp.ys.mm.js","/_next/static/chunks/0ct9gttll8557.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0648y0w9wjown.js"],"default"]
-3:I[97367,["/_next/static/chunks/0445_yp.ys.mm.js","/_next/static/chunks/0ct9gttll8557.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]
+2:I[62299,["/_next/static/chunks/0445_yp.ys.mm.js","/_next/static/chunks/0vk2e-ksf5sxx.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0648y0w9wjown.js"],"default"]
+3:I[97367,["/_next/static/chunks/0445_yp.ys.mm.js","/_next/static/chunks/0vk2e-ksf5sxx.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]
 4:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"slug":"hero-engine-1","meta":{"title":"Hero Engine V1","description":"The flagship homepage background engine. Optimized for cinematic scale and sub-pixel clarity across all viewport widths.","type":"art"}}],[["$","script","script-0",{"src":"/_next/static/chunks/0648y0w9wjown.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"mO_QGFpL8xRT3UJP4MFhc"}
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"slug":"hero-engine-1","meta":{"title":"Hero Engine V1","description":"The flagship homepage background engine. Optimized for cinematic scale and sub-pixel clarity across all viewport widths.","type":"art"}}],[["$","script","script-0",{"src":"/_next/static/chunks/0648y0w9wjown.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"W9kHZZ-dYNtssBrgYPtFK"}
 5:null
