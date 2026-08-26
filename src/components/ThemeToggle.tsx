@@ -41,15 +41,16 @@ export function ThemeToggle() {
     // Clean up measurement element
     document.body.removeChild(measure);
 
-    // 2. Calculate coordinates
-    // We add barHeight to e.clientY to shift the circle down 
-    // from the browser UI into the snapshot area.
-    const x = e.clientX;
-    const y = e.clientY + barHeight;
+    // 2. Calculate coordinates from the exact center of the theme toggle button / icon
+    const buttonRect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    const x = buttonRect.left + buttonRect.width / 2;
+    const y = buttonRect.top + buttonRect.height / 2 + barHeight;
 
     const width = document.documentElement.clientWidth;
-    // We use lvh here for the radius to ensure it covers the full snapshot
-    const endRadius = Math.hypot(width, lvh);
+    // Calculate maximal distance from (x, y) to the screen corners
+    const maxX = Math.max(x, width - x);
+    const maxY = Math.max(y, lvh - y);
+    const endRadius = Math.hypot(maxX, maxY);
 
     const transition = document.startViewTransition(async () => {
       flushSync(() => {

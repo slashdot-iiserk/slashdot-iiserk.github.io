@@ -1,20 +1,64 @@
 [
   {
-    "id": "blog-first-post",
-    "title": "The Future of Slashdot: 2026 and Beyond",
+    "id": "blog-digital_privacy",
+    "title": "Tech Privacy in India: A Student's Guide",
     "type": "blog",
-    "slug": "first-post",
+    "slug": "digital_privacy",
     "tags": [
-      "Vision",
-      "NextJS",
-      "Web3"
+      "Privacy",
+      "India",
+      "CyberSecurity",
+      "Policy",
+      "DigitalRights"
     ],
-    "description": "A deep dive into how we are rebuilding our digital presence at IISER Kolkata.",
+    "description": "A comprehensive look at India's digital public infrastructure, the evolving data policy landscape, and practical steps to secure your personal digital footprint.",
     "category": "",
-    "date": "2026-04-09",
+    "date": "2026-08-19",
+    "image": "/images/blog/digital-privacy.jpg",
+    "url": "",
+    "author": "Anuprovo Debanth",
+    "projectType": "",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "blog-from_idea_to_live",
+    "title": "From Idea to Live",
+    "type": "blog",
+    "slug": "from_idea_to_live",
+    "tags": [
+      "Python",
+      " Flask",
+      " Web Development",
+      " Engineering Philosophy",
+      " Developer Experience"
+    ],
+    "description": "Building a Personal Blog from Scratch with Flask and Vanilla CSS.",
+    "category": "",
+    "date": "2026-08-25",
+    "image": "/images/blog/sandeep_blog.png",
+    "url": "",
+    "author": "Sandeep Kumar Kuanar",
+    "projectType": "",
+    "time": "",
+    "schedule": []
+  },
+  {
+    "id": "blog-godot_reinforcement_learning",
+    "title": "Reinforcement Learning in Godot",
+    "type": "blog",
+    "slug": "godot_reinforcement_learning",
+    "tags": [
+      "Reinforcement Learning",
+      "Game Dev",
+      "Godot"
+    ],
+    "description": "An attempt to port RL, in Godot via MLPack (a fast C++ ML library).",
+    "category": "",
+    "date": "2026-08-26",
     "image": "",
     "url": "",
-    "author": "Slashdot Core",
+    "author": "Bikash Jyoti Saharia",
     "projectType": "",
     "time": "",
     "schedule": []
@@ -35,7 +79,7 @@
     "description": "Recapping a high-octane week at IISER Kolkata, concluding with insights from IBM Quantum research and a cross-disciplinary panel.",
     "category": "Seminar",
     "date": "2025-10-31",
-    "image": "/images/qiskit-fall-fest.jpg",
+    "image": "/images/qiskit-fall-fest-25.jpg",
     "url": "",
     "author": "SlashDot Core",
     "projectType": "Seminar",
@@ -43,41 +87,21 @@
     "schedule": []
   },
   {
-    "id": "blog-second-post",
-    "title": "Embracing the Dark Mode: Slashdot's UI Philosophy",
+    "id": "blog-rust_borrow_checker",
+    "title": "Deepfrying My Brain: What Rust's Borrow Checker Taught Me",
     "type": "blog",
-    "slug": "second-post",
+    "slug": "rust_borrow_checker",
     "tags": [
-      "UI/UX",
-      "Design",
-      "Tailwind"
+      "Rust",
+      "Systems Programming",
+      "Memory Management"
     ],
-    "description": "Why we chose an unapologetically stark aesthetic for our new platform. It reduces eye strain and looks incredible.",
+    "description": "From JavaScript's forgiving GC to Rust's strict compiler, a journey into systems thinking.",
     "category": "",
-    "date": "2026-04-06",
-    "image": "/logos/Logo_Black_BG.png",
+    "date": "2026-08-25",
+    "image": "/images/blog/rust_checker.png",
     "url": "",
-    "author": "Design Team",
-    "projectType": "",
-    "time": "",
-    "schedule": []
-  },
-  {
-    "id": "blog-third-post",
-    "title": "The Genesis of Slashdot",
-    "type": "blog",
-    "slug": "third-post",
-    "tags": [
-      "History",
-      "Community",
-      "Origins"
-    ],
-    "description": "A retrospective look back at how IISER Kolkata's coding club started, and what the future holds for developers.",
-    "category": "",
-    "date": "2026-03-15",
-    "image": "/logos/Logo_White_BG.png",
-    "url": "",
-    "author": "Founders",
+    "author": "Sandeep Kumar Kuanar",
     "projectType": "",
     "time": "",
     "schedule": []
