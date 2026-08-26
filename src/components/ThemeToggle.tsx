@@ -26,26 +26,7 @@ export function ThemeToggle() {
       return;
     }
 
-    // --- MOBILE CORRECTION LOGIC ---
-    // 1. Create a temporary element to measure 100lvh (the snapshot height)
-    const measure = document.createElement("div");
-    measure.style.height = "100lvh";
-    measure.style.position = "fixed";
-    measure.style.top = "0";
-    measure.style.left = "0";
-    measure.style.width = "0";
-    measure.style.visibility = "hidden";
-    measure.style.pointerEvents = "none";
-    document.body.appendChild(measure);
-
-    const lvh = measure.getBoundingClientRect().height;
-    const viewH = window.visualViewport?.height || window.innerHeight;
-    const barHeight = Math.max(0, lvh - viewH);
-
-    // Clean up measurement element
-    document.body.removeChild(measure);
-
-    // 2. Calculate coordinates from the exact center of the visible Sun/Moon icon
+    // Calculate coordinates from the exact center of the visible Sun/Moon icon
     const button = e.currentTarget as HTMLElement;
     const svgs = Array.from(button.querySelectorAll<SVGElement>("svg"));
     const activeSvg = svgs.find((svg) => {
@@ -55,13 +36,12 @@ export function ThemeToggle() {
 
     const iconRect = activeSvg.getBoundingClientRect();
     const x = iconRect.left + iconRect.width / 2;
-    const y = iconRect.top + iconRect.height / 2 + barHeight;
+    const y = iconRect.top + iconRect.height / 2;
 
-    const width = document.documentElement.clientWidth;
-    // Calculate maximal distance from (x, y) to the screen corners
-    const maxX = Math.max(x, width - x);
-    const maxY = Math.max(y, lvh - y);
-    const endRadius = Math.hypot(maxX, maxY);
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
 
     const transition = document.startViewTransition(async () => {
       flushSync(() => {

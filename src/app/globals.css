@@ -111,15 +111,6 @@ body::-webkit-scrollbar {
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
-
-  /* CRITICAL FOR MOBILE OFFSET & PIXEL ALIGNMENT: */
-  /* Ensure the layers fill the absolute screen height/width */
-  height: 100%;
-  width: 100%;
-  /* Prevent any browser-level shifting */
-  inset: 0;
-  object-fit: none;
-  object-position: 0 0;
 }
 
 /* Ensure the group container doesn't have its own transform/offset */
