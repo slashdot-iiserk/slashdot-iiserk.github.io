@@ -21,7 +21,7 @@ I had a few reasons for what I did that follows:
 3. I want to handcraft majority of it's portion myself 
 4. And I wanted to learn — not by following a tutorial, but by building something real and shipping it and making it visible to the public on a live link.
 
-This is the story of how I built a fully functional blog using Flask, SQLite, and vanilla CSS. No React, no Tailwind, no frameworks. Just Python, a database, and some (1000+ lines <3) handwritten CSS.
+This is the story of how I built a fully functional blog using Flask, SQLite, and vanilla CSS. No React, no Tailwind, no frameworks. Just Python, a database, and some (1000+ lines `<3`) handwritten CSS.
 
 It wasn't always pretty. But it taught me more than any course ever could.
 
@@ -57,7 +57,7 @@ It was slower. It was harder. That's the point. Sometimes it's not always about 
 
 The hardest part wasn't authentication or database design (this 2 were easy due to plugins from established Flask Community, else this should have been the real pain). It was the **publishing workflow**. I want to do CRUD operations on the fly with as making content upload as easy as possible. 
 
-I wanted to write my posts in Markdown and upload them as ZIP files — along with images — and have the blog automatically parse, render, and display them. Out of 6 days that I have given to build this blog, 3 days were spent on this, 1 days on CSS (cause of course I did, and it still looks bland </3 ) Here's what that involved:
+I wanted to write my posts in Markdown and upload them as ZIP files — along with images — and have the blog automatically parse, render, and display them. Out of 6 days that I have given to build this blog, 3 days were spent on this, 1 days on CSS (cause of course I did, and it still looks bland `</3` ) Here's what that involved:
 
 - **ZIP extraction**: Unzipping the file and finding the `.md` file inside.
 - **Title extraction**: Reading the first `#` line in the Markdown as the post title.
