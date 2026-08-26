@@ -97,7 +97,6 @@ This journey is not just about learning to code in Rust; it's about upgrading yo
 | **New Way of Thinking** | View programs as **data flow + ownership**, not just sequential instructions. The architecture is defined by who holds the data, not by the order of the lines.       |
 | **Curiosity**           | A nudge to explore systems languages. Even if you stick with JS/Python, understanding how memory works makes you a better *user* of your tools.                       |
 | **Technique**           | How to read Rust compiler errors effectively. They are not gibberish-they are a diagnostic blueprint. The compiler tells you exactly where the lifecycle mismatch is. |
-<!-- zen:cols=263,717 -->
 
 ---
 
