@@ -35,15 +35,31 @@ export function ThemeToggle() {
     }) || button;
 
     const iconRect = activeSvg.getBoundingClientRect();
-    // Use exact CSS pixel center
+    // Use exact CSS pixel center relative to visual viewport
     const xPx = iconRect.left + iconRect.width / 2;
     const yPx = iconRect.top + iconRect.height / 2;
     
-    // Convert to percentages relative to viewport
+    // --- MOBILE CORRECTION LOGIC ---
+    // View Transitions on mobile snapshot the 'large viewport' (100lvh).
+    // When the dynamic address bar is visible, window.innerHeight is smaller than 100lvh.
+    // The visual viewport is effectively offset within the transition root, so we compensate.
+    const measure = document.createElement("div");
+    measure.style.height = "100lvh";
+    measure.style.position = "fixed";
+    measure.style.visibility = "hidden";
+    measure.style.pointerEvents = "none";
+    document.body.appendChild(measure);
+    const lvh = measure.clientHeight || window.innerHeight;
+    document.body.removeChild(measure);
+
+    // barHeight is the height of the browser UI that is currently visible
+    const barHeight = Math.max(0, lvh - window.innerHeight);
+
+    // Convert to percentages relative to the layout viewport (lvh)
     // This perfectly bypasses browser bugs where the View Transition pseudo-element
     // coordinate space doesn't match the viewport's pixel grid (e.g., DPR scaling bugs)
     const xPercent = (xPx / window.innerWidth) * 100;
-    const yPercent = (yPx / window.innerHeight) * 100;
+    const yPercent = ((yPx + barHeight) / lvh) * 100;
 
     const endRadius = Math.hypot(
       Math.max(xPx, window.innerWidth - xPx),
