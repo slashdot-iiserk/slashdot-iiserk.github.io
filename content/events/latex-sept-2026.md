@@ -18,8 +18,8 @@ LaTeX is an essential tool for creating professional manuscripts, reports, and p
 * Fundamentals of document structure.
 * Preparation of complex equations and the integration of figures and tables.
 * Moving beyond standard word processors to produce high-quality, academic-standard documents.
-{/*
-### Event Details
+
+{/*### Event Details
 * **Speaker:** Eklavya Raman (24MS - A Math Nerd)
 * **Venue:** CC1, Academic Building
 * **Time:** 2:00 PM – 5:00 PM
