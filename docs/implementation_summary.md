@@ -29,6 +29,7 @@ This document is the architectural "Source of Truth" for the Slashdot Website 20
 20. [Asset Pathing — GitHub Pages Subpath](#20-asset-pathing--github-pages-subpath)
 21. [Event Ordering & Sorting Logic](#21-event-ordering--sorting-logic)
 22. [Events Hub Content, Sizing, and Tag Refinements](#22-events-hub-content-sizing-and-tag-refinements)
+23. [Git Pre-Commit Status Updater Hook](#23-git-pre-commit-status-updater-hook)
 
 ---
 
@@ -584,4 +585,17 @@ Events retrieved via `getEvents()` are sorted dynamically:
 
 ---
 
-*Last Updated: August 26, 2026 (Documented events hub layout, inline HTML previews, and cover image improvements)*
+## 23. Git Pre-Commit Status Updater Hook
+
+**Files**: `scripts/update-event-status.js`, `.git/hooks/pre-commit`
+
+To keep markdown frontmatter statuses up-to-date with current times without requiring manual edits, we added a pre-commit Git hook that:
+1. **Triggers automatically** upon running `git commit`.
+2. **Executes `update-event-status.js`** using Node.js.
+3. **Calculates the status** of all events in `content/events/` relative to the current IST time (UTC+5:30).
+4. **Updates the frontmatter `status`** parameter directly in the markdown file if a status transition has occurred (e.g., `Upcoming` -> `Past`).
+5. **Stages the modified files** using `git add` so they are successfully committed in the same transaction.
+
+---
+
+*Last Updated: August 31, 2026 (Documented Git pre-commit status updater hook)*

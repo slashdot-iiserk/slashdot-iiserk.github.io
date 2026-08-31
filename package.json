@@ -8,6 +8,7 @@
     "build": "next build",
     "predev": "node scripts/generate-search-index.js",
     "start": "next start",
+    "update-events": "node scripts/update-event-status.js",
     "lint": "eslint"
   },
   "dependencies": {

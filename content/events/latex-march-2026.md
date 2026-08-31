@@ -3,7 +3,7 @@ title: "LaTeX Workshop 2026"
 date: "2026-03-28"
 time: "14:00 - 17:00 IST"
 category: "Workshop"
-coverImage: "/images/poster/latex-2026.png"
+coverImage: "/images/poster/latex-march-2026.png"
 status: "Past"
 resources:
   website: "https://www.overleaf.com/"

@@ -251,17 +251,35 @@
     "schedule": []
   },
   {
-    "id": "event-latex-2026",
+    "id": "event-latex-march-2026",
     "title": "LaTeX Workshop 2026",
     "type": "event",
-    "slug": "latex-2026",
+    "slug": "latex-march-2026",
     "tags": [
       "Workshop"
     ],
     "description": "We are presenting a workshop on LaTeX, the premier typesetting software used worldwide for mathematical, physics, and general research papers. LaTeX is an essential tool for creating professional man...",
     "category": "Workshop",
     "date": "2026-03-28",
-    "image": "/images/poster/latex-2026.png",
+    "image": "/images/poster/latex-march-2026.png",
+    "url": "",
+    "author": "",
+    "projectType": "Workshop",
+    "time": "14:00 - 17:00 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-latex-sept-2026",
+    "title": "LaTeX Workshop 2026",
+    "type": "event",
+    "slug": "latex-sept-2026",
+    "tags": [
+      "Workshop"
+    ],
+    "description": "We are presenting a workshop on LaTeX, the premier typesetting software used worldwide for mathematical, physics, and general research papers. LaTeX is an essential tool for creating professional man...",
+    "category": "Workshop",
+    "date": "2026-09-13",
+    "image": "",
     "url": "",
     "author": "",
     "projectType": "Workshop",
@@ -356,6 +374,24 @@
     "author": "",
     "projectType": "Competition",
     "time": "23:59 IST",
+    "schedule": []
+  },
+  {
+    "id": "event-molecular-simulation-2026",
+    "title": "Molecular Simulation: Where Code Meets Chemistry",
+    "type": "event",
+    "slug": "molecular-simulation-2026",
+    "tags": [
+      "Workshop"
+    ],
+    "description": "We are thrilled to bring you an event where code meets chemistry! Dive into how simulations and computational thinking tackle real molecular problems. If you want to see how molecules and orbitals lo...",
+    "category": "Workshop",
+    "date": "2026-08-29",
+    "image": "/images/poster/molecular-simulation-2026.png",
+    "url": "",
+    "author": "",
+    "projectType": "Workshop",
+    "time": "14:00 - 17:00 IST",
     "schedule": []
   },
   {

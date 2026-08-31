@@ -1,10 +1,10 @@
 ---
-title: "Slashdot Meet and Greet (Batch of '26)"
-date: "2026-08-26"
-time: "14:00 - 17:00 IST"
-category: "Event"
-coverImage: "/images/poster/meet-and-greet-2026.png"
-status: "Upcoming"
+title: Slashdot Meet and Greet (Batch of '26)
+date: '2026-08-26'
+time: '14:00 - 17:00 IST'
+category: Event
+coverImage: /images/poster/meet-and-greet-2026.png
+status: Past
 ---
 
 **Err_Internet_Disconnected** 

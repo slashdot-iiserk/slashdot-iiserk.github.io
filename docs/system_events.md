@@ -240,5 +240,18 @@ All events retrieved via `getEvents()` are sorted deterministically using a thre
 
 ---
 
-**Last Updated**: 2026-08-26
-**Status**: Production Ready / Mobile Overhaul Complete / LERP Validated / Sorting Documented
+## 10. Automated Git Pre-Commit Status Updater
+
+To ensure static markdown files (`content/events/*.md*`) match the real-time status of events when code is committed/pushed, a git automation hook is provided.
+
+### ⚙️ How it Works
+1. **Trigger**: Runs automatically whenever a developer executes `git commit`.
+2. **Hook Script**: Uses [`.git/hooks/pre-commit`](file:///d:/Github/slashdot-iiserk.github.io/.git/hooks/pre-commit) to execute the Node.js script.
+3. **Execution**: Executes `node scripts/update-event-status.js`.
+4. **Calculations**: Reads the frontmatter `date`, `time`, and `schedule` parameters of all event files, computes their status using the current IST time (UTC+5:30), and updates the frontmatter `status` parameter if it has changed.
+5. **Auto-Staging**: Automatically calls `git add` to stage the updated event files, bundling the status updates into the active commit.
+
+---
+
+**Last Updated**: 2026-08-31
+**Status**: Production Ready / Mobile Overhaul Complete / LERP Validated / Sorting & Pre-commit Hook Documented
