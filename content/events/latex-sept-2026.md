@@ -18,7 +18,7 @@ LaTeX is an essential tool for creating professional manuscripts, reports, and p
 * Fundamentals of document structure.
 * Preparation of complex equations and the integration of figures and tables.
 * Moving beyond standard word processors to produce high-quality, academic-standard documents.
-<!-- 
+{/*
 ### Event Details
 * **Speaker:** Eklavya Raman (24MS - A Math Nerd)
 * **Venue:** CC1, Academic Building
@@ -27,4 +27,4 @@ LaTeX is an essential tool for creating professional manuscripts, reports, and p
 ### Prerequisites
 Please **make an Overleaf account** before arriving, as the workshop will cover using LaTeX in Overleaf. 
 
-*Note: Everyone is welcome to join, even if you don't own a personal laptop!* -->
+*Note: Everyone is welcome to join, even if you don't own a personal laptop!* */}

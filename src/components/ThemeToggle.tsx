@@ -81,7 +81,7 @@ export function ThemeToggle() {
           ],
         },
         {
-          duration: 5000,
+          duration: 1250,
           easing: "ease-in", // Starts slowly and accelerates
           pseudoElement: "::view-transition-new(root)",
         }
