@@ -1,6 +1,6 @@
 1:"$Sreact.fragment"
-2:I[62299,["/_next/static/chunks/0445_yp.ys.mm.js","/_next/static/chunks/13xphaea-8v8s.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0hb9nsx3cr61l.js"],"default"]
-3:I[97367,["/_next/static/chunks/0445_yp.ys.mm.js","/_next/static/chunks/13xphaea-8v8s.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]
+2:I[62299,["/_next/static/chunks/0445_yp.ys.mm.js","/_next/static/chunks/13-b4bp0dda09.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0hb9nsx3cr61l.js"],"default"]
+3:I[97367,["/_next/static/chunks/0445_yp.ys.mm.js","/_next/static/chunks/13-b4bp0dda09.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]
 4:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"slug":"temporal-matrix","meta":{"title":"Temporal Matrix","description":"A deep-space background system utilizing multi-layered SVG patterns to create a sense of infinite, moving code architecture.","type":"art"}}],[["$","script","script-0",{"src":"/_next/static/chunks/0hb9nsx3cr61l.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"Cy00OOpOQUL1uRmiyNoht"}
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"slug":"temporal-matrix","meta":{"title":"Temporal Matrix","description":"A deep-space background system utilizing multi-layered SVG patterns to create a sense of infinite, moving code architecture.","type":"art"}}],[["$","script","script-0",{"src":"/_next/static/chunks/0hb9nsx3cr61l.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"_LTnZms1mKb9mOnvPVHl1"}
 5:null
