@@ -5,6 +5,11 @@ import { useTheme } from 'next-themes';
 export default function SlashdotFallbackCover({ className = "h-48" }: { className?: string }) {
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  
+  const baseId = React.useId().replace(/:/g, '');
+  const upId = `matrix-up-${baseId}`;
+  const downId = `matrix-down-${baseId}`;
+  const dotsId = `matrix-dots-${baseId}`;
 
   useEffect(() => {
     setMounted(true);
@@ -17,7 +22,7 @@ export default function SlashdotFallbackCover({ className = "h-48" }: { classNam
       <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
         <defs>
           {/* UP GROUP: Moves entirely along the Tan=3 slope (80, -240) */}
-          <pattern id="matrix-up" x="0" y="0" width="80" height="240" patternUnits="userSpaceOnUse">
+          <pattern id={upId} x="0" y="0" width="80" height="240" patternUnits="userSpaceOnUse">
             <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="80 -240" dur="15s" repeatCount="indefinite" />
             {/* R0C0 */} <line x1="5" y1="45" x2="15" y2="15" stroke="var(--color-primary)" strokeWidth="2.5" strokeLinecap="round" strokeOpacity="0.4" />
             {/* R1C3 */} <line x1="65" y1="105" x2="75" y2="75" stroke="var(--color-primary)" strokeWidth="2.5" strokeLinecap="round" strokeOpacity="0.4" />
@@ -26,7 +31,7 @@ export default function SlashdotFallbackCover({ className = "h-48" }: { classNam
           </pattern>
 
           {/* DOWN GROUP: Moves oppositely along the Tan=3 slope (-80, 240) */}
-          <pattern id="matrix-down" x="0" y="0" width="80" height="240" patternUnits="userSpaceOnUse">
+          <pattern id={downId} x="0" y="0" width="80" height="240" patternUnits="userSpaceOnUse">
             <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="-80 240" dur="15s" repeatCount="indefinite" />
             {/* R0C2 */} <line x1="45" y1="45" x2="55" y2="15" stroke="var(--color-primary)" strokeWidth="2.5" strokeLinecap="round" strokeOpacity="0.4" />
             {/* R1C1 */} <line x1="25" y1="105" x2="35" y2="75" stroke="var(--color-primary)" strokeWidth="2.5" strokeLinecap="round" strokeOpacity="0.4" />
@@ -35,7 +40,7 @@ export default function SlashdotFallbackCover({ className = "h-48" }: { classNam
           </pattern>
 
           {/* STATIC DOTS: Repeats every 40x120 within the matrix */}
-          <pattern id="matrix-dots" x="0" y="0" width="40" height="120" patternUnits="userSpaceOnUse">
+          <pattern id={dotsId} x="0" y="0" width="40" height="120" patternUnits="userSpaceOnUse">
             {/* R0C1 */}
             <circle cx="30" cy="30" r="1.5" fill="var(--color-primary)" fillOpacity="0.4">
               <animate attributeName="r" values="1;2.2;1" dur="3s" repeatCount="indefinite" />
@@ -49,9 +54,9 @@ export default function SlashdotFallbackCover({ className = "h-48" }: { classNam
           </pattern>
         </defs>
 
-        <rect width="100%" height="100%" fill="url(#matrix-up)" />
-        <rect width="100%" height="100%" fill="url(#matrix-down)" />
-        <rect width="100%" height="100%" fill="url(#matrix-dots)" />
+        <rect width="100%" height="100%" fill={`url(#${upId})`} />
+        <rect width="100%" height="100%" fill={`url(#${downId})`} />
+        <rect width="100%" height="100%" fill={`url(#${dotsId})`} />
       </svg>
 
       {/* Branded /. Text Center (Circular) */}

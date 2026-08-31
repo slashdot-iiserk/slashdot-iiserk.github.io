@@ -38,7 +38,7 @@ export function ThemeToggle() {
     // Use exact CSS pixel center relative to visual viewport
     const xPx = iconRect.left + iconRect.width / 2;
     const yPx = iconRect.top + iconRect.height / 2;
-    
+
     // --- MOBILE CORRECTION LOGIC ---
     // View Transitions on mobile snapshot the 'large viewport' (100lvh).
     // When the dynamic address bar is visible, window.innerHeight is smaller than 100lvh.
@@ -61,10 +61,10 @@ export function ThemeToggle() {
     const xPercent = (xPx / window.innerWidth) * 100;
     const yPercent = ((yPx + barHeight) / lvh) * 100;
 
-    const endRadius = Math.hypot(
-      Math.max(xPx, window.innerWidth - xPx),
-      Math.max(yPx, window.innerHeight - yPx)
-    );
+    const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
+    // The pseudo-element's pixel coordinate space is scaled by DPR on high-DPI displays.
+    // Multiplying the full viewport diagonal by DPR + buffer guarantees it surpasses all 4 corners.
+    const endRadius = Math.ceil(Math.hypot(window.innerWidth, lvh) * Math.max(dpr, 1)) + 100;
 
     const transition = document.startViewTransition(async () => {
       flushSync(() => {
@@ -81,8 +81,8 @@ export function ThemeToggle() {
           ],
         },
         {
-          duration: 1000,
-          easing: "ease-in-out",
+          duration: 5000,
+          easing: "ease-in", // Starts slowly and accelerates
           pseudoElement: "::view-transition-new(root)",
         }
       );

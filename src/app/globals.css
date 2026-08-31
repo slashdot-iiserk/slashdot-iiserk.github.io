@@ -111,8 +111,7 @@ body::-webkit-scrollbar {
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
-  object-fit: none;
-  object-position: 0 0;
+  will-change: clip-path;
 }
 
 /* Ensure the group container doesn't have its own transform/offset */
