@@ -35,12 +35,19 @@ export function ThemeToggle() {
     }) || button;
 
     const iconRect = activeSvg.getBoundingClientRect();
-    const x = iconRect.left + iconRect.width / 2;
-    const y = iconRect.top + iconRect.height / 2;
+    // Use exact CSS pixel center
+    const xPx = iconRect.left + iconRect.width / 2;
+    const yPx = iconRect.top + iconRect.height / 2;
+    
+    // Convert to percentages relative to viewport
+    // This perfectly bypasses browser bugs where the View Transition pseudo-element
+    // coordinate space doesn't match the viewport's pixel grid (e.g., DPR scaling bugs)
+    const xPercent = (xPx / window.innerWidth) * 100;
+    const yPercent = (yPx / window.innerHeight) * 100;
 
     const endRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
+      Math.max(xPx, window.innerWidth - xPx),
+      Math.max(yPx, window.innerHeight - yPx)
     );
 
     const transition = document.startViewTransition(async () => {
@@ -53,8 +60,8 @@ export function ThemeToggle() {
       document.documentElement.animate(
         {
           clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${endRadius}px at ${x}px ${y}px)`,
+            `circle(0px at ${xPercent}% ${yPercent}%)`,
+            `circle(${endRadius}px at ${xPercent}% ${yPercent}%)`,
           ],
         },
         {
